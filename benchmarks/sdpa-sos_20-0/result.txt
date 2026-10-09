@@ -1,0 +1,95 @@
+SDPA start at [Fri Oct 09 16:24:11 2026]
+param  is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_20-0\param.sdpa 
+data   is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_20-0\problem.dat-s  : sparse
+out    is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_20-0\result.txt
+NumThreads  is set as 1
+Schur computation : DENSE 
+   mu      thetaP  thetaD  objP      objD      alphaP  alphaD  beta 
+ 0 1.0e+008 1.0e+000 1.0e+000 -0.00e+000 -3.00e+004 1.0e+000 3.7e-143 7.29e+142
+ 1 5.7e+150 0.0e+000 1.0e+000 +7.29e+186 -4.80e+004 9.0e+001 1.0e+000 3.00e-001
+ 2 1.7e+150 0.0e+000 1.0e+000 +7.29e+186 -1.22e+004 9.0e+001 1.0e+000 3.00e-001
+
+phase.value  = pFEAS_dINF
+   Iteration = 2
+          mu = +1.70100000000000047e+150
+relative gap = +2.00000000000000000e+000
+        gap  = +7.29000000000000268e+186
+     digits  = -3.01029995663981198e-001
+objValPrimal = +7.29000000000000268e+186
+objValDual   = -1.22500000000000000e+004
+p.feas.error = +0.00000000000000000e+000
+d.feas.error = +1.00000000000000003e+040
+total time   = 0.005081
+** Parameters **
+maxIteration = 1000
+epsilonStar  = +9.99999999999999955e-007
+lambdaStar   = +1.00000000000000000e+004
+omegaStar    = +2.00000000000000000e+000
+lowerBound   = -1.00000000000000002e+100
+upperBound   = +1.00000000000000002e+100
+betaStar     = +1.00000000000000006e-001
+betaBar      = +2.99999999999999989e-001
+gammaStar    = +9.00000000000000022e-001
+epsilonDash  = +9.99999999999999955e-007
+xPrint       = %+.17e 
+XPrint       = %+.17e 
+YPrint       = %+.17e 
+infPrint     = %+.17e 
+
+                         Time(sec)  Ratio(% : MainLoop) 
+ Predictor time  =       0.001646,  59.208633
+ Corrector time  =       0.000000,  0.000000
+ Make bMat time  =       0.001646,  59.208633
+ Make bDia time  =       0.000000,  0.000000
+ Make bF1  time  =       0.000000,  0.000000
+ Make bF2  time  =       0.000000,  0.000000
+ Make bF3  time  =       0.000000,  0.000000
+ Make bPRE time  =       0.000000,  0.000000
+ Make rMat time  =       0.000000,  0.000000
+ Make gVec Mul   =       0.000000,  0.000000
+ Make gVec time  =       0.000000,  0.000000
+ Cholesky bMat   =       0.000000,  0.000000
+ Ste Pre time    =       0.000000,  0.000000
+ Ste Cor time    =       0.000000,  0.000000
+ solve           =       0.000000,  0.000000
+ sumDz           =       0.000000,  0.000000
+ makedX          =       0.000000,  0.000000
+ symmetriseDx    =       0.000000,  0.000000
+ makedXdZ        =       0.000000,  0.000000
+ xMatTime        =       0.000000,  0.000000
+ zMatTime        =       0.000000,  0.000000
+ invzMatTime     =       0.000000,  0.000000
+ xMatzMatTime    =       0.000000,  0.000000
+ EigxMatTime     =       0.000000,  0.000000
+ EigzMatTime     =       0.000000,  0.000000
+ EigxMatzMatTime =       0.000000,  0.000000
+ updateRes       =       0.000000,  0.000000
+ EigTime         =       0.000000,  0.000000
+ sub_total_bMat  =       0.001134,  40.791367
+ Main Loop       =       0.002780,  100.000000
+ File Check      =       0.000000,  0.000000
+ File Change     =       0.000000,  0.000000
+ File Read       =       0.002301,  82.769784
+ Total           =       0.005081,  182.769784
+
+xVec = 
+{-7.29000000000000231e+146,-0.00000000000000000e+000,-2.43000000000000092e+146,-0.00000000000000000e+000,-7.29000000000000231e+146}
+xMat = 
+{
+{ {+7.29000000000000231e+146,+0.00000000000000000e+000,+2.43000000000000092e+146 },
+  {+0.00000000000000000e+000,+2.43000000000000092e+146,+0.00000000000000000e+000 },
+  {+2.43000000000000092e+146,+0.00000000000000000e+000,+7.29000000000000231e+146 }   }
+}
+yMat = 
+{
+{ {+2.62500000000000000e+003,+0.00000000000000000e+000,-8.75000000000000000e+002 },
+  {+0.00000000000000000e+000,+7.00000000000000000e+003,+0.00000000000000000e+000 },
+  {-8.75000000000000000e+002,+0.00000000000000000e+000,+2.62500000000000000e+003 }   }
+}
+    main loop time = 0.002780
+        total time = 0.005081
+  file  check time = 0.000000
+  file change time = 0.000000
+  file   read time = 0.002301
+SDPA end at [Fri Oct 09 16:24:11 2026]
+ALL TIME = 0.008946

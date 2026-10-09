@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdp-ipm"
+version = "0.1.0"
+description = "An exact rational, certifying short-step SDP research solver"
+requires-python = ">=3.11"
+dependencies = ["sympy>=1.13,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+benchmark = ["cvxpy>=1.6", "numpy>=2"]
+gmp = ["gmpy2>=2.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: high accuracy or extended randomized tests"]

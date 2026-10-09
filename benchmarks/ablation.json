@@ -1,0 +1,56 @@
+[
+  {
+    "rounding": true,
+    "seconds": 0.12084790004882962,
+    "status": "IterationLimit",
+    "completed_iterations": [
+      {
+        "iteration": 1,
+        "before": 87,
+        "after": 23
+      },
+      {
+        "iteration": 2,
+        "before": 425,
+        "after": 33
+      },
+      {
+        "iteration": 3,
+        "before": 597,
+        "after": 31
+      },
+      {
+        "iteration": 4,
+        "before": 577,
+        "after": 33
+      },
+      {
+        "iteration": 5,
+        "before": 567,
+        "after": 33
+      },
+      {
+        "iteration": 6,
+        "before": 507,
+        "after": 31
+      }
+    ]
+  },
+  {
+    "rounding": false,
+    "seconds": 0.15897560003213584,
+    "status": "ResourceLimit",
+    "completed_iterations": [
+      {
+        "iteration": 1,
+        "before": 87,
+        "after": 87
+      },
+      {
+        "iteration": 2,
+        "before": 1441,
+        "after": 1441
+      }
+    ]
+  }
+]

@@ -1,0 +1,234 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "versions": {
+    "sympy": "1.14.0",
+    "gmpy2": "2.3.2",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "scs": "3.3.1",
+    "numpy": "2.5.3"
+  },
+  "digits": 6,
+  "repeats": 1,
+  "protocol": "Fresh process per trial; seconds exclude imports and include solve; exact audits untimed. RSS includes interpreter/imports. External SDPA-GMP RSS is not measured. Different feasibility initialization costs; synthetic cases only.",
+  "results": [
+    {
+      "case": "sqrt2",
+      "solver": "CLARABEL",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.02304609993007034,
+      "status": "optimal",
+      "requested_settings": {
+        "tol_gap_abs": 1e-06,
+        "tol_gap_rel": 1e-06,
+        "tol_feas": 1e-06,
+        "max_iter": 500
+      },
+      "exact_certificate": false,
+      "exact_primal_feasible": true,
+      "exact_dual_feasible": false,
+      "objective": "-2.828427110744635708527994",
+      "objective_error": "1.400155439e-8",
+      "equality_residual": "0",
+      "duality_gap": "-1.197061514e-7",
+      "meets_numerical_target": true,
+      "peak_rss_bytes": 150962176,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sqrt2",
+      "solver": "SCS",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.01984170009382069,
+      "status": "optimal",
+      "requested_settings": {
+        "eps_abs": 1e-06,
+        "eps_rel": 1e-06,
+        "max_iters": 100000
+      },
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": false,
+      "objective": "-2.828427117494632714311820",
+      "objective_error": "7.251557383e-9",
+      "equality_residual": "6.829420141e-9",
+      "duality_gap": "-4.929510755e-8",
+      "meets_numerical_target": true,
+      "peak_rss_bytes": 150888448,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sos_0",
+      "solver": "CLARABEL",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.032924799947068095,
+      "status": "optimal",
+      "requested_settings": {
+        "tol_gap_abs": 1e-06,
+        "tol_gap_rel": 1e-06,
+        "tol_feas": 1e-06,
+        "max_iter": 500
+      },
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": false,
+      "objective": "1.999999969940427509061270",
+      "objective_error": "3.005957249e-8",
+      "equality_residual": "2.116016491e-13",
+      "duality_gap": "6.344731441e-9",
+      "meets_numerical_target": true,
+      "exact_polynomial_identity": false,
+      "peak_rss_bytes": 151818240,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sos_0",
+      "solver": "SCS",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.021714000031352043,
+      "status": "optimal",
+      "requested_settings": {
+        "eps_abs": 1e-06,
+        "eps_rel": 1e-06,
+        "max_iters": 100000
+      },
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": false,
+      "objective": "1.999999999559493826210314",
+      "objective_error": "4.405061738e-10",
+      "equality_residual": "1.881619275e-12",
+      "duality_gap": "-3.740213899e-10",
+      "meets_numerical_target": true,
+      "exact_polynomial_identity": false,
+      "peak_rss_bytes": 150720512,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sos_6",
+      "solver": "CLARABEL",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.023311100085265934,
+      "status": "optimal",
+      "requested_settings": {
+        "tol_gap_abs": 1e-06,
+        "tol_gap_rel": 1e-06,
+        "tol_feas": 1e-06,
+        "max_iter": 500
+      },
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": false,
+      "objective": "1000000000001.705760210766",
+      "objective_error": "0.7057602108",
+      "equality_residual": "7.139043801e-10",
+      "duality_gap": "-0.4570573162",
+      "meets_numerical_target": false,
+      "exact_polynomial_identity": false,
+      "peak_rss_bytes": 151322624,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sos_6",
+      "solver": "SCS",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.04891580005642027,
+      "status": "optimal",
+      "requested_settings": {
+        "eps_abs": 1e-06,
+        "eps_rel": 1e-06,
+        "max_iters": 100000
+      },
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": false,
+      "objective": "999999990581.2209335370935",
+      "objective_error": "9419.779066",
+      "equality_residual": "9421.050659",
+      "duality_gap": "13793.20743",
+      "meets_numerical_target": false,
+      "exact_polynomial_identity": false,
+      "peak_rss_bytes": 150966272,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sos_12",
+      "solver": "CLARABEL",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.01971430005505681,
+      "status": "infeasible",
+      "requested_settings": {
+        "tol_gap_abs": 1e-06,
+        "tol_gap_rel": 1e-06,
+        "tol_feas": 1e-06,
+        "max_iter": 500
+      },
+      "reason": "no primal/dual candidate returned",
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sos_12",
+      "solver": "SCS",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 1.0538956000236794,
+      "status": "infeasible_inaccurate",
+      "requested_settings": {
+        "eps_abs": 1e-06,
+        "eps_rel": 1e-06,
+        "max_iters": 100000
+      },
+      "reason": "no primal/dual candidate returned",
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "repetition": 0
+    },
+    {
+      "case": "sos_20",
+      "solver": "CLARABEL",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.02269809995777905,
+      "status": "infeasible",
+      "requested_settings": {
+        "tol_gap_abs": 1e-06,
+        "tol_gap_rel": 1e-06,
+        "tol_feas": 1e-06,
+        "max_iter": 500
+      },
+      "reason": "no primal/dual candidate returned",
+      "stderr": "",
+      "repetition": 0
+    },
+    {
+      "case": "sos_20",
+      "solver": "SCS",
+      "tolerance": "1/1000000",
+      "arithmetic_backend": "gmpy",
+      "seconds": 0.7101346000563353,
+      "status": "infeasible_inaccurate",
+      "requested_settings": {
+        "eps_abs": 1e-06,
+        "eps_rel": 1e-06,
+        "max_iters": 100000
+      },
+      "reason": "no primal/dual candidate returned",
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "repetition": 0
+    }
+  ]
+}

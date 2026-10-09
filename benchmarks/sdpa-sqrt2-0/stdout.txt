@@ -1,0 +1,44 @@
+SDPA (Version 7.3.9) start at [Fri Oct 09 16:24:04 2026]
+param is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sqrt2-0\param.sdpa
+data  is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sqrt2-0\problem.dat-s : sparse
+out   is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sqrt2-0\result.txt
+NumThreads  is set as 1
+Schur computation : DENSE 
+Entering DMUMPS driver with JOB, N, NZ =  -2           0              0
+   mu      thetaP  thetaD  objP      objD      alphaP  alphaD  beta 
+ 0 1.0e+008 1.0e+000 1.0e+000 -0.00e+000 -0.00e+000 1.0e+000 9.0e-001 3.00e-001
+ 1 1.6e+007 0.0e+000 1.0e-001 +4.80e+004 -5.40e-001 9.0e-001 9.0e-001 3.00e-001
+ 2 2.5e+006 0.0e+000 9.9e-003 +7.38e+004 +4.82e-002 9.1e-001 9.1e-001 3.00e-001
+ 3 3.9e+005 0.0e+000 9.0e-004 +1.11e+005 -4.29e-003 1.0e+000 1.0e+000 3.00e-001
+ 4 7.0e+004 0.0e+000 1.1e-008 +1.41e+005 +5.55e-004 1.2e+000 1.0e+000 3.00e-001
+ 5 1.2e+004 0.0e+000 0.0e+000 +2.42e+004 +3.58e-004 9.8e-001 9.0e+001 1.00e-001
+ 6 1.5e+003 0.0e+000 4.0e-018 +2.92e+003 +6.12e-002 9.9e-001 9.9e-001 1.00e-001
+ 7 1.5e+002 0.0e+000 0.0e+000 +3.06e+002 +6.05e-002 9.9e-001 5.4e+001 1.00e-001
+ 8 1.5e+001 0.0e+000 1.2e-018 +3.32e+001 +2.55e+000 9.9e-001 9.9e-001 1.00e-001
+ 9 1.7e+000 0.0e+000 2.2e-020 +5.86e+000 +2.41e+000 9.6e-001 1.4e+000 1.00e-001
+10 1.7e-001 0.0e+000 1.1e-020 +3.13e+000 +2.79e+000 9.6e-001 1.5e+000 1.00e-001
+11 1.7e-002 0.0e+000 1.1e-020 +2.86e+000 +2.82e+000 9.5e-001 1.5e+000 1.00e-001
+12 1.7e-003 0.0e+000 4.4e-020 +2.83e+000 +2.83e+000 9.5e-001 1.5e+000 1.00e-001
+13 1.7e-004 0.0e+000 2.2e-020 +2.83e+000 +2.83e+000 9.5e-001 1.5e+000 1.00e-001
+14 1.7e-005 0.0e+000 4.4e-020 +2.83e+000 +2.83e+000 9.5e-001 1.5e+000 1.00e-001
+15 1.7e-006 0.0e+000 0.0e+000 +2.83e+000 +2.83e+000 9.5e-001 1.5e+000 1.00e-001
+16 1.7e-007 0.0e+000 0.0e+000 +2.83e+000 +2.83e+000 9.5e-001 1.5e+000 1.00e-001
+
+phase.value  = pdOPT     
+   Iteration = 16
+          mu = +1.72457564007189035e-007
+relative gap = +1.21945907334994866e-007
+        gap  = +3.44915128014378070e-007
+     digits  = +6.91383277059956569e+000
+objValPrimal = +2.82842742805105862e+000
+objValDual   = +2.82842708313593061e+000
+p.feas.error = +0.00000000000000000e+000
+d.feas.error = +0.00000000000000000e+000
+total time   = 0.005648
+  main loop time = 0.003588
+      total time = 0.005648
+file  check time = 0.000000
+file change time = 0.000000
+file   read time = 0.002060
+SDPA end at [Fri Oct 09 16:24:04 2026]
+ALL TIME = 0.021095

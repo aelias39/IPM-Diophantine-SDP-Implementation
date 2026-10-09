@@ -1,0 +1,31 @@
+SDPA (Version 7.3.9) start at [Fri Oct 09 16:24:09 2026]
+param is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_12-0\param.sdpa
+data  is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_12-0\problem.dat-s : sparse
+out   is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_12-0\result.txt
+NumThreads  is set as 1
+Schur computation : DENSE 
+Entering DMUMPS driver with JOB, N, NZ =  -2           0              0
+   mu      thetaP  thetaD  objP      objD      alphaP  alphaD  beta 
+ 0 1.0e+008 1.0e+000 1.0e+000 -0.00e+000 -3.00e+004 1.0e+000 3.7e-079 7.29e+078
+ 1 5.7e+086 0.0e+000 1.0e+000 +7.29e+106 -4.80e+004 9.0e+001 1.0e+000 3.00e-001
+pINF_dFEAD criteria :: line 1232 in sdpa_parts.cpp
+ 2 1.7e+086 0.0e+000 1.0e+000 +7.29e+106 -1.22e+004 9.0e+001 1.0e+000 3.00e-001
+
+phase.value  = pFEAS_dINF
+   Iteration = 2
+          mu = +1.70100000000000053e+086
+relative gap = +2.00000000000000000e+000
+        gap  = +7.28999999999514155e+106
+     digits  = -3.01029995663981198e-001
+objValPrimal = +7.28999999999514155e+106
+objValDual   = -1.22500000000000000e+004
+p.feas.error = +0.00000000000000000e+000
+d.feas.error = +9.99999999999999983e+023
+total time   = 0.007178
+  main loop time = 0.003564
+      total time = 0.007178
+file  check time = 0.000000
+file change time = 0.000000
+file   read time = 0.003614
+SDPA end at [Fri Oct 09 16:24:09 2026]
+ALL TIME = 0.010931
