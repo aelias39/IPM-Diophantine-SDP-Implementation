@@ -1,0 +1,92 @@
+SDPA start at [Fri Oct 09 16:28:33 2026]
+param  is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-hidden_gap-0\param.sdpa 
+data   is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-hidden_gap-0\problem.dat-s  : sparse
+out    is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-hidden_gap-0\result.txt
+NumThreads  is set as 1
+Schur computation : DENSE 
+   mu      thetaP  thetaD  objP      objD      alphaP  alphaD  beta 
+ 0 1.0e+008 1.0e+000 1.0e+000 -0.00e+000 -2.00e+034 1.0e+000 1.0e+000 2.57e+040
+ 1 1.0e+073 0.0e+000 4.0e+024 +2.57e+044 -7.92e+058 1.0e+000 1.0e+000 2.57e+040
+
+phase.value  = pFEAS_dINF
+   Iteration = 1
+          mu = +1.01966804805000821e+073
+relative gap = +2.00000000000000000e+000
+        gap  = +7.92281625142645956e+058
+     digits  = -3.01029995663981198e-001
+objValPrimal = +2.57400403011093933e+044
+objValDual   = -7.92281625142643392e+058
+p.feas.error = +0.00000000000000000e+000
+d.feas.error = +7.92281625142643376e+028
+total time   = 0.012988
+** Parameters **
+maxIteration = 1000
+epsilonStar  = +1.00000000000000001e-035
+lambdaStar   = +1.00000000000000000e+004
+omegaStar    = +2.00000000000000000e+000
+lowerBound   = -1.00000000000000002e+100
+upperBound   = +1.00000000000000002e+100
+betaStar     = +1.00000000000000006e-001
+betaBar      = +2.99999999999999989e-001
+gammaStar    = +9.00000000000000022e-001
+epsilonDash  = +1.00000000000000001e-035
+xPrint       = %+.17e 
+XPrint       = %+.17e 
+YPrint       = %+.17e 
+infPrint     = %+.17e 
+
+                         Time(sec)  Ratio(% : MainLoop) 
+ Predictor time  =       0.004667,  87.152194
+ Corrector time  =       0.000000,  0.000000
+ Make bMat time  =       0.004667,  87.152194
+ Make bDia time  =       0.000000,  0.000000
+ Make bF1  time  =       0.000000,  0.000000
+ Make bF2  time  =       0.000000,  0.000000
+ Make bF3  time  =       0.000000,  0.000000
+ Make bPRE time  =       0.000000,  0.000000
+ Make rMat time  =       0.000000,  0.000000
+ Make gVec Mul   =       0.000000,  0.000000
+ Make gVec time  =       0.000000,  0.000000
+ Cholesky bMat   =       0.000000,  0.000000
+ Ste Pre time    =       0.000000,  0.000000
+ Ste Cor time    =       0.000000,  0.000000
+ solve           =       0.000000,  0.000000
+ sumDz           =       0.000000,  0.000000
+ makedX          =       0.000000,  0.000000
+ symmetriseDx    =       0.000000,  0.000000
+ makedXdZ        =       0.000000,  0.000000
+ xMatTime        =       0.000000,  0.000000
+ zMatTime        =       0.000000,  0.000000
+ invzMatTime     =       0.000000,  0.000000
+ xMatzMatTime    =       0.000000,  0.000000
+ EigxMatTime     =       0.000000,  0.000000
+ EigzMatTime     =       0.000000,  0.000000
+ EigxMatzMatTime =       0.000000,  0.000000
+ updateRes       =       0.000000,  0.000000
+ EigTime         =       0.000000,  0.000000
+ sub_total_bMat  =       0.000688,  12.847806
+ Main Loop       =       0.005355,  100.000000
+ File Check      =       0.000000,  0.000000
+ File Change     =       0.000000,  0.000000
+ File Read       =       0.007633,  142.539683
+ Total           =       0.012988,  242.539683
+
+xVec = 
+{-2.57400403011093933e+044}
+xMat = 
+{
+{ {+2.57400403011094923e+044,+0.00000000000000000e+000 },
+  {+0.00000000000000000e+000,+2.57400403011094923e+044 }   }
+}
+yMat = 
+{
+{ {+3.96140812571321688e+028,+0.00000000000000000e+000 },
+  {+0.00000000000000000e+000,+3.96140812571321688e+028 }   }
+}
+    main loop time = 0.005355
+        total time = 0.012988
+  file  check time = 0.000000
+  file change time = 0.000000
+  file   read time = 0.007633
+SDPA end at [Fri Oct 09 16:28:33 2026]
+ALL TIME = 0.019506

@@ -19,18 +19,18 @@
       "tolerance": "1/1000000",
       "arithmetic_backend": "gmpy",
       "status": "pdOPT",
-      "seconds": 0.06886280002072453,
+      "seconds": 0.05909959995187819,
       "precision_bits": 53,
       "command": [
         "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
         "-ds",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\problem.dat-s",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sqrt2-6digits-0\\problem.dat-s",
         "-o",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\result.txt",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sqrt2-6digits-0\\result.txt",
         "-p",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\param.sdpa"
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sqrt2-6digits-0\\param.sdpa"
       ],
-      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\result.txt",
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sqrt2-6digits-0\\result.txt",
       "reported_tolerance": "1e-6",
       "exact_certificate": true,
       "exact_primal_feasible": true,
@@ -50,18 +50,18 @@
       "tolerance": "1/1000000",
       "arithmetic_backend": "gmpy",
       "status": "pdOPT",
-      "seconds": 0.04701320000458509,
+      "seconds": 0.05988199997227639,
       "precision_bits": 53,
       "command": [
         "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
         "-ds",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_0-0\\problem.dat-s",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_0-6digits-0\\problem.dat-s",
         "-o",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_0-0\\result.txt",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_0-6digits-0\\result.txt",
         "-p",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_0-0\\param.sdpa"
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_0-6digits-0\\param.sdpa"
       ],
-      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_0-0\\result.txt",
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_0-6digits-0\\result.txt",
       "reported_tolerance": "1e-6",
       "exact_certificate": false,
       "exact_primal_feasible": false,
@@ -82,18 +82,18 @@
       "tolerance": "1/1000000",
       "arithmetic_backend": "gmpy",
       "status": "pFEAS_dINF",
-      "seconds": 0.042879799962975085,
+      "seconds": 0.05040399997960776,
       "precision_bits": 53,
       "command": [
         "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
         "-ds",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_6-0\\problem.dat-s",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_6-6digits-0\\problem.dat-s",
         "-o",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_6-0\\result.txt",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_6-6digits-0\\result.txt",
         "-p",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_6-0\\param.sdpa"
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_6-6digits-0\\param.sdpa"
       ],
-      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_6-0\\result.txt",
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_6-6digits-0\\result.txt",
       "reported_tolerance": "1e-6",
       "exact_certificate": false,
       "exact_primal_feasible": false,
@@ -114,18 +114,18 @@
       "tolerance": "1/1000000",
       "arithmetic_backend": "gmpy",
       "status": "pFEAS_dINF",
-      "seconds": 0.05355840001720935,
+      "seconds": 0.04377520002890378,
       "precision_bits": 53,
       "command": [
         "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
         "-ds",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\problem.dat-s",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_12-6digits-0\\problem.dat-s",
         "-o",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\result.txt",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_12-6digits-0\\result.txt",
         "-p",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\param.sdpa"
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_12-6digits-0\\param.sdpa"
       ],
-      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\result.txt",
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_12-6digits-0\\result.txt",
       "reported_tolerance": "1e-6",
       "exact_certificate": false,
       "exact_primal_feasible": false,
@@ -146,18 +146,18 @@
       "tolerance": "1/1000000",
       "arithmetic_backend": "gmpy",
       "status": "pFEAS_dINF",
-      "seconds": 0.04934949998278171,
+      "seconds": 0.039430900011211634,
       "precision_bits": 53,
       "command": [
         "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
         "-ds",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\problem.dat-s",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_20-6digits-0\\problem.dat-s",
         "-o",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\result.txt",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_20-6digits-0\\result.txt",
         "-p",
-        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\param.sdpa"
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_20-6digits-0\\param.sdpa"
       ],
-      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\result.txt",
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa_results-raw\\sdpa-sos_20-6digits-0\\result.txt",
       "reported_tolerance": "1e-6",
       "exact_certificate": false,
       "exact_primal_feasible": false,
@@ -172,5 +172,17 @@
       "stderr": "",
       "repetition": 0
     }
-  ]
+  ],
+  "source_sha256": {
+    "src\\sdp_ipm\\__init__.py": "c388d5f70ac5c2b1ad1ae52bdcfd8f1bf8140f6c765a582330f5bd97cd3f5bd2",
+    "src\\sdp_ipm\\certificate.py": "0079c4365dd35bad23f1faf1b0eb9975abdc6e4b0140819c7689494c4ee6562a",
+    "src\\sdp_ipm\\exact.py": "bb209672f6dbb5f84e4e877765c83030884d7ca10442dc976c0f8cf3230a4555",
+    "src\\sdp_ipm\\instances.py": "6be8da3fe9d4c57e91ae61c52c9ee5d24f870aab31066c13eb9cf35c47830199",
+    "src\\sdp_ipm\\problem.py": "56f425ef074b86bad7d598d2cce9c053e81e91600db933de6063cf2667e715ee",
+    "src\\sdp_ipm\\sdpa.py": "66057e517da18d46e4568ca2b02bc3db2eaf81fea427d7c377cbd1530b557699",
+    "src\\sdp_ipm\\serialization.py": "9da61243a71a25633b452b175360fb39797c98f26b1a35c5aba5d1ef0664ae3a",
+    "src\\sdp_ipm\\solver.py": "9be4dcc141fd415f1a47c2f3a4fc1e39662c709329f679995b569cc01444692b",
+    "src\\sdp_ipm\\sos.py": "ebdeec711796a12f464314da8ea7bac676e4e37da40e6b8cc9371405db29b7d3"
+  },
+  "sdpa_executable_sha256": "0a04f5ce0a6e1fd8c8ab099a64c5b4267674e86cf3fb1f38bd61caab2a1584fe"
 }

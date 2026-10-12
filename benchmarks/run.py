@@ -6,6 +6,7 @@ Optional: --sdpa-gmp C:/path/to/sdpa_gmp.exe
 
 import argparse
 import importlib.metadata
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -93,6 +94,10 @@ def worker(args):
                       iterations=answer.iterations, max_stored_iterate_bits=answer.max_stored_iterate_bits,
                       peak_observed_matrix_bits=answer.peak_observed_matrix_bits)
         X, y = answer.X, answer.y
+        from sdp_ipm.serialization import write_certificate
+        certificate_path = Path(args.raw_directory).resolve() / "certificate.json"
+        write_certificate(certificate_path, case.problem, X, y, tolerance)
+        result["certificate_file"] = str(certificate_path)
     elif args.worker in ("SDPA", "SDPA-GMP"):
         executable = args.sdpa_gmp if args.worker == "SDPA-GMP" else args.sdpa
         X, y, metadata = run_sdpa(case.problem, executable, args.raw_directory,
@@ -167,6 +172,11 @@ def main():
               "protocol": "Fresh process per trial; seconds exclude imports and include solve; exact audits untimed. "
                           "RSS includes interpreter/imports. External SDPA-GMP RSS is not measured. "
                           "Different feasibility initialization costs; synthetic cases only.", "results": []}
+    root = Path(__file__).resolve().parents[1]
+    report["source_sha256"] = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                               for p in sorted((root / "src" / "sdp_ipm").glob("*.py"))}
+    if args.sdpa:
+        report["sdpa_executable_sha256"] = hashlib.sha256(Path(args.sdpa).read_bytes()).hexdigest()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for case in args.cases:
         for solver in args.solvers:
@@ -181,7 +191,8 @@ def main():
                     if args.sdpa:
                         command += ["--sdpa", str(Path(args.sdpa).resolve())]
                     command += ["--raw-directory",
-                                str(args.output.parent.resolve() / f"{solver.lower()}-{case}-{repetition}")]
+                                str(args.output.parent.resolve() / (args.output.stem + "-raw") /
+                                    f"{solver.lower()}-{case}-{args.digits}digits-{repetition}")]
                     try:
                         run = subprocess.run(command, capture_output=True, text=True, timeout=args.timeout)
                         row = json.loads(run.stdout.strip().splitlines()[-1])

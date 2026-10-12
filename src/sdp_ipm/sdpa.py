@@ -90,6 +90,8 @@ def parameter_text(digits, bits, *, gmp):
 
 
 def run_sdpa(problem, executable, directory, *, digits=50, timeout=300, gmp=True):
+    if isinstance(digits, bool) or not isinstance(digits, int) or digits <= 0:
+        raise ValueError("digits must be a positive integer")
     directory = Path(directory).resolve()
     directory.mkdir(parents=True, exist_ok=True)
     data, output, parameters = (directory / name for name in ("problem.dat-s", "result.txt", "param.sdpa"))
@@ -103,6 +105,9 @@ def run_sdpa(problem, executable, directory, *, digits=50, timeout=300, gmp=True
     bits = max(256, input_bits + 4*digits + 128)
     parameters.write_text(parameter_text(digits, bits, gmp=gmp), encoding="ascii")
     command = [str(executable), "-ds", str(data), "-o", str(output), "-p", str(parameters)]
+    # Some SDPA versions exit zero even on input errors. Never reuse a result
+    # from an earlier run in the same output directory.
+    output.unlink(missing_ok=True)
     started = perf_counter()
     process = subprocess.run(command, capture_output=True, text=True, timeout=timeout, cwd=directory)
     elapsed = perf_counter() - started

@@ -2,7 +2,7 @@ import pytest
 import sympy as sp
 
 from sdp_ipm import SDPProblem
-from sdp_ipm.sdpa import SDPAScaling, parameter_text, parse_sdpa_result, write_sdpa
+from sdp_ipm.sdpa import SDPAScaling, parameter_text, parse_sdpa_result, run_sdpa, write_sdpa
 
 
 def test_lossless_sdpa_scaling_and_signs(tmp_path):
@@ -34,3 +34,13 @@ def test_parameter_lines_have_labels_for_upstream_scanf(gmp):
     assert all(len(line.split()) == 2 for line in lines)
     assert [line.split()[1] for line in lines[-4:]] == ["xPrint", "XPrint", "YPrint", "infPrint"]
     assert (len(lines) == 15) if gmp else (len(lines) == 14)
+
+
+def test_failed_process_cannot_reuse_stale_output(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from sdp_ipm.instances import suite
+    (tmp_path / "result.txt").write_text("xVec={0} yMat={{{1,0},{0,0}}}")
+    monkeypatch.setattr("sdp_ipm.sdpa.subprocess.run",
+                        lambda *a, **kw: SimpleNamespace(returncode=0, stdout="", stderr=""))
+    with pytest.raises(RuntimeError, match="exit 0"):
+        run_sdpa(suite()[0].problem, "fake-executable", tmp_path)

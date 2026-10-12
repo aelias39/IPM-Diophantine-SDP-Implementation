@@ -18,11 +18,12 @@
       "solver": "exact",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 36.268897100002505,
+      "seconds": 37.59511340002064,
       "status": "certified",
       "iterations": 1524,
       "max_stored_iterate_bits": 513,
       "peak_observed_matrix_bits": 7975,
+      "certificate_file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\exact-sqrt2-0\\certificate.json",
       "exact_certificate": true,
       "exact_primal_feasible": true,
       "exact_dual_feasible": true,
@@ -31,7 +32,7 @@
       "equality_residual": "0",
       "duality_gap": "9.883013321e-36",
       "meets_numerical_target": true,
-      "peak_rss_bytes": 66400256,
+      "peak_rss_bytes": 68444160,
       "stderr": "",
       "repetition": 0
     },
@@ -40,7 +41,7 @@
       "solver": "CLARABEL",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.10054549993947148,
+      "seconds": 0.040635399986058474,
       "status": "optimal_inaccurate",
       "requested_settings": {
         "tol_gap_abs": 1e-35,
@@ -56,8 +57,8 @@
       "equality_residual": "2.664535259e-15",
       "duality_gap": "-1.305622277e-13",
       "meets_numerical_target": false,
-      "peak_rss_bytes": 150634496,
-      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "peak_rss_bytes": 150888448,
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:123: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
       "repetition": 0
     },
     {
@@ -65,7 +66,7 @@
       "solver": "SCS",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.5265324999345466,
+      "seconds": 0.5405666000442579,
       "status": "optimal_inaccurate",
       "requested_settings": {
         "eps_abs": 1e-35,
@@ -80,8 +81,8 @@
       "equality_residual": "3.996802889e-15",
       "duality_gap": "-5.512945656e-11",
       "meets_numerical_target": false,
-      "peak_rss_bytes": 150745088,
-      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "peak_rss_bytes": 151298048,
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:123: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
       "repetition": 0
     },
     {
@@ -92,15 +93,47 @@
       "repetition": 0
     },
     {
+      "case": "sqrt2",
+      "solver": "SDPA",
+      "tolerance": "1/100000000000000000000000000000000000",
+      "arithmetic_backend": "gmpy",
+      "status": "pdFEAS",
+      "seconds": 0.12041790003422648,
+      "precision_bits": 53,
+      "command": [
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
+        "-ds",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\problem.dat-s",
+        "-o",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\result.txt",
+        "-p",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\param.sdpa"
+      ],
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sqrt2-0\\result.txt",
+      "reported_tolerance": "1e-35",
+      "exact_certificate": false,
+      "exact_primal_feasible": true,
+      "exact_dual_feasible": true,
+      "objective": "-2.828427124746032640000000",
+      "objective_error": "1.574576034e-13",
+      "equality_residual": "0",
+      "duality_gap": "2.100560000e-13",
+      "meets_numerical_target": false,
+      "peak_rss_bytes": null,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
       "case": "hidden_gap",
       "solver": "exact",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 3.4298611000413075,
+      "seconds": 3.7423038000706583,
       "status": "certified",
       "iterations": 249,
       "max_stored_iterate_bits": 95,
       "peak_observed_matrix_bits": 2878,
+      "certificate_file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\exact-hidden_gap-0\\certificate.json",
       "exact_certificate": true,
       "exact_primal_feasible": true,
       "exact_dual_feasible": true,
@@ -109,7 +142,7 @@
       "equality_residual": "0",
       "duality_gap": "9.883010754e-36",
       "meets_numerical_target": true,
-      "peak_rss_bytes": 64831488,
+      "peak_rss_bytes": 66396160,
       "stderr": "",
       "repetition": 0
     },
@@ -118,7 +151,7 @@
       "solver": "CLARABEL",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.022786300047300756,
+      "seconds": 0.03554329997859895,
       "status": "optimal_inaccurate",
       "requested_settings": {
         "tol_gap_abs": 1e-35,
@@ -134,8 +167,8 @@
       "equality_residual": "5.551115123e-17",
       "duality_gap": "5.551115123e-17",
       "meets_numerical_target": false,
-      "peak_rss_bytes": 151289856,
-      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "peak_rss_bytes": 151138304,
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:123: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
       "repetition": 0
     },
     {
@@ -143,7 +176,7 @@
       "solver": "SCS",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.2768447999842465,
+      "seconds": 0.49853370001073927,
       "status": "optimal_inaccurate",
       "requested_settings": {
         "eps_abs": 1e-35,
@@ -158,8 +191,8 @@
       "equality_residual": "5.551115123e-17",
       "duality_gap": "3.885780586e-16",
       "meets_numerical_target": false,
-      "peak_rss_bytes": 150237184,
-      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "peak_rss_bytes": 150618112,
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:123: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
       "repetition": 0
     },
     {
@@ -170,15 +203,47 @@
       "repetition": 0
     },
     {
+      "case": "hidden_gap",
+      "solver": "SDPA",
+      "tolerance": "1/100000000000000000000000000000000000",
+      "arithmetic_backend": "gmpy",
+      "status": "pFEAS_dINF",
+      "seconds": 0.07154160004574805,
+      "precision_bits": 53,
+      "command": [
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
+        "-ds",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-hidden_gap-0\\problem.dat-s",
+        "-o",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-hidden_gap-0\\result.txt",
+        "-p",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-hidden_gap-0\\param.sdpa"
+      ],
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-hidden_gap-0\\result.txt",
+      "reported_tolerance": "1e-35",
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": true,
+      "objective": "7.922816251426433760000000e+28",
+      "objective_error": "7.922816251e+28",
+      "equality_residual": "7.922816251e+28",
+      "duality_gap": "7.922816251e+28",
+      "meets_numerical_target": false,
+      "peak_rss_bytes": null,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
       "case": "sos_12",
       "solver": "exact",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 83.15149189997464,
+      "seconds": 84.44216630002484,
       "status": "certified",
       "iterations": 1506,
       "max_stored_iterate_bits": 820,
       "peak_observed_matrix_bits": 30022,
+      "certificate_file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\exact-sos_12-0\\certificate.json",
       "exact_certificate": true,
       "exact_primal_feasible": true,
       "exact_dual_feasible": true,
@@ -188,7 +253,7 @@
       "duality_gap": "9.912839443e-36",
       "meets_numerical_target": true,
       "exact_polynomial_identity": true,
-      "peak_rss_bytes": 73297920,
+      "peak_rss_bytes": 76025856,
       "stderr": "",
       "repetition": 0
     },
@@ -197,7 +262,7 @@
       "solver": "CLARABEL",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.024193700053729117,
+      "seconds": 0.022281999932602048,
       "status": "infeasible",
       "requested_settings": {
         "tol_gap_abs": 1e-35,
@@ -214,7 +279,7 @@
       "solver": "SCS",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.9935908999759704,
+      "seconds": 1.1857331999344751,
       "status": "infeasible_inaccurate",
       "requested_settings": {
         "eps_abs": 1e-35,
@@ -222,7 +287,7 @@
         "max_iters": 100000
       },
       "reason": "no primal/dual candidate returned",
-      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:123: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
       "repetition": 0
     },
     {
@@ -233,15 +298,48 @@
       "repetition": 0
     },
     {
+      "case": "sos_12",
+      "solver": "SDPA",
+      "tolerance": "1/100000000000000000000000000000000000",
+      "arithmetic_backend": "gmpy",
+      "status": "pFEAS_dINF",
+      "seconds": 0.04098379996139556,
+      "precision_bits": 53,
+      "command": [
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
+        "-ds",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\problem.dat-s",
+        "-o",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\result.txt",
+        "-p",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\param.sdpa"
+      ],
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_12-0\\result.txt",
+      "reported_tolerance": "1e-35",
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": true,
+      "objective": "12250.00000000000000000000",
+      "objective_error": "1.000000000e+24",
+      "equality_residual": "1.000000000e+24",
+      "duality_gap": "7.290000000e+106",
+      "meets_numerical_target": false,
+      "exact_polynomial_identity": false,
+      "peak_rss_bytes": null,
+      "stderr": "",
+      "repetition": 0
+    },
+    {
       "case": "sos_20",
       "solver": "exact",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 87.70308300002944,
+      "seconds": 133.46860229992308,
       "status": "certified",
       "iterations": 1506,
       "max_stored_iterate_bits": 925,
       "peak_observed_matrix_bits": 32361,
+      "certificate_file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\exact-sos_20-0\\certificate.json",
       "exact_certificate": true,
       "exact_primal_feasible": true,
       "exact_dual_feasible": true,
@@ -251,7 +349,7 @@
       "duality_gap": "9.912839443e-36",
       "meets_numerical_target": true,
       "exact_polynomial_identity": true,
-      "peak_rss_bytes": 73891840,
+      "peak_rss_bytes": 77058048,
       "stderr": "",
       "repetition": 0
     },
@@ -260,7 +358,7 @@
       "solver": "CLARABEL",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.021749200066551566,
+      "seconds": 0.04038889997173101,
       "status": "infeasible",
       "requested_settings": {
         "tol_gap_abs": 1e-35,
@@ -277,7 +375,7 @@
       "solver": "SCS",
       "tolerance": "1/100000000000000000000000000000000000",
       "arithmetic_backend": "gmpy",
-      "seconds": 0.7056724999565631,
+      "seconds": 0.800731600029394,
       "status": "infeasible_inaccurate",
       "requested_settings": {
         "eps_abs": 1e-35,
@@ -285,7 +383,7 @@
         "max_iters": 100000
       },
       "reason": "no primal/dual candidate returned",
-      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
+      "stderr": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\run.py:123: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n  model.solve(solver=args.worker, **settings)",
       "repetition": 0
     },
     {
@@ -294,6 +392,50 @@
       "status": "skipped",
       "reason": "no executable configured",
       "repetition": 0
+    },
+    {
+      "case": "sos_20",
+      "solver": "SDPA",
+      "tolerance": "1/100000000000000000000000000000000000",
+      "arithmetic_backend": "gmpy",
+      "status": "pFEAS_dINF",
+      "seconds": 0.05519079999066889,
+      "precision_bits": 53,
+      "command": [
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\tmp\\sdpa-windows\\sdpam7-windows\\sdpa.exe",
+        "-ds",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\problem.dat-s",
+        "-o",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\result.txt",
+        "-p",
+        "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\param.sdpa"
+      ],
+      "raw_output": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\benchmarks\\sdpa-sos_20-0\\result.txt",
+      "reported_tolerance": "1e-35",
+      "exact_certificate": false,
+      "exact_primal_feasible": false,
+      "exact_dual_feasible": true,
+      "objective": "12250.00000000000000000000",
+      "objective_error": "1.000000000e+40",
+      "equality_residual": "1.000000000e+40",
+      "duality_gap": "7.290000000e+186",
+      "meets_numerical_target": false,
+      "exact_polynomial_identity": false,
+      "peak_rss_bytes": null,
+      "stderr": "",
+      "repetition": 0
     }
-  ]
+  ],
+  "source_sha256": {
+    "src\\sdp_ipm\\__init__.py": "c388d5f70ac5c2b1ad1ae52bdcfd8f1bf8140f6c765a582330f5bd97cd3f5bd2",
+    "src\\sdp_ipm\\certificate.py": "0079c4365dd35bad23f1faf1b0eb9975abdc6e4b0140819c7689494c4ee6562a",
+    "src\\sdp_ipm\\exact.py": "bb209672f6dbb5f84e4e877765c83030884d7ca10442dc976c0f8cf3230a4555",
+    "src\\sdp_ipm\\instances.py": "6be8da3fe9d4c57e91ae61c52c9ee5d24f870aab31066c13eb9cf35c47830199",
+    "src\\sdp_ipm\\problem.py": "56f425ef074b86bad7d598d2cce9c053e81e91600db933de6063cf2667e715ee",
+    "src\\sdp_ipm\\sdpa.py": "66057e517da18d46e4568ca2b02bc3db2eaf81fea427d7c377cbd1530b557699",
+    "src\\sdp_ipm\\serialization.py": "9da61243a71a25633b452b175360fb39797c98f26b1a35c5aba5d1ef0664ae3a",
+    "src\\sdp_ipm\\solver.py": "9be4dcc141fd415f1a47c2f3a4fc1e39662c709329f679995b569cc01444692b",
+    "src\\sdp_ipm\\sos.py": "ebdeec711796a12f464314da8ea7bac676e4e37da40e6b8cc9371405db29b7d3"
+  },
+  "sdpa_executable_sha256": "0a04f5ce0a6e1fd8c8ab099a64c5b4267674e86cf3fb1f38bd61caab2a1584fe"
 }

@@ -213,8 +213,8 @@ not guarantee reconstruction succeeds. Do not assume that every backend and
 variant has identical precision support.
 
 `benchmarks/macaulay2_cases.m2` reproduces this family with `TraceObj=>true` and
-checks the coefficient ring and exact identity. **Macaulay2/CSDP/MOSEK were not
-installed or executed in this workspace.** SCS and Clarabel comparisons do not
+checks the coefficient ring and exact identity. **Macaulay2, CSDP and MOSEK have not
+been run on these instances.** SCS and Clarabel comparisons do not
 establish failures of those untested backends. The script explicitly supplies the
 same Gram basis, although Macaulay2's internal formulation/preprocessing can still
 differ. The script must be run before claiming a Macaulay2 result.
@@ -242,6 +242,23 @@ run. Peak process memory includes imports/interpreter; observed rational bit siz
 is a different measure and is not peak RSS. Native SDPA-GMP child RSS is currently
 not measured. Exact solves have a supplied feasible start whereas comparison
 backends initialize themselves, so timings do not isolate algorithmic differences.
+
+Standard **SDPA 7.3.9 for Windows** was found in the user's separate
+`sdpam-7.3.9-windows.zip` archive and tested, including ordinary-accuracy controls.
+These results are in `benchmarks/sdpa_results.json`; they are not SDPA-GMP results.
+To reproduce with an available standard SDPA executable:
+
+```powershell
+.\.venv\Scripts\python.exe benchmarks/run.py --digits 6 --solvers SDPA --sdpa C:/path/sdpa.exe --cases sqrt2 sos_0 sos_6 sos_12 sos_20
+```
+
+Exact benchmark runs also export full rational data and primal-dual certificates.
+These can be rechecked independently of the optimizer:
+
+```python
+from sdp_ipm.serialization import check_certificate_file
+assert check_certificate_file("benchmarks/exact-sos_20-0/certificate.json").valid
+```
 
 The SDPA adapter clears denominators to export integer data **without decimal
 input loss**, reverses SDPA's primal/dual sign convention, sets arithmetic/output

@@ -1,4 +1,4 @@
-SDPA start at [Fri Oct 09 16:24:09 2026]
+SDPA start at [Fri Oct 09 16:30:11 2026]
 param  is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_12-0\param.sdpa 
 data   is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_12-0\problem.dat-s  : sparse
 out    is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_12-0\result.txt
@@ -19,10 +19,10 @@ objValPrimal = +7.28999999999514155e+106
 objValDual   = -1.22500000000000000e+004
 p.feas.error = +0.00000000000000000e+000
 d.feas.error = +9.99999999999999983e+023
-total time   = 0.007178
+total time   = 0.005043
 ** Parameters **
 maxIteration = 1000
-epsilonStar  = +9.99999999999999955e-007
+epsilonStar  = +1.00000000000000001e-035
 lambdaStar   = +1.00000000000000000e+004
 omegaStar    = +2.00000000000000000e+000
 lowerBound   = -1.00000000000000002e+100
@@ -30,16 +30,16 @@ upperBound   = +1.00000000000000002e+100
 betaStar     = +1.00000000000000006e-001
 betaBar      = +2.99999999999999989e-001
 gammaStar    = +9.00000000000000022e-001
-epsilonDash  = +9.99999999999999955e-007
+epsilonDash  = +1.00000000000000001e-035
 xPrint       = %+.17e 
 XPrint       = %+.17e 
 YPrint       = %+.17e 
 infPrint     = %+.17e 
 
                          Time(sec)  Ratio(% : MainLoop) 
- Predictor time  =       0.003564,  100.000000
+ Predictor time  =       0.000000,  0.000000
  Corrector time  =       0.000000,  0.000000
- Make bMat time  =       0.003564,  100.000000
+ Make bMat time  =       0.000000,  0.000000
  Make bDia time  =       0.000000,  0.000000
  Make bF1  time  =       0.000000,  0.000000
  Make bF2  time  =       0.000000,  0.000000
@@ -65,12 +65,12 @@ infPrint     = %+.17e
  EigxMatzMatTime =       0.000000,  0.000000
  updateRes       =       0.000000,  0.000000
  EigTime         =       0.000000,  0.000000
- sub_total_bMat  =       -0.000000,  -0.000000
- Main Loop       =       0.003564,  100.000000
+ sub_total_bMat  =       0.003533,  100.000000
+ Main Loop       =       0.003533,  100.000000
  File Check      =       0.000000,  0.000000
  File Change     =       0.000000,  0.000000
- File Read       =       0.003614,  101.402918
- Total           =       0.007178,  201.402918
+ File Read       =       0.001510,  42.739881
+ Total           =       0.005043,  142.739881
 
 xVec = 
 {-7.29000000000000218e+082,-0.00000000000000000e+000,-2.43000000000000129e+082,-0.00000000000000000e+000,-7.29000000000000218e+082}
@@ -86,10 +86,10 @@ yMat =
   {+0.00000000000000000e+000,+7.00000000000000000e+003,+0.00000000000000000e+000 },
   {-8.75000000000000000e+002,+0.00000000000000000e+000,+2.62500000000000000e+003 }   }
 }
-    main loop time = 0.003564
-        total time = 0.007178
+    main loop time = 0.003533
+        total time = 0.005043
   file  check time = 0.000000
   file change time = 0.000000
-  file   read time = 0.003614
-SDPA end at [Fri Oct 09 16:24:09 2026]
-ALL TIME = 0.010931
+  file   read time = 0.001510
+SDPA end at [Fri Oct 09 16:30:11 2026]
+ALL TIME = 0.008380

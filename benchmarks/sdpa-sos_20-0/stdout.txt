@@ -1,4 +1,4 @@
-SDPA (Version 7.3.9) start at [Fri Oct 09 16:24:11 2026]
+SDPA (Version 7.3.9) start at [Fri Oct 09 16:32:40 2026]
 param is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_20-0\param.sdpa
 data  is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_20-0\problem.dat-s : sparse
 out   is C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\sdpa-sos_20-0\result.txt
@@ -21,11 +21,11 @@ objValPrimal = +7.29000000000000268e+186
 objValDual   = -1.22500000000000000e+004
 p.feas.error = +0.00000000000000000e+000
 d.feas.error = +1.00000000000000003e+040
-total time   = 0.005081
-  main loop time = 0.002780
-      total time = 0.005081
+total time   = 0.004462
+  main loop time = 0.002348
+      total time = 0.004462
 file  check time = 0.000000
 file change time = 0.000000
-file   read time = 0.002301
-SDPA end at [Fri Oct 09 16:24:11 2026]
-ALL TIME = 0.008946
+file   read time = 0.002114
+SDPA end at [Fri Oct 09 16:32:40 2026]
+ALL TIME = 0.008605

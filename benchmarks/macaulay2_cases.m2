@@ -22,7 +22,10 @@ scan({0,6,12,20}, k -> (
             print("coefficient ring = " | toString ring s);
             exactRing := coefficientRing(ring s) === QQ;
             print("QQ coefficients = " | toString exactRing);
-            if exactRing then print("exact identity check = " | toString(value(s) == f))
+            if exactRing then (
+                print("exact identity check = " | toString(value(s) == f));
+                print("nonnegative rational weights = " | toString all(coefficients s, c -> c >= 0));
+            )
             else print "numerical decomposition only; no exact identity certified";
         );
     );
