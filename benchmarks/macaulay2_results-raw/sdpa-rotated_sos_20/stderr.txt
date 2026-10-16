@@ -1,0 +1,23 @@
+/usr/share/Macaulay2/Core/startup.m2:135:20:(0):[22]: error: array index 0 out of bounds 0 .. -1
+/usr/share/Macaulay2/SemidefiniteProgramming.m2:761:10:(2):[21]: --back trace--
+/usr/share/Macaulay2/SemidefiniteProgramming.m2:735:26:(2):[20]: --back trace--
+/usr/share/Macaulay2/Core/methods.m2:154:80:(1):[19]: --back trace--
+/usr/share/Macaulay2/Core/option.m2:17:8:(1):[18]: --back trace--
+/usr/share/Macaulay2/SemidefiniteProgramming.m2:397:29:(2):[17]: --back trace--
+/usr/share/Macaulay2/Core/methods.m2:154:80:(1):[16]: --back trace--
+/usr/share/Macaulay2/Core/option.m2:17:8:(1):[15]: --back trace--
+/usr/share/Macaulay2/SumsOfSquares.m2:407:27:(2):[14]: --back trace--
+/usr/share/Macaulay2/Core/methods.m2:154:80:(1):[13]: --back trace--
+/usr/share/Macaulay2/Core/option.m2:17:8:(1):[12]: --back trace--
+/usr/share/Macaulay2/SumsOfSquares.m2:440:5:(2):[11]: --back trace--
+/usr/share/Macaulay2/Core/methods.m2:154:80:(1):[10]: --back trace--
+/usr/share/Macaulay2/Core/option.m2:17:8:(1):[9]: --back trace--
+/usr/share/Macaulay2/SumsOfSquares.m2:443:5:(2):[8]: --back trace--
+/usr/share/Macaulay2/Core/methods.m2:154:80:(1):[7]: --back trace--
+/usr/share/Macaulay2/Core/option.m2:17:8:(1):[6]: --back trace--
+benchmarks/macaulay2_results-raw/sdpa-rotated_sos_20/case.m2:8:5:(3):[5]: --back trace--
+/usr/share/Macaulay2/Core/startup.m2:66:17:(0):[5]: --back trace--
+/usr/share/Macaulay2/Core/Core.m2:101:55:(1):[4]: --back trace--
+/usr/share/Macaulay2/Core/Core.m2:113:22:(1):[2]: --back trace--
+/usr/share/Macaulay2/Core/startup.m2:552:63:(0):[1]: --back trace--
+/usr/share/Macaulay2/Core/startup.m2:662:6:(0): --back trace--

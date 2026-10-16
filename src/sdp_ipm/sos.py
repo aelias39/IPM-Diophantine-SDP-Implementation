@@ -109,3 +109,23 @@ def large_coefficient_case(exponent=12):
     return SOSCase(f"sos_{exponent}", problem, M*M+1,
                    f"Binary quartic with M=10^{exponent}; exact minimum Gram trace M^2+1.",
                    polynomial, (x, y), monomials)
+
+
+def rotated_large_coefficient_case(exponent=6):
+    """The same SOS after u=x+y, v=x-y, keeping the standard monomial basis.
+
+    Congruence by T transfers a strict feasible start and the whole Gram segment.
+    trace(T.T*Q(t)*T)=6*M**2-4*M+8-8*t is minimized at t=-M+1/2.
+    This change of variables makes the numerical formulation much less benign
+    for Macaulay2/CSDP; that observation is configuration/version dependent.
+    """
+    original = large_coefficient_case(exponent)
+    x, y = original.variables
+    M = sp.Integer(10)**exponent
+    T = sp.Matrix([[1, 2, 1], [1, 0, -1], [1, -2, 1]])
+    polynomial = sp.expand((M*(x+y)**2-(x-y)**2)**2 + ((x+y)*(x-y))**2)
+    problem = gram_problem(polynomial, (x, y), original.monomials,
+                           T.T * original.problem.X0 * T)
+    return SOSCase(f"rotated_sos_{exponent}", problem, 6*M*M+4*M+4,
+                   "Large-coefficient quartic after u=x+y, v=x-y; exact trace optimum.",
+                   polynomial, (x, y), original.monomials)

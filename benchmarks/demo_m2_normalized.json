@@ -1,0 +1,25 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "settings": {
+    "TraceObj": false,
+    "RoundTol": 20,
+    "normalize_by_M_squared": true
+  },
+  "protocol": "Fresh M2 process; full SOS workflow including reconstruction. Python independently audits rational Gram matrices. Seconds include M2 startup; not comparable to solve-only timings.",
+  "results": [
+    {
+      "case": "rotated_sos_6",
+      "backend": "CSDP",
+      "transcript": "benchmarks/demo_m2_normalized-raw/csdp-rotated_sos_6/stdout.txt",
+      "seconds": 1.7844123379999957,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    }
+  ],
+  "M2_sha256": "50f74bff4aa1e34093ee70550beee3eacc73ae7dbebd8fb0a406d38dd0576a76",
+  "csdp_sha256": "f95a6a7a56ef175ec31b3c6ad0f98925530f5a293902d0c515abab3eb3f77f25",
+  "sdpa_sha256": "3aa61f867e8d136a96db750d51a8e597e360bad0e4ce70899d9ff1a55ea948d0"
+}

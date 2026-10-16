@@ -40,7 +40,20 @@ def test_failed_process_cannot_reuse_stale_output(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from sdp_ipm.instances import suite
     (tmp_path / "result.txt").write_text("xVec={0} yMat={{{1,0},{0,0}}}")
-    monkeypatch.setattr("sdp_ipm.sdpa.subprocess.run",
+    monkeypatch.setattr("sdp_ipm.sdpa._run_process",
                         lambda *a, **kw: SimpleNamespace(returncode=0, stdout="", stderr=""))
     with pytest.raises(RuntimeError, match="exit 0"):
         run_sdpa(suite()[0].problem, "fake-executable", tmp_path)
+
+
+def test_sdpa_scale_and_stopping_tolerance_are_explicit():
+    lines = parameter_text(65, 512, gmp=True, lambda_star="1e25").splitlines()
+    assert lines[1] == "1e-65 epsilonStar"
+    assert lines[2] == "1e25 lambdaStar"
+    assert lines[9] == "1e-65 epsilonDash"
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "1/3", "nan"])
+def test_invalid_sdpa_initial_scale(value):
+    with pytest.raises(ValueError):
+        parameter_text(35, 512, gmp=True, lambda_star=value)

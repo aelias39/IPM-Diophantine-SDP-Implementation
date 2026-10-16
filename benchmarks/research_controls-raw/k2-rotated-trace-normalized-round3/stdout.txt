@@ -1,0 +1,46 @@
+M2_VERSION      1.22
+4901 4   9999 3    15101 2 2   9999   3   4901 4
+----x  + ----x y + -----x y  + ----x*y  + ----y
+5000     2500       2500       2500       5000
+Solving SOS optimization problem...
+Executing CSDP
+Input file: /tmp/M2-1070-0/2.dat-s
+Output file: /tmp/M2-1070-0/3
+CSDP 6.2.0
+Iter:  0 Ap: 0.00e+00 Pobj: -5.2870782e+01 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -1.0265998e+02 Ad: 8.10e-01 Dobj:  1.3187271e+01 
+Iter:  2 Ap: 1.00e+00 Pobj: -3.9502793e+01 Ad: 9.00e-01 Dobj:  6.2170116e+00 
+Iter:  3 Ap: 9.00e-01 Pobj: -5.0683452e-01 Ad: 9.00e-01 Dobj:  4.9768927e+00 
+Iter:  4 Ap: 7.98e-02 Pobj:  3.4831449e+00 Ad: 4.78e-01 Dobj:  4.0879080e+00 
+Iter:  5 Ap: 1.00e+00 Pobj:  4.0298197e+00 Ad: 9.00e-01 Dobj:  4.1011373e+00 
+Iter:  6 Ap: 9.00e-01 Pobj:  4.0707378e+00 Ad: 9.00e-01 Dobj:  4.0856313e+00 
+Iter:  7 Ap: 1.00e+00 Pobj:  4.0789166e+00 Ad: 9.00e-01 Dobj:  4.0809809e+00 
+Iter:  8 Ap: 1.00e+00 Pobj:  4.0792895e+00 Ad: 1.00e+00 Dobj:  4.0801297e+00 
+Iter:  9 Ap: 9.00e-01 Pobj:  4.0799512e+00 Ad: 1.00e+00 Dobj:  4.0800519e+00 
+Iter: 10 Ap: 1.00e+00 Pobj:  4.0799989e+00 Ad: 1.00e+00 Dobj:  4.0800001e+00 
+Iter: 11 Ap: 1.00e+00 Pobj:  4.0799999e+00 Ad: 1.00e+00 Dobj:  4.0800000e+00 
+Iter: 12 Ap: 9.00e-01 Pobj:  4.0800000e+00 Ad: 1.00e+00 Dobj:  4.0800000e+00 
+Success: SDP solved
+Primal objective value: 4.0800000e+00 
+Dual objective value: 4.0800000e+00 
+Relative primal infeasibility: 0.00e+00 
+Relative dual infeasibility: 0.00e+00 
+Real Relative Gap: 8.07e-10 
+XZ Relative Gap: 8.07e-10 
+DIMACS error measures: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 8.07e-10 8.07e-10
+
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+rounding step #4
+rounding step #5
+rounding step #6
+rounding step #7
+rounding step #8
+rounding step #9
+rounding step #10
+rounding step #11
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {4901/5000, 9999/5000, 6272799/6400000, 9999/5000, 13056481/3200000, 9999/5000, 6272799/6400000, 9999/5000, 4901/5000}
+M2_EXACT_SOS    true

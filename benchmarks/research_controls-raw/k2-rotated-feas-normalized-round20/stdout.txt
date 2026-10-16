@@ -1,0 +1,36 @@
+M2_VERSION      1.22
+4901 4   9999 3    15101 2 2   9999   3   4901 4
+----x  + ----x y + -----x y  + ----x*y  + ----y
+5000     2500       2500       2500       5000
+Solving SOS feasibility problem...
+Executing CSDP
+Input file: /tmp/M2-1238-0/2.dat-s
+Output file: /tmp/M2-1238-0/3
+CSDP 6.2.0
+This is a pure dual feasibility problem.
+Iter:  0 Ap: 0.00e+00 Pobj: -2.6435391e+01 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -5.3071226e+01 Ad: 8.10e-01 Dobj:  0.0000000e+00 
+Iter:  2 Ap: 1.00e+00 Pobj: -2.1504663e+01 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  3 Ap: 9.00e-01 Pobj: -1.9072630e+00 Ad: 8.10e-01 Dobj:  0.0000000e+00 
+Iter:  4 Ap: 1.00e+00 Pobj: -1.5185545e+00 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  5 Ap: 9.00e-01 Pobj: -1.7169883e-01 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  6 Ap: 2.25e-02 Pobj: -1.4495425e-02 Ad: 3.49e-01 Dobj:  0.0000000e+00 
+Iter:  7 Ap: 9.00e-01 Pobj: -2.3942870e-03 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  8 Ap: 1.00e+00 Pobj: -6.1426714e-03 Ad: 7.29e-01 Dobj:  0.0000000e+00 
+Iter:  9 Ap: 9.00e-01 Pobj: -1.3817937e-03 Ad: 1.00e+00 Dobj:  0.0000000e+00 
+Success: SDP solved
+Primal objective value: -1.9604000e-40 
+Dual objective value: 0.0000000e+00 
+Relative primal infeasibility: 1.00e-40 
+Relative dual infeasibility: 4.48e-17 
+Real Relative Gap: 1.96e-40 
+XZ Relative Gap: 6.04e-40 
+DIMACS error measures: 1.00e-40 0.00e+00 7.81e-17 0.00e+00 1.96e-40 6.04e-40
+
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #20
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {4901/5000, 9999/5000, 1605687169/1638400000, 9999/5000, 3342608511/819200000, 9999/5000, 1605687169/1638400000, 9999/5000, 4901/5000}
+M2_EXACT_SOS    true

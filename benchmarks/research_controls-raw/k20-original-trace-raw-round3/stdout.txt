@@ -1,0 +1,81 @@
+M2_VERSION      1.22
+                                          4                         2 2    4
+10000000000000000000000000000000000000000x  - 199999999999999999999x y  + y
+Solving SOS optimization problem...
+Executing CSDP
+Input file: /tmp/M2-3538-0/2.dat-s
+Output file: /tmp/M2-3538-0/3
+CSDP 6.2.0
+Iter:  0 Ap: 0.00e+00 Pobj: -2.6969385e+41 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -2.2715860e+41 Ad: 9.00e-01 Dobj:  1.8129718e+40 
+Iter:  2 Ap: 4.71e-02 Pobj: -2.3654330e+40 Ad: 5.31e-01 Dobj: -1.1269395e+39 
+Iter:  3 Ap: 1.00e+00 Pobj: -5.2071925e+39 Ad: 9.00e-01 Dobj:  4.1584374e+38 
+Iter:  4 Ap: 1.00e+00 Pobj: -8.0633191e+38 Ad: 9.00e-01 Dobj:  2.6302042e+38 
+Iter:  5 Ap: 1.00e+00 Pobj: -1.1671906e+38 Ad: 9.00e-01 Dobj:  1.0498105e+38 
+Iter:  6 Ap: 1.00e+00 Pobj: -1.3263198e+37 Ad: 9.00e-01 Dobj:  2.9668689e+37 
+Iter:  7 Ap: 1.00e+00 Pobj: -1.0707670e+36 Ad: 9.00e-01 Dobj:  4.8853771e+36 
+Iter:  8 Ap: 1.00e+00 Pobj: -3.7738917e+34 Ad: 9.00e-01 Dobj:  5.5938559e+35 
+Iter:  9 Ap: 1.00e+00 Pobj: -8.5867898e+32 Ad: 9.00e-01 Dobj:  5.7800388e+34 
+Iter: 10 Ap: 9.00e-01 Pobj: -1.0491880e+32 Ad: 9.00e-01 Dobj:  5.8274507e+33 
+Iter: 11 Ap: 9.00e-01 Pobj: -1.1114000e+31 Ad: 9.00e-01 Dobj:  5.8429811e+32 
+Iter: 12 Ap: 9.00e-01 Pobj: -1.1114116e+30 Ad: 9.00e-01 Dobj:  5.8460180e+31 
+Iter: 13 Ap: 9.00e-01 Pobj: -1.1114131e+29 Ad: 9.00e-01 Dobj:  5.8470053e+30 
+Iter: 14 Ap: 9.00e-01 Pobj: -1.1114133e+28 Ad: 9.00e-01 Dobj:  5.8473262e+29 
+Iter: 15 Ap: 9.00e-01 Pobj: -1.1114133e+27 Ad: 9.00e-01 Dobj:  5.8474305e+28 
+Iter: 16 Ap: 8.10e-01 Pobj: -2.1116854e+26 Ad: 9.00e-01 Dobj:  5.8474644e+27 
+Iter: 17 Ap: 9.00e-01 Pobj: -2.1116854e+25 Ad: 9.00e-01 Dobj:  5.8474777e+26 
+Iter: 18 Ap: 9.00e-01 Pobj: -2.1116854e+24 Ad: 9.00e-01 Dobj:  5.8474820e+25 
+Iter: 19 Ap: 9.00e-01 Pobj: -2.1116854e+23 Ad: 9.00e-01 Dobj:  5.8474834e+24 
+Iter: 20 Ap: 8.10e-01 Pobj: -4.0122022e+22 Ad: 9.00e-01 Dobj:  5.8474839e+23 
+Iter: 21 Ap: 9.00e-01 Pobj: -4.0122022e+21 Ad: 9.00e-01 Dobj:  5.8474841e+22 
+Iter: 22 Ap: 9.00e-01 Pobj: -4.0122022e+20 Ad: 9.00e-01 Dobj:  5.8474841e+21 
+Iter: 23 Ap: 9.00e-01 Pobj: -4.0122022e+19 Ad: 9.00e-01 Dobj:  5.8474841e+20 
+Iter: 24 Ap: 9.00e-01 Pobj: -4.0122022e+18 Ad: 9.00e-01 Dobj:  5.8474841e+19 
+Iter: 25 Ap: 8.10e-01 Pobj: -7.6231842e+17 Ad: 9.00e-01 Dobj:  5.8474841e+18 
+Iter: 26 Ap: 9.00e-01 Pobj: -7.6231842e+16 Ad: 9.00e-01 Dobj:  5.8474841e+17 
+Iter: 27 Ap: 9.00e-01 Pobj: -7.6231842e+15 Ad: 9.00e-01 Dobj:  5.8474841e+16 
+Iter: 28 Ap: 9.00e-01 Pobj: -7.6231842e+14 Ad: 9.00e-01 Dobj:  5.8474841e+15 
+Iter: 29 Ap: 9.00e-01 Pobj: -7.6231842e+13 Ad: 9.00e-01 Dobj:  5.8474841e+14 
+Iter: 30 Ap: 8.10e-01 Pobj: -1.4484050e+13 Ad: 9.00e-01 Dobj:  5.8474841e+13 
+Iter: 31 Ap: 9.00e-01 Pobj: -1.4484050e+12 Ad: 9.00e-01 Dobj:  5.8474841e+12 
+Iter: 32 Ap: 9.00e-01 Pobj: -1.4484050e+11 Ad: 9.00e-01 Dobj:  5.8474841e+11 
+Iter: 33 Ap: 9.00e-01 Pobj: -1.4484050e+10 Ad: 9.00e-01 Dobj:  5.8474841e+10 
+Iter: 34 Ap: 9.00e-01 Pobj: -1.4484050e+09 Ad: 9.00e-01 Dobj:  5.8474841e+09 
+Iter: 35 Ap: 8.10e-01 Pobj: -2.7519695e+08 Ad: 9.00e-01 Dobj:  5.8474841e+08 
+Iter: 36 Ap: 9.00e-01 Pobj: -2.7519695e+07 Ad: 9.00e-01 Dobj:  5.8474841e+07 
+Iter: 37 Ap: 9.00e-01 Pobj: -2.7519695e+06 Ad: 9.00e-01 Dobj:  5.8474841e+06 
+Iter: 38 Ap: 1.00e+00 Pobj: -1.7066800e+06 Ad: 9.00e-01 Dobj:  2.1207604e+06 
+Iter: 39 Ap: 1.00e+00 Pobj: -3.7174205e+05 Ad: 9.00e-01 Dobj:  5.4664388e+05 
+Iter: 40 Ap: 1.00e+00 Pobj: -8.8334961e+04 Ad: 9.00e-01 Dobj:  1.3416585e+05 
+Iter: 41 Ap: 9.00e-01 Pobj: -8.8334961e+03 Ad: 9.00e-01 Dobj:  1.3416585e+04 
+Iter: 42 Ap: 1.00e+00 Pobj: -3.9733173e+03 Ad: 9.00e-01 Dobj:  4.9176441e+03 
+Iter: 43 Ap: 9.00e-01 Pobj: -3.9733173e+02 Ad: 9.00e-01 Dobj:  4.9176441e+02 
+Iter: 44 Ap: 9.00e-01 Pobj: -3.9733173e+01 Ad: 9.00e-01 Dobj:  4.9176441e+01 
+Iter: 45 Ap: 9.00e-01 Pobj: -3.9733173e+00 Ad: 9.00e-01 Dobj:  4.9176441e+00 
+Iter: 46 Ap: 9.00e-01 Pobj: -3.9733173e-01 Ad: 9.00e-01 Dobj:  4.9176441e-01 
+Iter: 47 Ap: 9.00e-01 Pobj: -3.9733173e-02 Ad: 9.00e-01 Dobj:  4.9176441e-02 
+Iter: 48 Ap: 9.00e-01 Pobj: -3.9733173e-03 Ad: 9.00e-01 Dobj:  4.9176441e-03 
+Iter: 49 Ap: 9.00e-01 Pobj: -3.9733173e-04 Ad: 9.00e-01 Dobj:  4.9176441e-04 
+Iter: 50 Ap: 1.00e+00 Pobj: -1.5745459e-04 Ad: 9.00e-01 Dobj:  1.9088557e-04 
+Iter: 51 Ap: 9.00e-01 Pobj: -1.5745459e-05 Ad: 9.00e-01 Dobj:  1.9088557e-05 
+Iter: 52 Ap: 1.00e+00 Pobj: -1.2321652e-06 Ad: 9.00e-01 Dobj:  3.0178025e-06 
+Iter: 53 Ap: 1.00e+00 Pobj: -1.9246727e-08 Ad: 9.00e-01 Dobj:  3.1910171e-07 
+Iter: 54 Ap: 1.00e+00 Pobj: -1.2463715e-08 Ad: 9.00e-01 Dobj:  4.3125878e-08 
+Iter: 55 Ap: 9.00e-01 Pobj: -1.2441888e-09 Ad: 9.00e-01 Dobj:  4.3125878e-09 
+Success: SDP solved
+Primal objective value: -1.2441888e-09 
+Dual objective value: 4.3125878e-09 
+Relative primal infeasibility: 0.00e+00 
+Relative dual infeasibility: 3.83e-54 
+Real Relative Gap: 5.56e-09 
+XZ Relative Gap: 6.04e-09 
+DIMACS error measures: 0.00e+00 0.00e+00 3.83e-54 0.00e+00 5.56e-09 6.04e-09
+
+updating dual solution
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {10000000000000000000000000000000000000000, 0, -499999999999999999998/5, 0, 1/5, 0, -499999999999999999998/5, 0, 1}
+M2_EXACT_SOS    true

@@ -1,0 +1,11 @@
+--- sdpa_struct.h.original	2026-10-12 06:48:46.079240148 -0500
++++ sdpa_struct.h	2026-10-12 06:48:46.119303997 -0500
+@@ -20,7 +20,7 @@
+ ------------------------------------------------------------- */
+ 
+ // printing presicion of such as vector 
+-#define P_FORMAT "%+18.12Fe"
++#define P_FORMAT "%+.200Fe"
+ 
+ #ifndef __sdpa_struct_h__
+ #define __sdpa_struct_h__

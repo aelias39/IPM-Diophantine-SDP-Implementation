@@ -1,0 +1,56 @@
+M2_VERSION      1.22
+49990001 4   99999999 3    150010001 2 2   99999999   3   49990001 4
+--------x  + --------x y + ---------x y  + --------x*y  + --------y
+50000000     25000000       25000000       25000000       50000000
+Solving SOS optimization problem...
+Executing CSDP
+Input file: /tmp/M2-1521-0/2.dat-s
+Output file: /tmp/M2-1521-0/3
+CSDP 6.2.0
+Iter:  0 Ap: 0.00e+00 Pobj: -5.3927982e+01 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -1.0334069e+02 Ad: 8.10e-01 Dobj:  1.3160039e+01 
+Iter:  2 Ap: 1.00e+00 Pobj: -4.0121902e+01 Ad: 9.00e-01 Dobj:  6.2009209e+00 
+Iter:  3 Ap: 9.00e-01 Pobj: -9.4479337e-01 Ad: 9.00e-01 Dobj:  4.9584717e+00 
+Iter:  4 Ap: 1.50e-01 Pobj:  2.8756478e+00 Ad: 6.56e-01 Dobj:  3.9889003e+00 
+Iter:  5 Ap: 9.00e-01 Pobj:  3.8444410e+00 Ad: 9.00e-01 Dobj:  4.0159309e+00 
+Iter:  6 Ap: 9.00e-01 Pobj:  3.9781712e+00 Ad: 9.00e-01 Dobj:  4.0082979e+00 
+Iter:  7 Ap: 1.00e+00 Pobj:  3.9998713e+00 Ad: 9.00e-01 Dobj:  4.0029337e+00 
+Iter:  8 Ap: 1.00e+00 Pobj:  4.0007346e+00 Ad: 9.00e-01 Dobj:  4.0011402e+00 
+Iter:  9 Ap: 1.00e+00 Pobj:  4.0007652e+00 Ad: 9.00e-01 Dobj:  4.0008654e+00 
+Iter: 10 Ap: 1.00e+00 Pobj:  4.0007955e+00 Ad: 9.00e-01 Dobj:  4.0008104e+00 
+Iter: 11 Ap: 1.00e+00 Pobj:  4.0007998e+00 Ad: 9.00e-01 Dobj:  4.0008012e+00 
+Iter: 12 Ap: 9.00e-01 Pobj:  4.0008000e+00 Ad: 1.00e+00 Dobj:  4.0008000e+00 
+Success: SDP solved
+Primal objective value: 4.0008000e+00 
+Dual objective value: 4.0008000e+00 
+Relative primal infeasibility: 1.03e-13 
+Relative dual infeasibility: 0.00e+00 
+Real Relative Gap: 1.84e-09 
+XZ Relative Gap: 1.84e-09 
+DIMACS error measures: 1.03e-13 0.00e+00 0.00e+00 0.00e+00 1.84e-09 1.84e-09
+
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+rounding step #4
+rounding step #5
+rounding step #6
+rounding step #7
+rounding step #8
+rounding step #9
+rounding step #10
+rounding step #11
+rounding step #12
+rounding step #13
+rounding step #14
+rounding step #15
+rounding step #16
+rounding step #17
+rounding step #18
+rounding step #19
+rounding step #20
+rounding step #21
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {49990001/50000000, 99999999/50000000, 4095180816161/4096000000000, 99999999/50000000, 8193638465759/2048000000000, 99999999/50000000, 4095180816161/4096000000000, 99999999/50000000, 49990001/50000000}
+M2_EXACT_SOS    true

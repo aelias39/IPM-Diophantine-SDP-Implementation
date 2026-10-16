@@ -47,8 +47,10 @@ def peak_rss_bytes():
 
 def cases():
     from sdp_ipm.instances import suite
-    from sdp_ipm.sos import large_coefficient_case
-    return {c.name: c for c in suite() + [large_coefficient_case(k) for k in (0, 6, 12, 20)]}
+    from sdp_ipm.sos import large_coefficient_case, rotated_large_coefficient_case
+    return {c.name: c for c in suite() +
+            [large_coefficient_case(k) for k in (0, 6, 12, 20)] +
+            [rotated_large_coefficient_case(k) for k in (0, 6, 12, 20)]}
 
 
 def audit(case, X, y, tolerance):
@@ -78,6 +80,24 @@ def audit(case, X, y, tolerance):
     return result
 
 
+def project_and_certify(problem, X, y, tolerance):
+    """Give the numerical baseline a fair chance at an EXACT certificate too.
+
+    Orthogonally project onto the rational equalities, then check both PSD cones
+    and the absolute gap. Projection alone proves nothing about positivity.
+    This does not use the known optimum and never repairs a failed certificate
+    by declaring a numerical tolerance sufficient.
+    """
+    import sympy as sp
+    from sdp_ipm import verify_certificate
+    from sdp_ipm.exact import inner
+    from sdp_ipm.problem import Geometry
+    geometry = Geometry(problem)
+    residual = sp.Matrix([inner(a, X)-b for a, b in zip(geometry.A, geometry.b)])
+    projected = X - geometry.adjoint(geometry.gram_inverse * residual)
+    return projected, verify_certificate(problem, projected, y, tolerance)
+
+
 def worker(args):
     import sympy as sp
     from sdp_ipm import SolverOptions, solve
@@ -101,8 +121,21 @@ def worker(args):
     elif args.worker in ("SDPA", "SDPA-GMP"):
         executable = args.sdpa_gmp if args.worker == "SDPA-GMP" else args.sdpa
         X, y, metadata = run_sdpa(case.problem, executable, args.raw_directory,
-                                 digits=args.digits, timeout=args.timeout-5, gmp=args.worker == "SDPA-GMP")
+                                 digits=args.digits, timeout=args.timeout-5, gmp=args.worker == "SDPA-GMP",
+                                 settings_digits=args.sdpa_settings_digits, lambda_star=args.sdpa_lambda)
         result.update(metadata)
+        if args.worker == "SDPA-GMP":
+            started = perf_counter()
+            projected, certificate = project_and_certify(case.problem, X, y, tolerance)
+            result["certification_seconds"] = perf_counter()-started
+            result["solve_and_certify_seconds"] = result["seconds"]+result["certification_seconds"]
+            result["projected_exact_certificate"] = certificate.valid
+            result["projection_max_entry_change"] = str(max(abs(v) for v in projected-X))
+            if certificate.valid:
+                from sdp_ipm.serialization import write_certificate
+                path = Path(args.raw_directory).resolve() / "projected-certificate.json"
+                write_certificate(path, case.problem, projected, y, tolerance)
+                result["projected_certificate_file"] = str(path)
     else:
         import cvxpy as cp
         import numpy as np
@@ -128,7 +161,10 @@ def worker(args):
         X = sp.ImmutableMatrix([[sp.Rational(float(v)) for v in row] for row in Xvar.value])
         y = sp.ImmutableMatrix([-sp.Rational(float(c.dual_value)) for c in constraints])
     result.update(audit(case, X, y, tolerance))
-    result["peak_rss_bytes"] = peak_rss_bytes() if args.worker not in ("SDPA", "SDPA-GMP") else None
+    result["peak_rss_bytes"] = (result.get("child_peak_rss_bytes") if args.worker in ("SDPA", "SDPA-GMP")
+                                else peak_rss_bytes())
+    if args.worker in ("SDPA", "SDPA-GMP"):
+        result["python_worker_peak_rss_bytes"] = peak_rss_bytes()
     return result
 
 
@@ -140,6 +176,9 @@ def main():
     parser.add_argument("--solvers", nargs="+", default=["exact", "CLARABEL", "SCS", "SDPA-GMP"])
     parser.add_argument("--sdpa-gmp", default=shutil.which("sdpa_gmp"))
     parser.add_argument("--sdpa", default=shutil.which("sdpa"))
+    parser.add_argument("--sdpa-lambda", default="1e4", help="SDPA initial scale lambdaStar (decimal)")
+    parser.add_argument("--sdpa-settings-digits", type=int,
+                        help="Tighten SDPA's relative stopping tolerance independently of the absolute audit target")
     parser.add_argument("--timeout", type=float, default=300)
     parser.add_argument("--output", type=Path, default=Path("benchmarks/results.json"))
     parser.add_argument("--worker", choices=["exact", "CLARABEL", "SCS", "SDPA-GMP", "SDPA"])
@@ -170,13 +209,16 @@ def main():
     report = {"platform": platform.platform(), "python": sys.version, "versions": versions,
               "digits": args.digits, "repeats": args.repeats,
               "protocol": "Fresh process per trial; seconds exclude imports and include solve; exact audits untimed. "
-                          "RSS includes interpreter/imports. External SDPA-GMP RSS is not measured. "
+                          "Exact RSS includes interpreter/imports; native SDPA RSS uses GNU time when available. "
+                          "GMP also gets an independently timed rational projection/certificate attempt. "
                           "Different feasibility initialization costs; synthetic cases only.", "results": []}
     root = Path(__file__).resolve().parents[1]
     report["source_sha256"] = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                                for p in sorted((root / "src" / "sdp_ipm").glob("*.py"))}
     if args.sdpa:
         report["sdpa_executable_sha256"] = hashlib.sha256(Path(args.sdpa).read_bytes()).hexdigest()
+    if args.sdpa_gmp:
+        report["sdpa_gmp_executable_sha256"] = hashlib.sha256(Path(args.sdpa_gmp).read_bytes()).hexdigest()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for case in args.cases:
         for solver in args.solvers:
@@ -190,6 +232,9 @@ def main():
                         command += ["--sdpa-gmp", str(Path(args.sdpa_gmp).resolve())]
                     if args.sdpa:
                         command += ["--sdpa", str(Path(args.sdpa).resolve())]
+                    command += ["--sdpa-lambda", args.sdpa_lambda]
+                    if args.sdpa_settings_digits is not None:
+                        command += ["--sdpa-settings-digits", str(args.sdpa_settings_digits)]
                     command += ["--raw-directory",
                                 str(args.output.parent.resolve() / (args.output.stem + "-raw") /
                                     f"{solver.lower()}-{case}-{args.digits}digits-{repetition}")]

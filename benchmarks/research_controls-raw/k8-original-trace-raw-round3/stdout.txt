@@ -1,0 +1,49 @@
+M2_VERSION      1.22
+                  4             2 2    4
+10000000000000000x  - 199999999x y  + y
+Solving SOS optimization problem...
+Executing CSDP
+Input file: /tmp/M2-2641-0/2.dat-s
+Output file: /tmp/M2-2641-0/3
+CSDP 6.2.0
+Iter:  0 Ap: 0.00e+00 Pobj: -2.6969385e+17 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -2.2715860e+17 Ad: 9.00e-01 Dobj:  1.8129718e+16 
+Iter:  2 Ap: 4.71e-02 Pobj: -2.3654264e+16 Ad: 5.31e-01 Dobj: -1.1269416e+15 
+Iter:  3 Ap: 1.00e+00 Pobj: -5.2071822e+15 Ad: 9.00e-01 Dobj:  4.1584283e+14 
+Iter:  4 Ap: 1.00e+00 Pobj: -8.0633048e+14 Ad: 9.00e-01 Dobj:  2.6302002e+14 
+Iter:  5 Ap: 1.00e+00 Pobj: -1.1671882e+14 Ad: 9.00e-01 Dobj:  1.0498087e+14 
+Iter:  6 Ap: 1.00e+00 Pobj: -1.3263168e+13 Ad: 9.00e-01 Dobj:  2.9668620e+13 
+Iter:  7 Ap: 1.00e+00 Pobj: -1.0707645e+12 Ad: 9.00e-01 Dobj:  4.8853656e+12 
+Iter:  8 Ap: 1.00e+00 Pobj: -3.7738902e+10 Ad: 9.00e-01 Dobj:  5.5938440e+11 
+Iter:  9 Ap: 1.00e+00 Pobj: -8.5868028e+08 Ad: 9.00e-01 Dobj:  5.7800271e+10 
+Iter: 10 Ap: 9.00e-01 Pobj: -1.0491897e+08 Ad: 9.00e-01 Dobj:  5.8274390e+09 
+Iter: 11 Ap: 9.00e-01 Pobj: -1.1114017e+07 Ad: 9.00e-01 Dobj:  5.8429694e+08 
+Iter: 12 Ap: 9.00e-01 Pobj: -1.1114134e+06 Ad: 9.00e-01 Dobj:  5.8460063e+07 
+Iter: 13 Ap: 9.00e-01 Pobj: -1.1114149e+05 Ad: 9.00e-01 Dobj:  5.8469936e+06 
+Iter: 14 Ap: 9.00e-01 Pobj: -1.1114151e+04 Ad: 9.00e-01 Dobj:  5.8473145e+05 
+Iter: 15 Ap: 9.00e-01 Pobj: -1.1114151e+03 Ad: 9.00e-01 Dobj:  5.8474188e+04 
+Iter: 16 Ap: 8.10e-01 Pobj: -2.1116888e+02 Ad: 1.00e+00 Dobj:  3.7660984e-02 
+Iter: 17 Ap: 9.00e-01 Pobj: -2.1116888e+01 Ad: 9.00e-01 Dobj:  3.7660955e-03 
+Iter: 18 Ap: 9.00e-01 Pobj: -2.1116888e+00 Ad: 9.00e-01 Dobj:  3.7660954e-04 
+Iter: 19 Ap: 9.00e-01 Pobj: -2.1116888e-01 Ad: 9.00e-01 Dobj:  3.7660954e-05 
+Iter: 20 Ap: 1.00e+00 Pobj: -7.0403506e-02 Ad: 1.00e+00 Dobj:  3.5199764e-02 
+Iter: 21 Ap: 9.00e-01 Pobj: -7.0389662e-03 Ad: 1.00e+00 Dobj:  1.5386865e-06 
+Iter: 22 Ap: 1.00e+00 Pobj: -2.3509513e-03 Ad: 1.00e+00 Dobj:  1.1693011e-03 
+Iter: 23 Ap: 9.00e-01 Pobj: -2.3509515e-04 Ad: 1.00e+00 Dobj:  1.3240879e-11 
+Iter: 24 Ap: 1.00e+00 Pobj: -7.5730219e-13 Ad: 1.00e+00 Dobj:  1.4638839e-13 
+Success: SDP solved
+Primal objective value: -7.5730219e-13 
+Dual objective value: 1.4638839e-13 
+Relative primal infeasibility: 1.11e-16 
+Relative dual infeasibility: 0.00e+00 
+Real Relative Gap: 9.04e-13 
+XZ Relative Gap: 9.04e-13 
+DIMACS error measures: 1.11e-16 0.00e+00 0.00e+00 0.00e+00 9.04e-13 9.04e-13
+
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {10000000000000000, 0, -199999999/2, 0, 0, 0, -199999999/2, 0, 1}
+M2_EXACT_SOS    true

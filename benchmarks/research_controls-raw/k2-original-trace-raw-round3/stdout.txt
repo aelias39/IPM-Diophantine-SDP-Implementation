@@ -1,0 +1,43 @@
+M2_VERSION      1.22
+      4       2 2    4
+10000x  - 199x y  + y
+Solving SOS optimization problem...
+Executing CSDP
+Input file: /tmp/M2-1294-0/2.dat-s
+Output file: /tmp/M2-1294-0/3
+CSDP 6.2.0
+Iter:  0 Ap: 0.00e+00 Pobj: -2.6972082e+05 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -2.2493151e+05 Ad: 9.00e-01 Dobj:  1.8015902e+04 
+Iter:  2 Ap: 3.43e-02 Pobj: -1.6127163e+04 Ad: 4.78e-01 Dobj: -1.4605693e+03 
+Iter:  3 Ap: 1.00e+00 Pobj: -4.0421393e+03 Ad: 9.00e-01 Dobj:  3.0794152e+02 
+Iter:  4 Ap: 1.00e+00 Pobj: -5.6617743e+02 Ad: 9.00e-01 Dobj:  1.9561324e+02 
+Iter:  5 Ap: 1.00e+00 Pobj: -6.1863361e+01 Ad: 9.00e-01 Dobj:  6.2078325e+01 
+Iter:  6 Ap: 1.00e+00 Pobj: -5.9593676e+00 Ad: 9.00e-01 Dobj:  1.2330439e+01 
+Iter:  7 Ap: 1.00e+00 Pobj: -1.4517802e+00 Ad: 1.00e+00 Dobj:  6.8685970e-01 
+Iter:  8 Ap: 7.29e-01 Pobj: -1.7632521e-01 Ad: 1.00e+00 Dobj:  2.9781513e-01 
+Iter:  9 Ap: 1.00e+00 Pobj: -1.9619643e-01 Ad: 1.00e+00 Dobj:  4.0873743e-02 
+Iter: 10 Ap: 1.00e+00 Pobj: -4.2076209e-02 Ad: 1.00e+00 Dobj:  1.7191333e-02 
+Iter: 11 Ap: 1.00e+00 Pobj: -1.0069600e-02 Ad: 1.00e+00 Dobj:  4.7472853e-03 
+Iter: 12 Ap: 1.00e+00 Pobj: -2.4816345e-03 Ad: 1.00e+00 Dobj:  1.2225869e-03 
+Iter: 13 Ap: 1.00e+00 Pobj: -6.1813059e-04 Ad: 1.00e+00 Dobj:  3.0792476e-04 
+Iter: 14 Ap: 9.00e-01 Pobj: -6.1813059e-05 Ad: 1.00e+00 Dobj:  6.7514896e-15 
+Iter: 15 Ap: 1.00e+00 Pobj: -4.1209342e-06 Ad: 1.00e+00 Dobj:  2.0603717e-06 
+Iter: 16 Ap: 1.00e+00 Pobj: -2.7472973e-07 Ad: 1.00e+00 Dobj:  1.3736402e-07 
+Iter: 17 Ap: 1.00e+00 Pobj: -1.8315319e-08 Ad: 1.00e+00 Dobj:  9.1576557e-09 
+Iter: 18 Ap: 9.00e-01 Pobj: -1.8315318e-09 Ad: 1.00e+00 Dobj:  8.3652524e-17 
+Success: SDP solved
+Primal objective value: -1.8315318e-09 
+Dual objective value: 8.3652524e-17 
+Relative primal infeasibility: 0.00e+00 
+Relative dual infeasibility: 0.00e+00 
+Real Relative Gap: 1.83e-09 
+XZ Relative Gap: 1.83e-09 
+DIMACS error measures: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 1.83e-09 1.83e-09
+
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {10000, 0, -199/2, 0, 0, 0, -199/2, 0, 1}
+M2_EXACT_SOS    true

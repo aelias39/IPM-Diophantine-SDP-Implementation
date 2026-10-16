@@ -1,0 +1,20 @@
+M2_VERSION      1.22
+         4             3              2 2               3            4
+99980002x  + 399999996x y + 600040004x y  + 399999996x*y  + 99980002y
+Solving SOS optimization problem...
+Executing CSDP
+Input file: /tmp/M2-1409-0/2.dat-s
+Output file: /tmp/M2-1409-0/3
+CSDP 6.2.0
+Iter:  0 Ap: 0.00e+00 Pobj: -5.3927982e+09 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -9.8511676e+09 Ad: 9.00e-01 Dobj:  1.3152393e+09 
+Iter:  2 Ap: 6.46e-02 Pobj: -5.8732077e+08 Ad: 6.56e-01 Dobj:  1.5904395e+08 
+Iter:  3 Ap: 1.00e+00 Pobj: -4.2108495e+09 Ad: 8.10e-01 Dobj:  5.3244060e+08 
+Iter:  4 Ap: 9.00e-01 Pobj:  2.8029498e+08 Ad: 9.00e-01 Dobj:  4.1979306e+08 
+Declaring dual infeasibility.
+Success: SDP is dual infeasible
+Certificate of dual infeasibility: tr(CX)=1.00000e+00, ||A(X)||=3.56767e-09
+
+Status: SDP solved, dual infeasible
+STATUS  SDP solved, dual infeasible
+NO_GRAM

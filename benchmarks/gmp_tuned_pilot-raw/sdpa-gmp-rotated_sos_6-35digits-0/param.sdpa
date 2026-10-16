@@ -1,0 +1,15 @@
+1000 maxIteration
+1e-65 epsilonStar
+1e25 lambdaStar
+2 omegaStar
+-1e100 lowerBound
+1e100 upperBound
+0.1 betaStar
+0.3 betaBar
+0.9 gammaStar
+1e-65 epsilonDash
+431 precision
+%+.130Fe xPrint
+%+.130Fe XPrint
+%+.130Fe YPrint
+%+.130Fe infPrint

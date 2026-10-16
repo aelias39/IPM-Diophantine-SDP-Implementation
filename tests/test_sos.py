@@ -3,7 +3,8 @@ import sympy as sp
 
 from sdp_ipm import solve
 from sdp_ipm.exact import is_psd
-from sdp_ipm.sos import gram_polynomial, gram_problem, large_coefficient_case, weighted_squares
+from sdp_ipm.sos import (gram_polynomial, gram_problem, large_coefficient_case,
+                         rotated_large_coefficient_case, weighted_squares)
 from sdp_ipm.problem import Geometry
 from sdp_ipm.solver import newton_step
 
@@ -61,3 +62,31 @@ def test_binary64_destroys_polynomial_coefficient():
     coefficient = case.polynomial.coeff(x, 2).coeff(y, 2)
     assert coefficient == 1 - 2*10**20
     assert sp.Rational(float(coefficient)) != coefficient
+
+
+@pytest.mark.parametrize("exponent", [0, 6, 12, 20])
+def test_rotated_sos_known_optimum_and_strict_start(exponent):
+    case = rotated_large_coefficient_case(exponent)
+    M = sp.Integer(10)**exponent
+    T = sp.Matrix([[1,2,1], [1,0,-1], [1,-2,1]])
+    t = -M + sp.Rational(1,2)
+    optimal = T.T * sp.Matrix([[M*M,0,t], [0,0,0], [t,0,1]]) * T
+    assert is_psd(case.problem.X0, strict=True)
+    assert gram_polynomial(case.problem.X0, case.monomials) == case.polynomial
+    assert is_psd(optimal)
+    assert gram_polynomial(optimal, case.monomials) == case.polynomial
+    assert sp.trace(optimal) == case.optimum
+    # All affine Gram matrices form a segment; objective decreases in t.
+    assert sp.trace(T.T*sp.Matrix([[0,0,1], [0,-2,0], [1,0,0]])*T) == -8
+
+
+@pytest.mark.parametrize("exponent", [6, 12])
+def test_rotated_sos_optimization_and_expanded_certificate(exponent):
+    case = rotated_large_coefficient_case(exponent)
+    result = solve(case.problem, "1e-6")
+    assert result.certificate.valid
+    assert result.certificate.dual_objective <= case.optimum <= result.objective
+    assert result.objective-case.optimum <= sp.Rational(1, 10**6)
+    terms = weighted_squares(result.X, case.monomials)
+    assert all(weight > 0 for weight, _ in terms)
+    assert sp.expand(sum(weight*poly**2 for weight, poly in terms)) == case.polynomial

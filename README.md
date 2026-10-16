@@ -24,21 +24,92 @@ this repository do not prove correctness on every SDP or a general speedup.
 
 ## Install and run on Windows
 
-```powershell
+Use **Git Bash** for the examples below, or activate the environment in
+PowerShell or Command Prompt using the commands in the table. Run commands from
+the project directory with Python 3.11 or newer installed.
+
+### One-time setup
+
+Create the environment, activate it, and install the project and dependencies:
+
+```bash
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[test,benchmark,gmp]"
-.\.venv\Scripts\python.exe example.py --case sqrt2 --digits 50
-.\.venv\Scripts\python.exe -m pytest -q
+source .venv/Scripts/activate
+python -m pip install -e ".[test,benchmark,gmp]"
 ```
+
+For PowerShell or Command Prompt, replace the `source` line with the appropriate
+activation command below. The creation and installation commands are the same.
+On this machine, `.venv` is already set up; skip directly to everyday use.
 
 Only SymPy is a runtime requirement. GMP (`gmpy2`) is strongly recommended for
 speed; SymPy automatically selects it when available. `pytest`, CVXPY, NumPy,
-Clarabel and SCS are testing/comparison dependencies. The local `.venv` is ready.
-The full tests include 50- and 100-digit absolute gap targets. For a shorter run:
+Clarabel and SCS are testing/comparison dependencies.
+
+### Everyday use
+
+In each new terminal session, enter the project directory and activate the
+existing environment with **one** command for your shell:
+
+| Shell | Activation command |
+| --- | --- |
+| Git Bash (recommended) | `source .venv/Scripts/activate` |
+| PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| Command Prompt (`cmd.exe`) | `.venv\Scripts\activate.bat` |
+
+If PowerShell reports that running scripts is disabled, use Git Bash or Command
+Prompt instead, or allow local scripts for the current PowerShell session:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -m "not slow" -q
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
 ```
+
+The process-scoped policy change ends when that PowerShell session closes.
+
+Activation makes `python` use this environment in the current shell. Installed
+dependencies persist between sessions; you do **not** recreate the environment
+or reinstall packages each time. Rerun the installation command when dependencies
+or project packaging settings change, or when setting up a new environment.
+The editable install (`-e`) picks up changes to the Python source without
+reinstallation. See the [Python venv documentation](https://docs.python.org/3/library/venv.html#how-venvs-work)
+for how activation selects the interpreter.
+
+After activation, these commands work in all three shells:
+
+```bash
+python example.py --case sqrt2 --digits 50
+python -m pytest -q
+```
+
+Run `deactivate` when finished. The remaining Windows Python examples assume
+`.venv` is activated. Examples that require PowerShell are labelled explicitly.
+
+The full tests include 50- and 100-digit absolute gap targets. For a shorter run:
+
+```bash
+python -m pytest -m "not slow" -q
+```
+
+The full suite can take several minutes. Use `-v` to see the current test or
+`--durations=10` to list the slowest tests when it finishes.
+The latest full Windows run passed **138 tests**, with one Linux-specific timeout
+test skipped; that test also passed under WSL.
+
+To exercise the SOS cases and save a result for independent checking:
+
+```bash
+python -m pytest -q tests/test_sos.py
+python example.py --case rotated_sos_6 --digits 20 --certificate tmp/my-certificate.json
+python -c "from sdp_ipm.serialization import check_certificate_file; assert check_certificate_file('tmp/my-certificate.json').valid; print('Certificate verified')"
+```
+
+The certificate checker verifies exact equalities, positive semidefiniteness of
+both primal and dual matrices, and the requested absolute gap. A passing test
+suite is evidence across those tested cases, not a proof that every SDP is
+supported. In particular, the feasible problem `trace(X)=1, X11=0, X>=0` has only
+singular feasible matrices; this solver rejects it because no positive definite
+`X0` exists. It also does not classify infeasible or unbounded problems.
 
 ## Python API
 
@@ -212,21 +283,117 @@ explains numerical solving followed by attempted rational reconstruction; it doe
 not guarantee reconstruction succeeds. Do not assume that every backend and
 variant has identical precision support.
 
-`benchmarks/macaulay2_cases.m2` reproduces this family with `TraceObj=>true` and
-checks the coefficient ring and exact identity. **Macaulay2, CSDP and MOSEK have not
-been run on these instances.** SCS and Clarabel comparisons do not
-establish failures of those untested backends. The script explicitly supplies the
-same Gram basis, although Macaulay2's internal formulation/preprocessing can still
-differ. The script must be run before claiming a Macaulay2 result.
+Actual WSL runs now use **Macaulay2 1.22 / CSDP 6.2.0**. All four original
+polynomials above produce valid exact rational SOS decompositions through that
+workflow. Its reconstruction matters: direct numerical solver failures do not
+establish failures of Macaulay2. For `sos_20`, its returned decomposition is valid,
+but the trace is `1/5` above the optimum.
+
+The harder family `rotated_large_coefficient_case(k)` substitutes `u=x+y, v=x-y`:
+
+```
+g_M(x,y) = (M*(x+y)^2-(x-y)^2)^2 + ((x+y)*(x-y))^2.
+```
+
+In the same standard basis, Macaulay2/CSDP returns no SOS for `k=6,12,20`, reporting
+dual infeasibility in its convention. The supplied strict Gram witnesses prove
+feasibility, so those numerical statuses are not exact infeasibility certificates.
+This solver has independently certified `k=6,12` at absolute gap `1e-20`.
+Changing variables back helps CSDP, so this is a **formulation-dependent** failure,
+not a claim that all floating-point approaches necessarily fail.
+
+`benchmarks/macaulay2.py` runs fresh M2 processes and independently checks the
+rational Gram matrices in Python. Its transcripts and outcomes are saved in
+`benchmarks/macaulay2_results.json`. The SDPA backend of this installed M2 version
+also produced interface errors and failed an easy control; those results are
+retained as diagnostics, not used for a clean SDPA performance ranking.
+MOSEK has not been tested. `benchmarks/macaulay2_cases.m2` remains a short example
+that can be loaded directly in M2.
 
 ## Reproducible comparisons
 
+### A short demonstration on this Windows machine
+
+No reboot or switch of operating systems is needed: `wsl ...` runs Linux commands
+from PowerShell. Ubuntu-24.04, Macaulay2, and the local GMP build are already set up
+on this machine. For this demonstration, open **PowerShell**, enter the repository,
+and activate the Windows environment:
+
 ```powershell
-.\.venv\Scripts\python.exe benchmarks/run.py --digits 35 --repeats 3
-.\.venv\Scripts\python.exe benchmarks/ablation.py
-# Once a runnable SDPA-GMP executable is available:
-.\.venv\Scripts\python.exe benchmarks/run.py --digits 50 --sdpa-gmp C:/path/sdpa_gmp.exe
+Set-Location "C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation"
+.\.venv\Scripts\Activate.ps1
+# Trace optimization: the tested M2/CSDP workflow reports dual infeasibility.
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --output benchmarks/demo_m2.json
+Get-Content benchmarks/demo_m2-raw/csdp-rotated_sos_6/stdout.txt
+# Solve the identical rational trace problem and check its saved certificate.
+python example.py --case rotated_sos_6 --digits 12 --certificate benchmarks/demo-exact.json
+python -c "from sdp_ipm.serialization import check_certificate_file; c=check_certificate_file('benchmarks/demo-exact.json'); assert c.valid; print('Exact certificate verified; gap =', c.gap.evalf(8))"
 ```
+
+Expected evidence is `SDP solved, dual infeasible` / `NO_GRAM` from the recorded
+Macaulay2 1.22 / CSDP 6.2.0 configuration, versus a verified absolute primal-dual
+gap at most `1e-12` from this implementation. This is a version-and-settings-specific
+comparison, not a claim that Macaulay2 can never solve the polynomial. The exact
+solver is given a strict feasible start, whose trace is **2 above the optimum**;
+the near-optimality certificate is the additional result of optimization.
+
+Check the stronger control as well: a feasibility-only call after dividing by
+`M^2`. In the recorded run, CSDP reports numerical feasibility but Macaulay2 prints
+`rounding failed, returning real solution`; it does not obtain an exact SOS.
+
+```powershell
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --normalize --feasibility-only --round-tol 20 --output benchmarks/demo_m2_normalized.json
+# All 56 objective / normalization / reconstruction / variable-change controls:
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/research_controls.py
+# Complete rounded solves versus the same solver without iterate rounding:
+python benchmarks/ablation.py --complete --cases sqrt2 rotated_sos_6 --digits 12 --output benchmarks/rounding_completion_windows.json
+```
+
+The controls include successful M2 runs and are analyzed in
+[`benchmarks/REPORT.md`](benchmarks/REPORT.md). A feasibility-only call is assessed
+for an exact SOS identity, not for trace optimality. Normalized results are scaled
+back before checking the original rational polynomial.
+
+If you prefer an interactive Linux terminal, enter `wsl -d Ubuntu-24.04` in
+PowerShell, then run:
+
+```bash
+cd '/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation'
+source tmp/venv-wsl/bin/activate
+python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --output benchmarks/demo_m2.json
+exit
+```
+
+`exit` returns to PowerShell. The Linux environment `tmp/venv-wsl` is separate
+from the Windows `.venv`; activating one does not activate the other. The
+one-shot `wsl ...` commands in this README select the Linux environment's Python
+explicitly because they do not enter an activated interactive Linux shell.
+
+### Full benchmarks
+
+With the Windows `.venv` activated:
+
+```bash
+python benchmarks/run.py --digits 35 --repeats 3
+python benchmarks/ablation.py
+```
+
+Macaulay2 and a compiled SDPA-GMP executable are now available in the existing
+**Ubuntu-24.04 WSL** distribution. From PowerShell in this repository:
+
+```powershell
+# Run Macaulay2's full SOS workflow, including rational reconstruction:
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py
+# Same-platform, repeated exact-vs-GMP benchmark with tuned numerical settings:
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/run.py --digits 35 --repeats 3 --sdpa-settings-digits 65 --sdpa-lambda 1e25 --solvers exact SDPA-GMP --sdpa-gmp tmp/sdpa-gmp/sdpa_gmp --cases sqrt2 sos_12 rotated_sos_6 --output benchmarks/gmp_comparison.json
+```
+
+`--digits` is the absolute audit target. `--sdpa-settings-digits` is SDPA's
+internal relative stopping tolerance; large objective magnitudes require tighter
+settings to attain an absolute target. `--sdpa-lambda` controls its initial scale.
+Default settings failed some large cases; the tuned settings above succeeded.
+The benchmark retains both experiments rather than counting a default-setting
+failure as a fundamental limitation of arbitrary precision.
 
 The harness runs fresh processes, records versions and settings, and evaluates
 returned matrices against the **original rational data**, not float-converted
@@ -239,8 +406,9 @@ precision floor are retained. Use `--digits 6` for an ordinary-accuracy control.
 
 The checked-in JSON reports and `benchmarks/REPORT.md` state what was actually
 run. Peak process memory includes imports/interpreter; observed rational bit size
-is a different measure and is not peak RSS. Native SDPA-GMP child RSS is currently
-not measured. Exact solves have a supplied feasible start whereas comparison
+is a different measure and is not peak RSS. New Linux runs measure native SDPA-GMP
+RSS using GNU time and report the Python wrapper separately; older reports have
+no native measurement. Exact solves have a supplied feasible start whereas comparison
 backends initialize themselves, so timings do not isolate algorithmic differences.
 
 Standard **SDPA 7.3.9 for Windows** was found in the user's separate
@@ -248,8 +416,8 @@ Standard **SDPA 7.3.9 for Windows** was found in the user's separate
 These results are in `benchmarks/sdpa_results.json`; they are not SDPA-GMP results.
 To reproduce with an available standard SDPA executable:
 
-```powershell
-.\.venv\Scripts\python.exe benchmarks/run.py --digits 6 --solvers SDPA --sdpa C:/path/sdpa.exe --cases sqrt2 sos_0 sos_6 sos_12 sos_20
+```bash
+python benchmarks/run.py --digits 6 --solvers SDPA --sdpa C:/path/sdpa.exe --cases sqrt2 sos_0 sos_6 sos_12 sos_20
 ```
 
 Exact benchmark runs also export full rational data and primal-dual certificates.
@@ -263,12 +431,24 @@ assert check_certificate_file("benchmarks/exact-sos_20-0/certificate.json").vali
 The SDPA adapter clears denominators to export integer data **without decimal
 input loss**, reverses SDPA's primal/dual sign convention, sets arithmetic/output
 precision, and audits the returned decimal matrices as rationals. Its parser and
-sign/scaling mapping are unit-tested, but a real SDPA-GMP integration run is still
-needed. `sdpa-gmp-7.1.3.src.20150320.tar` is a source archive, not a Windows
-executable and not Macaulay2. Upstream's [build instructions](https://github.com/nakatamaho/sdpa-gmp)
-target a Unix toolchain. No system installation is performed by this repository.
+sign/scaling mapping are unit-tested and have now been exercised against the
+compiled 2015 SDPA-GMP release. GMP also gets a timed rational projection onto the
+original equalities, followed by the same exact certificate checker; successful
+projected certificates are exported separately. This makes the comparison more
+useful than demanding that a printed numerical matrix satisfy equalities exactly
+without any reconstruction.
+
+`sdpa-gmp-7.1.3.src.20150320.tar.gz` contains source, not a Windows executable or
+Macaulay2. `benchmarks/build_sdpa_gmp.sh` builds that archive under WSL using C++11.
+It changes only the hard-coded **output format** from 12 to 200 decimal places;
+the optimization algorithm is unchanged. Modern upstream versions support
+configurable output formatting. The build script installs no system packages.
+The setup performed for this comparison installed Macaulay2, CSDP, standard SDPA,
+and Python environment tools into Ubuntu using apt. The isolated Python environment
+and compiled executable are under this repository's ignored `tmp/` directory.
 
 The rounding ablation isolates bit growth in this implementation; **it is not an
 SDPA-GMP performance result**. Establishing a speed/memory advantage over SDPA-GMP
-requires matched accuracy, measured residuals, repeated isolated runs, a larger
-problem corpus, and a working baseline. No such advantage is claimed here.
+requires matched accuracy, measured residuals, repeated isolated runs, and a larger
+problem corpus. The measured small-case timings favor **SDPA-GMP**, not this
+Python implementation. See `benchmarks/REPORT.md` for measured times and limits.

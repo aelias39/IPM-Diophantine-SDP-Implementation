@@ -1,0 +1,309 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "settings": {
+    "TraceObj": true,
+    "RoundTol": "package default (3)"
+  },
+  "protocol": "Fresh M2 process; full SOS workflow including reconstruction. Python independently audits rational Gram matrices. Seconds include M2 startup; not comparable to solve-only timings.",
+  "results": [
+    {
+      "case": "sos_0",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-sos_0/stdout.txt",
+      "seconds": 1.208545894999986,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "-1/2"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-1/2",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "case": "sos_6",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-sos_6/stdout.txt",
+      "seconds": 0.7474061540000037,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1000000000000",
+          "0",
+          "-1999999/2"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-1999999/2",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "case": "sos_12",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-sos_12/stdout.txt",
+      "seconds": 0.7802752390000194,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1000000000000000000000000",
+          "0",
+          "-1999999999999/2"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-1999999999999/2",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "case": "sos_20",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-sos_20/stdout.txt",
+      "seconds": 0.8710505109999929,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "10000000000000000000000000000000000000000",
+          "0",
+          "-499999999999999999998/5"
+        ],
+        [
+          "0",
+          "1/5",
+          "0"
+        ],
+        [
+          "-499999999999999999998/5",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "1/5"
+    },
+    {
+      "case": "rotated_sos_0",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-rotated_sos_0/stdout.txt",
+      "seconds": 0.919669722000009,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "12",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "case": "rotated_sos_6",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-rotated_sos_6/stdout.txt",
+      "seconds": 0.7900607320000006,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "rotated_sos_12",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-rotated_sos_12/stdout.txt",
+      "seconds": 0.9398523140000066,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "rotated_sos_20",
+      "backend": "CSDP",
+      "transcript": "benchmarks/macaulay2_results-raw/csdp-rotated_sos_20/stdout.txt",
+      "seconds": 0.8956789409999999,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "sos_0",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-sos_0/stdout.txt",
+      "seconds": 0.8991076320000104,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "sos_6",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-sos_6/stdout.txt",
+      "seconds": 1.1734673670000006,
+      "returncode": 1,
+      "status": "interface_or_solver_error",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "sos_12",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-sos_12/stdout.txt",
+      "seconds": 0.966240565999982,
+      "returncode": 1,
+      "status": "interface_or_solver_error",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "sos_20",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-sos_20/stdout.txt",
+      "seconds": 1.0584570670000062,
+      "returncode": 1,
+      "status": "interface_or_solver_error",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "rotated_sos_0",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-rotated_sos_0/stdout.txt",
+      "seconds": 1.2254929660000187,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "12",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "case": "rotated_sos_6",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-rotated_sos_6/stdout.txt",
+      "seconds": 0.9317256540000187,
+      "returncode": 1,
+      "status": "interface_or_solver_error",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "rotated_sos_12",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-rotated_sos_12/stdout.txt",
+      "seconds": 1.5536307810000096,
+      "returncode": 1,
+      "status": "interface_or_solver_error",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "case": "rotated_sos_20",
+      "backend": "SDPA",
+      "transcript": "benchmarks/macaulay2_results-raw/sdpa-rotated_sos_20/stdout.txt",
+      "seconds": 1.038441089999992,
+      "returncode": 1,
+      "status": "interface_or_solver_error",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    }
+  ],
+  "M2_sha256": "50f74bff4aa1e34093ee70550beee3eacc73ae7dbebd8fb0a406d38dd0576a76",
+  "csdp_sha256": "f95a6a7a56ef175ec31b3c6ad0f98925530f5a293902d0c515abab3eb3f77f25",
+  "sdpa_sha256": "3aa61f867e8d136a96db750d51a8e597e360bad0e4ce70899d9ff1a55ea948d0"
+}
