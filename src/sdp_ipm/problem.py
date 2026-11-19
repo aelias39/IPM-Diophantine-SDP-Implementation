@@ -9,14 +9,23 @@ from .exact import inner, inverse, is_psd, matrix, rational, sqrt_upper
 
 @dataclass(frozen=True, init=False)
 class SDPProblem:
+    """Exact input with optional, distinct geometric and spectral information.
+
+    r,R are caller-supplied affine-ball assumptions; their containments are not
+    verified. rho, when supplied, is checked as X0 >= rho*I. An affine inner
+    radius need not be a spectral bound (corrections note, Sections 1 and 5.2).
+    None of these optional bounds is needed by the local stopping/rounding rules.
+    """
+
     C: sp.ImmutableMatrix
     A: tuple
     b: sp.ImmutableMatrix
     X0: sp.ImmutableMatrix
     r: sp.Rational | None
     R: sp.Rational | None
+    rho: sp.Rational | None
 
-    def __init__(self, C, A, b, X0, *, r=None, R=None):
+    def __init__(self, C, A, b, X0, *, r=None, R=None, rho=None):
         c, start = matrix(C, "C"), matrix(X0, "X0")
         constraints = tuple(matrix(a, f"A[{i}]") for i, a in enumerate(A))
         rhs = sp.ImmutableMatrix(len(b), 1, [rational(v) for v in b])
@@ -34,10 +43,11 @@ class SDPProblem:
             r, R = rational(r), rational(R)
             if not 0 < r < R:
                 raise ValueError("Require 0 < r < R")
-            # Sufficient, stronger than a ball restricted to ker(A); see README.
-            if not is_psd(start - r * sp.eye(c.rows)):
-                raise ValueError("This implementation requires X0 - r*I to be PSD")
-        for key, value in dict(C=c, A=constraints, b=rhs, X0=start, r=r, R=R).items():
+        if rho is not None:
+            rho = rational(rho)
+            if rho <= 0 or not is_psd(start - rho * sp.eye(c.rows)):
+                raise ValueError("Require rho > 0 and X0 - rho*I to be PSD")
+        for key, value in dict(C=c, A=constraints, b=rhs, X0=start, r=r, R=R, rho=rho).items():
             object.__setattr__(self, key, value)
 
     @property

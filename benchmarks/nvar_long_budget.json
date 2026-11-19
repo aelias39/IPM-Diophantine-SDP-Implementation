@@ -1,0 +1,138 @@
+{
+  "format": "nvar-sos-benchmark-v1",
+  "created_utc": "2026-11-06T22:07:25.118040+00:00",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "settings": {
+    "variables": [
+      4
+    ],
+    "scale_exponents": [
+      0
+    ],
+    "digits": 6,
+    "repeats": 1,
+    "timeout": 480.0,
+    "solvers": [
+      "exact"
+    ],
+    "sdpa_lambda": "1e4",
+    "sdpa_settings_digits": null,
+    "round_tol": 3
+  },
+  "protocol": {
+    "family": "(sum_i 10**floor(k*i/(n-1))*x_i**2)**2; full degree-two monomial basis",
+    "objective": "min trace(Q); exact optimum=sum_i a_i**2",
+    "initialization": "Exact gets a known PD start. Other backends initialize themselves.",
+    "interpretation": "Structured optimization controls, NOT SOS discovery or Artin multiplier searches.",
+    "success": "Exact polynomial identity, exact PSD, and absolute objective gap <= 10**(-digits).",
+    "reconstruction": "GMP gets exact affine projection. M2 uses built-in rational recovery. Neither uses the optimum.",
+    "timing": "Fresh worker wall time includes imports, instance construction, backend startup, solve, reconstruction, audit, export.",
+    "memory": "50ms sampled sum of worker+descendant RSS; shared pages may be double-counted; not peak unique memory.",
+    "failure": "Timeout/error/no rational certificate are failures under tested settings, not proofs of impossibility.",
+    "m2_tolerance": "CSDP package defaults; --digits changes the common exact audit, not CSDP's internal tolerance."
+  },
+  "results": [
+    {
+      "nvariables": 4,
+      "scale_exponent": 0,
+      "gram_dimension": 10,
+      "constraints": 35,
+      "affine_dimension": 20,
+      "polynomial_degree": 4,
+      "solver": "exact",
+      "repetition": 0,
+      "tolerance": "1e-6",
+      "raw_directory": "nvar_long_budget-raw/n4-k0-exact-r0",
+      "command": [
+        "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/tmp/venv-wsl/bin/python",
+        "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/benchmarks/nvar_sos.py",
+        "--worker",
+        "exact",
+        "--nvariables",
+        "4",
+        "--exponent",
+        "0",
+        "--digits",
+        "6",
+        "--timeout",
+        "480.0",
+        "--raw-directory",
+        "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/benchmarks/nvar_long_budget-raw/n4-k0-exact-r0",
+        "--sdpa-lambda",
+        "1e4",
+        "--round-tol",
+        "3",
+        "--sdpa-gmp",
+        "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/tmp/sdpa-gmp/sdpa_gmp",
+        "--m2",
+        "/usr/bin/M2"
+      ],
+      "status": "certified",
+      "verified_target": true,
+      "exact_sos": true,
+      "arithmetic_backend": "gmpy",
+      "construction_seconds": 0.28207469599988144,
+      "iterations": 764,
+      "max_stored_iterate_bits": 1444,
+      "peak_observed_matrix_bits": 19960,
+      "own_primal_dual_certificate": true,
+      "solve_and_reconstruction_seconds": 278.37542145,
+      "exact_identity": true,
+      "exact_psd": true,
+      "objective_gap": "948/1076888075",
+      "objective_gap_approx": "8.803143261e-7",
+      "audit_seconds": 0.01035285400007524,
+      "gram_encoding_bits": 1342,
+      "worker_seconds": 278.676930223,
+      "wall_seconds": 286.6818254959999,
+      "sampled_tree_rss_bytes": 62656512,
+      "returncode": 0,
+      "last_progress": {
+        "iteration": 760,
+        "phase": "optimization",
+        "bits_after_rounding": 1444,
+        "elapsed_seconds": 277.14371724199987
+      }
+    }
+  ],
+  "versions": {
+    "sympy": "1.14.0",
+    "psutil": "7.2.2",
+    "numpy": "2.5.4",
+    "gmpy2": "2.3.2",
+    "matplotlib": "3.11.2"
+  },
+  "source_sha256": {
+    "benchmarks/ablation.py": "a462adb7ec680d2ae8291dede6d641a1cfb001f5085897ae915cff48594e85dd",
+    "benchmarks/macaulay2.py": "0d27bdcee7531564b9346de9ad44956dc30839930e9e9b4d1d4cde4d702e9c24",
+    "benchmarks/nvar_cases.py": "3273032e677acd0e4d5c50a87fc43cb25a11750a9ea5fa72659387fef48d637b",
+    "benchmarks/nvar_sos.py": "8b7db011d91fb8e63add59bd8de339bd14b7a7e4499eafbbc9e7b5358b29d92e",
+    "benchmarks/plot_nvar.py": "063c97ce35443cdf5863c2dcee7bc85d3aeab18cea07e8d802ab9650a30927be",
+    "benchmarks/research_controls.py": "d2cf7ba41cfe88a2aa02b8cbf7e34509ab06e5407a7fecf0cb2cca1ba24f5bc0",
+    "benchmarks/run.py": "24a517469c06203246e9f141a685b6b7ca60c5a050578db798fed467a84ce6bd",
+    "src/sdp_ipm/__init__.py": "c388d5f70ac5c2b1ad1ae52bdcfd8f1bf8140f6c765a582330f5bd97cd3f5bd2",
+    "src/sdp_ipm/certificate.py": "0079c4365dd35bad23f1faf1b0eb9975abdc6e4b0140819c7689494c4ee6562a",
+    "src/sdp_ipm/exact.py": "bb209672f6dbb5f84e4e877765c83030884d7ca10442dc976c0f8cf3230a4555",
+    "src/sdp_ipm/instances.py": "6be8da3fe9d4c57e91ae61c52c9ee5d24f870aab31066c13eb9cf35c47830199",
+    "src/sdp_ipm/problem.py": "5c94277295ef8e32a7e949fc0877c7259e9cf13c91de1ad795077a5360e2dfb6",
+    "src/sdp_ipm/sdpa.py": "3070e8bc8ea2af7cbc35de7de0087192843d952ac331b03d2791edc3504bfcd3",
+    "src/sdp_ipm/serialization.py": "9da61243a71a25633b452b175360fb39797c98f26b1a35c5aba5d1ef0664ae3a",
+    "src/sdp_ipm/solver.py": "cd144b3b68e610d1c2f7f94d09eaed04d05f1d204037d82294fe0578fc3635ff",
+    "src/sdp_ipm/sos.py": "86121fcf7fe20bfab3a5d8e5694ec766a92eeefb371e3fd377e76dd16c4206d7"
+  },
+  "executables": {
+    "M2": {
+      "path": "/usr/bin/M2",
+      "sha256": "50f74bff4aa1e34093ee70550beee3eacc73ae7dbebd8fb0a406d38dd0576a76"
+    },
+    "SDPA-GMP": {
+      "path": "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/tmp/sdpa-gmp/sdpa_gmp",
+      "sha256": "408a015af43e21f792cd1e5d427a8eefb34d4a44b795b80b090dc08efbecd355"
+    },
+    "csdp": {
+      "path": "/usr/bin/csdp",
+      "sha256": "f95a6a7a56ef175ec31b3c6ad0f98925530f5a293902d0c515abab3eb3f77f25"
+    }
+  }
+}

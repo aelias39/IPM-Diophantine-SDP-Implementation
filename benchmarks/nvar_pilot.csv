@@ -1,0 +1,10 @@
+nvariables,scale_exponent,polynomial_degree,gram_dimension,constraints,affine_dimension,solver,repetition,tolerance,status,verified_target,exact_sos,objective_gap_approx,wall_seconds,solve_and_reconstruction_seconds,construction_seconds,audit_seconds,sampled_tree_rss_bytes,iterations,precision_bits,gram_encoding_bits,max_stored_iterate_bits,raw_directory,error
+2,0,4,3,5,1,exact,0,1e-4,certified,True,True,6.793358270e-5,20.702774591000036,2.9558504639999796,0.5848466779999626,0.002080747999968935,61280256,278,,136,147,nvar_pilot-raw/n2-k0-exact-r0,
+2,0,4,3,5,1,SDPA-GMP,0,1e-4,certified,True,True,1.392240931e-17,9.65607481500001,0.22862148100000468,0.2144396699999902,0.0045805990000076235,63156224,,256,1856,,nvar_pilot-raw/n2-k0-sdpa-gmp-r0,
+2,0,4,3,5,1,M2-CSDP,0,1e-4,certified,True,True,0,11.543074793000017,1.4125382399999467,0.24474762700003794,0.0023836109999706423,163401728,,,36,,nvar_pilot-raw/n2-k0-m2-csdp-r0,
+3,0,4,6,15,6,exact,0,1e-4,certified,True,True,8.229421115e-5,38.22693868199997,28.505823224999972,0.2966396469999495,0.01000702400000364,61657088,437,,525,543,nvar_pilot-raw/n3-k0-exact-r0,
+3,0,4,6,15,6,SDPA-GMP,0,1e-4,certified,True,True,4.299544703e-18,11.431463102999999,0.1138510949999727,0.28067918099998224,0.007976031999987754,63041536,,256,5691,,nvar_pilot-raw/n3-k0-sdpa-gmp-r0,
+3,0,4,6,15,6,M2-CSDP,0,1e-4,certified,True,True,0,12.326236929000004,1.0950564059999692,0.3103636499999993,0.003281981000043288,163323904,,,144,,nvar_pilot-raw/n3-k0-m2-csdp-r0,
+4,0,4,10,35,20,exact,0,1e-4,timeout,False,False,,60.047076581,,,,61661184,,,,,nvar_pilot-raw/n4-k0-exact-r0,
+4,0,4,10,35,20,SDPA-GMP,0,1e-4,certified,True,True,1.184567932e-17,14.346638319000022,0.23995386600000757,0.511815893000005,0.018198736999977427,63860736,,256,11525,,nvar_pilot-raw/n4-k0-sdpa-gmp-r0,
+4,0,4,10,35,20,M2-CSDP,0,1e-4,certified,True,True,0,13.58436389000002,1.2734698750000462,0.28832843899999716,0.011055035000026692,163049472,,,400,,nvar_pilot-raw/n4-k0-m2-csdp-r0,

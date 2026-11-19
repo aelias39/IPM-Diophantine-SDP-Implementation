@@ -1,0 +1,19 @@
+{
+  "status": "certified",
+  "verified_target": true,
+  "exact_sos": true,
+  "arithmetic_backend": "gmpy",
+  "construction_seconds": 0.26232583000000886,
+  "backend_returncode": 0,
+  "backend_status": "SDP solved, primal-dual feasible",
+  "macaulay2_version": "1.22",
+  "rational_gram_returned": true,
+  "solve_and_reconstruction_seconds": 0.9805949199999304,
+  "exact_identity": true,
+  "exact_psd": true,
+  "objective_gap": "0",
+  "objective_gap_approx": "0",
+  "audit_seconds": 0.0036389299999655123,
+  "gram_encoding_bits": 400,
+  "worker_seconds": 1.263869330000034
+}

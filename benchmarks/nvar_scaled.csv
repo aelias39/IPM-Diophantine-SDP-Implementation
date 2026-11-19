@@ -1,0 +1,10 @@
+nvariables,scale_exponent,polynomial_degree,gram_dimension,constraints,affine_dimension,solver,repetition,tolerance,status,verified_target,exact_sos,objective_gap_approx,wall_seconds,solve_and_reconstruction_seconds,construction_seconds,audit_seconds,sampled_tree_rss_bytes,iterations,precision_bits,gram_encoding_bits,max_stored_iterate_bits,raw_directory,error
+2,6,4,3,5,1,exact,0,1e-6,certified,True,True,6.781602920e-7,25.044801403999827,9.895250677999911,0.2938269799999489,0.0029589089999717544,61857792,611,,374,374,nvar_scaled-raw/n2-k6-exact-r0,
+2,6,4,3,5,1,SDPA-GMP,0,1e-6,certified,True,True,2.573857881e-19,19.832903014000067,0.24304139600008057,0.7042892049998954,0.004709337000122105,62775296,,288,2368,,nvar_scaled-raw/n2-k6-sdpa-gmp-r0,
+2,6,4,3,5,1,M2-CSDP,0,1e-6,certified,True,True,0,11.223512488999859,1.325165228999822,0.20547546299985697,0.0014980280000145285,167944192,,,113,,nvar_scaled-raw/n2-k6-m2-csdp-r0,
+3,6,4,6,15,6,exact,0,1e-6,resource_limit,False,False,,58.31190688599986,,0.23060398999996323,,69058560,,,,,nvar_scaled-raw/n3-k6-exact-r0,ResourceLimit: Time budget exceeded between exact operations
+3,6,4,6,15,6,SDPA-GMP,0,1e-6,certified,True,True,2.453731308e-19,10.183375865000016,0.16436731399994642,0.1851287609999872,0.005772623999973803,62349312,,288,7138,,nvar_scaled-raw/n3-k6-sdpa-gmp-r0,
+3,6,4,6,15,6,M2-CSDP,0,1e-6,certified,True,True,0,9.313294197000005,1.198603544999969,0.2316036089998761,0.004523463000168704,167940096,,,316,,nvar_scaled-raw/n3-k6-m2-csdp-r0,
+4,6,4,10,35,20,exact,0,1e-6,timeout,False,False,,60.041615670000056,,,,86900736,,,,,nvar_scaled-raw/n4-k6-exact-r0,
+4,6,4,10,35,20,SDPA-GMP,0,1e-6,certified,True,True,1.235915189e-19,9.901671621000105,0.23568287099988083,0.3099230800000896,0.010337557999946512,64008192,,288,14448,,nvar_scaled-raw/n4-k6-sdpa-gmp-r0,
+4,6,4,10,35,20,M2-CSDP,0,1e-6,certified,True,True,0,9.472895534000145,1.0626512340002137,0.33267558699981237,0.011480505999998059,163876864,,,710,,nvar_scaled-raw/n4-k6-m2-csdp-r0,

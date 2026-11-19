@@ -1,8 +1,11 @@
 """Two-phase exact short-step IPM with continued-fraction compression.
 
 Based on de Klerk & Vallentin, arXiv:1507.03549v2, Sections 2-6 and
-Algorithms 2-3. See README for corrections to the printed pseudocode and
-the local rounding rule used here in place of global constants (15)-(17).
+Algorithms 2-3. "Corrections note" below refers to the user-supplied
+de_klerk_vallentin_exact_arithmetic_corrections.pdf, audited in README and
+benchmarks/REPORT.md. It is an independent analysis, not an author-issued erratum.
+We use local rounding instead of the unsupported global constants (15)-(17);
+the invariant/termination argument is not a full Turing bit-complexity proof.
 """
 
 from dataclasses import dataclass
@@ -53,6 +56,12 @@ class SolverOptions:
 
 @dataclass(frozen=True)
 class IterationInfo:
+    """Norms use the current parameter; rounding error is measured before rounding.
+
+    bits_before/after_rounding describe the whole matrix's storage proxy, not
+    the largest entry. eta denotes nu during centering and eta in optimization.
+    """
+
     iteration: int
     phase: str
     eta: sp.Rational
@@ -94,10 +103,13 @@ class NewtonStep:
 
 
 def newton_step(geometry, X, C, eta, *, method="auto"):
-    """Equations (6)-(7); multipliers here are eta times the dual variable.
+    """Equations (6)-(7); for eta>0, multipliers are z=eta*y, not the dual y.
 
     The independent rows avoid singular systems from redundant equalities.
     All products/linear solves remain in QQ. DomainMatrix uses exact elimination.
+    Corrections note Section 6: eta*S = X^-1 - X^-1*N*X^-1, so for eta>0 a
+    decrement <1 certifies positive dual slack. Keeping the original C includes
+    its normal component in z, even though the direction only depends on pi_L(C).
     """
     n, A, b = X.rows, geometry.A, geometry.b
     Xinv = inverse(X)
@@ -142,7 +154,9 @@ def round_iterate(geometry, X):
     With u >= ||X^-1||_F and s >= sqrt(d), coordinate error <1/(32*u*s)
     implies ||Delta X||_X < 1/32 (stronger than the paper's 1/16).
     Continued fractions control denominators; affine reconstruction preserves A(X).
-    This avoids unverified global central-path eigenvalue estimates.
+    X is the unrounded point AFTER both Newton steps (note Sections 7.1-7.2).
+    The strict 1/32 budget is stronger than the paper's 1/16 budget and yields
+    the stronger post-rounding centrality used for phase-I termination.
     """
     d = len(geometry.basis)
     if not d:
@@ -154,8 +168,8 @@ def round_iterate(geometry, X):
     rounded = geometry.reconstruct(coordinates)
     product = Xinv * (rounded - X)
     error2 = sp.trace(product * product)
-    if not 0 <= error2 <= sp.Rational(1, 256):
-        raise SolverError("Rounding exceeded the Section 6 local-norm budget")
+    if not 0 <= error2 < sp.Rational(1, 1024):
+        raise SolverError("Rounding must have squared local error < 1/1024")
     if not is_psd(rounded, strict=True):
         raise SolverError("Rounding lost positive definiteness")
     return rounded, error2
@@ -169,6 +183,7 @@ def update_parameter(value, delta, *, increase, compact=True):
     the same centrality bound and loses at most a factor two in step count.
     This engineering extension avoids denominator growth from repeated powers
     of (1 +/- delta). compact=False uses the literal rational multiplication.
+    Both ends of the progress interval are needed (corrections note Section 7.3).
     """
     target = value * (1 + delta if increase else 1 - delta)
     if not compact:
@@ -177,7 +192,11 @@ def update_parameter(value, delta, *, increase, compact=True):
     ratio = target / unit
     count = (int(ratio.p) // int(ratio.q) if increase
              else -(-int(ratio.p) // int(ratio.q)))
-    return count * unit
+    updated = count * unit
+    change = (updated / value - 1) * (1 if increase else -1)
+    if not delta / 2 <= change <= delta:
+        raise SolverError("Parameter compression violated the short-step progress bounds")
+    return updated
 
 
 def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
@@ -185,8 +204,9 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
     """Return an exact certificate with *absolute* objective gap <= tolerance.
 
     Requires a bounded strictly feasible rational SDP. This is not a Phase-I
-    feasibility finder. Optional r,R describe the paper's geometry; R is a caller
-    assumption, not a certified bound. Actual transition/stopping tests are exact.
+    feasibility finder. Optional r,R are caller assumptions about affine balls;
+    optional rho is a separately checked spectral bound. The solver uses none of
+    them for its exact local transition/stopping tests (corrections note Section 8).
     Limits are cooperative between exact operations, not hard memory/time quotas.
     """
     tolerance = rational(tolerance)
@@ -249,6 +269,7 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         if not is_psd(plus, strict=True):
             raise SolverError("First Newton step lost positive definiteness")
         second = step(plus, cost, parameter)
+        # Same cost and parameter for both steps: decrements <=1/9, then <=1/64.
         centered = plus + second.direction  # Algorithm 2 extra centering step.
         observe(centered)
         if not is_psd(centered, strict=True):
@@ -259,8 +280,11 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         else:
             rounded, error2 = centered, sp.S.Zero
         check = step(rounded, cost, parameter)
-        if check.decrement_squared > sp.Rational(1, 81):
-            raise SolverError("Post-rounding Newton decrement exceeded 1/9")
+        # Note Section 7.1: lambda <= (1/64)/(1-a) + a/(1-a)^2
+        # with a<1/32 gives lambda <=95/1922 <1/16. Enforce this stronger
+        # consequence: 1/9 alone is not enough for phase-I termination (8.2).
+        if check.decrement_squared > sp.Rational(1, 256):
+            raise SolverError("Post-rounding Newton decrement exceeded 1/16")
         if any(inner(a, rounded) != b for a, b in zip(problem.A, problem.b)):
             raise SolverError("An equality constraint was lost")
         after = bit_size(rounded)
@@ -274,21 +298,25 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
             callback(info, sp.ImmutableMatrix(rounded))
         return rounded
 
-    # Section 4: auxiliary cost is -g(X0) = +pi_L(X0^-1), NOT the
-    # negative sign printed in Algorithm 3. X0 is then central at nu=1.
+    # Paper Section 4 / note Section 3.1: auxiliary cost is -g(X0) =
+    # +pi_L(X0^-1). X0 is central at nu=1; Algorithm 3 prints the wrong sign.
     auxiliary_cost = geometry.project(inverse(X))
     nu = sp.S.One
     while True:
         barrier = step(X, sp.zeros(problem.n), sp.S.Zero)
         # Directly certify closeness to the analytic center. This permits an
-        # early transition compared with the pessimistic r/R bound in (9).
+        # early transition compared with the r/R bound in (9). By note 8.2,
+        # boundedness plus post-rounding lambda<=1/16 and decreasing nu imply
+        # this 1/12 test eventually succeeds (absent resource limits).
         if barrier.decrement_squared <= sp.Rational(1, 144):
             break
         X = iteration(X, auxiliary_cost, nu, "centering")
         nu = update_parameter(nu, delta, increase=False, compact=options.compact_parameters)
 
-    # Equation (10) with a rational upper bound on ||H^-1 C||_X.
-    # The difference of two Newton directions isolates -H^-1 C.
+    # Defining reciprocal in (10), not its false range lower bound (note 4).
+    # The difference of two Newton directions isolates -H^-1*pi_L(C).
+    # sqrt_upper gives a <= U_C <2a, hence eta*a<=1/12; together with the
+    # barrier decrement <=1/12 this starts phase II at decrement <=1/6 (8.1).
     with_cost = step(X, problem.C, sp.S.One)
     cost_direction = with_cost.direction - barrier.direction
     product = barrier.inverse * cost_direction
@@ -300,8 +328,12 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         current = step(X, problem.C, eta)
         if current.decrement_squared > sp.Rational(1, 16):
             raise SolverError("Optimization centrality invariant failed")
-        # Equation (7) gives S=C-A*(y/eta)=X^-1-X^-1 N X^-1, divided
-        # by eta. Decrement <1 implies S>0. Verify this independently at exit.
+        # Note 6.2: z=current.multipliers, y=z/eta, and
+        # eta*S = X^-1-X^-1*N*X^-1. Use this CURRENT X and eta, not the
+        # multipliers before rounding or before the last parameter update.
+        # Decrement<=1/4 gives 0<=gap<=5*n/(4*eta); increasing eta therefore
+        # eventually meets any positive absolute target (8.3). Check the actual
+        # gap, then independently verify both cones and ORIGINAL data at exit.
         dual = current.multipliers / eta
         gap = inner(problem.C, X) - (geometry.b.dot(dual) if geometry.A else 0)
         if 0 <= gap <= tolerance:

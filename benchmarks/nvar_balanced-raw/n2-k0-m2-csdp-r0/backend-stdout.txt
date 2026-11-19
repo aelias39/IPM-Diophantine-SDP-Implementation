@@ -1,0 +1,17 @@
+M2_VERSION      1.22
+Executing CSDP
+Input file: /tmp/M2-543-0/2.dat-s
+Output file: /tmp/M2-543-0/3
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+QENTRY 0 0 1
+QENTRY 0 1 0
+QENTRY 0 2 1
+QENTRY 1 0 0
+QENTRY 1 1 0
+QENTRY 1 2 0
+QENTRY 2 0 1
+QENTRY 2 1 0
+QENTRY 2 2 1

@@ -44,7 +44,8 @@ On this machine, `.venv` is already set up; skip directly to everyday use.
 
 Only SymPy is a runtime requirement. GMP (`gmpy2`) is strongly recommended for
 speed; SymPy automatically selects it when available. `pytest`, CVXPY, NumPy,
-Clarabel and SCS are testing/comparison dependencies.
+Clarabel and SCS are testing/comparison dependencies. Matplotlib generates the
+benchmark figures, and psutil monitors isolated benchmark processes.
 
 ### Everyday use
 
@@ -93,8 +94,9 @@ python -m pytest -m "not slow" -q
 
 The full suite can take several minutes. Use `-v` to see the current test or
 `--durations=10` to list the slowest tests when it finishes.
-The latest full Windows run passed **138 tests**, with one Linux-specific timeout
-test skipped; that test also passed under WSL.
+The latest full Windows run (October 16) passed **162 tests**, with one
+Linux-specific timeout test skipped. That test passed in the earlier WSL
+validation. The suite includes 21 new cases auditing the supplied corrections note.
 
 To exercise the SOS cases and save a result for independent checking:
 
@@ -154,11 +156,15 @@ avoid keeping all past rational iterates/statistics alive.
   centers an already feasible point; it does not find feasibility.
 * The paper assumes a bounded feasible region and known inner/outer radii.
   This implementation requires boundedness for general convergence but does not
-  certify it. Optional `r,R` record those assumptions. `R` is caller supplied;
-  it is not globally verified. The optional `r` check conservatively requires
-  `X0-r*I >= 0`, stronger than an inner ball restricted to the affine space.
-  Actual phase transitions are tested directly, so neither radius is needed to
-  execute the implementation or verify a returned certificate.
+  certify it. Optional `r,R` record **caller-supplied affine-ball assumptions**;
+  the constructor checks `0 < r < R`, not the ball containments. In particular,
+  an affine inner radius `r` need not be a lower eigenvalue bound for `X0`.
+  The separate optional `rho` is a spectral bound: the constructor verifies
+  `rho > 0` and `X0-rho*I >= 0` exactly. It can be supplied independently of `r,R`.
+  The earlier constructor's `X0-r*I` restriction has been removed; supply `rho=r`
+  if that spectral check was intended. Actual phase transitions and rounding use
+  local norms directly; none of `r,R,rho` is needed to execute the solver or
+  verify a returned certificate.
 * No infeasibility/unboundedness detection, facial reduction, sparse/chordal
   exploitation, general algebraic coefficients, or automatic SOS start finder.
   Unsupported inputs can exhaust a budget. Boundary-only SOS representations
@@ -166,27 +172,39 @@ avoid keeping all past rational iterates/statistics alive.
 * Exact rational input does not imply a rational optimal point. The implementation
   approximates irrational optima by rational feasible points with rigorous bounds.
 * The numerical algorithm is certified by exact arithmetic checks, not by a proof
-  assistant. The polynomial-time theorem belongs to the paper under its stated
-  hypotheses; this engineering variant has not received a complete independent
-  bit-complexity proof or large-scale performance evaluation.
+  assistant. The invariant and termination arguments below do not establish a
+  complete Turing bit-complexity bound for this implementation. In particular,
+  the supporting estimates in arXiv v2 have the issues listed below; its claimed
+  complexity guarantee cannot simply be transferred to this engineering variant.
 
 ## Reading the paper into code
 
 The complete 16-page v2 paper was reviewed, including its proofs and references.
-The final pseudocode cannot be copied literally:
+The supplied 15-page **Corrections and an exact rational implementation of the
+de Klerk-Vallentin algorithm** (`de_klerk_vallentin_exact_arithmetic_corrections.pdf`)
+was subsequently checked against the source code. "Corrections note" in code
+comments refers to that document. Its analysis was based on the README alone;
+the [implementation audit](benchmarks/REPORT.md#corrections-note-audit) records
+which source paths and regression tests now support its conclusions.
+
+The final pseudocode cannot be copied literally, and some supporting bounds
+need mathematical repair rather than just typographical correction:
 
 | Location | Printed issue or implementation choice |
 | --- | --- |
 | Section 4 vs Algorithm 3 | The auxiliary cost is **+**`pi_L(X0^-1)` because it is `-g(X0)`. The negative sign in Algorithm 3 does not put `X0` on the auxiliary central path at parameter 1. |
 | Sections 3-4 vs Algorithm 3 | The auxiliary parameter decreases; the optimization parameter increases. Algorithm 3 prints the opposite update factors. |
 | Algorithm 2 | Its single signed loop condition does not implement both phase stopping rules. We explicitly test the barrier decrement for centering and the actual certified gap for optimization. |
-| Equation (10) | We use the defining reciprocal Hessian norm, with an exact rational upper bound for its square root. The printed subsequent lower bound is not used; its scaling with the objective is inconsistent with that reciprocal. |
-| Sections 5-6 | The global rounding constants require careful additional normalizations (including `det(S0)>=1` and relating `r` to the smallest eigenvalue). We instead enforce the local perturbation budget directly. |
+| Equations (10), (14) | The printed lower bounds scale in the wrong direction with the objective. We retain the reciprocal norm definition, using `a <= U_C < 2*a` and `eta=1/(12*U_C)`. For the defining choice, the note proves `eta >= 1/(6*W)` with objective range `W`; our rational choice loses at most a factor two. |
+| Lemma 5.1, determinant step | `det(S0)>=1` does not follow from the proposed strictly feasible slack. For `C=diag(1/10,-1/10)` and `trace(X)=1`, that slack has determinant `3/100`. We do not use this estimate. |
+| Lemma 5.1, affine radius | A relative inner radius need not satisfy `r<=lambda_min(X0)`. The note's fixed-small-coordinate example disproves the stated dual norm bound even with `det(S0)>1`. The API now keeps `r` and a separately verified spectral bound `rho` distinct. |
+| Sections 5-6, global rounding constants | The constants that depend on the invalid estimates must be rederived. We enforce the strict local perturbation budget directly instead of using (12)-(17). |
 | Theorem 1.1 vs Theorem 7.1 | Absolute and objective-range-relative accuracy appear in different statements. This API promises the independently verified **absolute duality gap** only. |
 
-These are corrections inferred from the paper's derivation, not an author-issued
-erratum. The implementation follows the mathematical structure while documenting
-its differences from Algorithms 2-3.
+These are independently inferred corrections, not an author-issued erratum.
+They refer specifically to arXiv:1507.03549v2; the published journal version was
+not checked in this audit. The implementation follows the mathematical structure
+while documenting its differences from Algorithms 2-3.
 
 The code maps to the paper as follows:
 
@@ -198,7 +216,8 @@ The code maps to the paper as follows:
   small SOS Gram problems. The two systems are compared in tests.
 * `solver.py:solve`: the auxiliary central path from Section 4, followed by the
   original objective path from Section 3. Every iteration takes **two Newton
-  steps**, checks positivity, rounds, and checks the `1/9` decrement condition.
+  steps at the same parameter**, checks positivity, rounds, and checks the
+  stronger `1/16` post-rounding decrement bound from the corrections note.
 * `exact.py:diophantine`: continued-fraction convergents satisfying Theorem 2.1's
   strict error and denominator bounds, tested against exact inequalities.
 * `solver.py:round_iterate`: rounds coordinates in `ker(A)`, then reconstructs
@@ -210,9 +229,18 @@ The code maps to the paper as follows:
 For the local rounding rule let `d=dim(ker(A))`, `u>=||X^-1||_F` and
 `s>=sqrt(d)`, both rational. Each coordinate error is less than
 `1/(32*u*s)`, so `||Delta X||_X < 1/32 < 1/16`, the Section 6 allowance.
-The actual squared local norm is checked as well. This avoids floating eigenvalue
-estimates and overly conservative global constants. The code records observed
-matrix bit sizes, not an asserted universal version of equation (17).
+Here `X` is the **unrounded point after both Newton steps**. The actual squared
+local norm must be **strictly less than `1/1024`**; a bound of `1/256` would allow
+the paper's larger `1/16` perturbation and is insufficient for the note's stronger
+argument. The code records observed matrix bit sizes, not an asserted universal
+version of equation (17).
+
+Two Newton steps reduce the decrement from at most `1/4` to `1/9`, then `1/64`.
+With rounding error `a<1/32`, Hessian comparison bounds the new decrement by
+`(1/64)/(1-a) + a/(1-a)^2 <= 95/1922 < 1/16`. We now check its square against
+`1/256`, which is stronger than Algorithm 2's `1/81` squared check. This margin
+matters: `1/9` alone would not justify eventual passage through phase I's
+`1/12` barrier-decrement threshold (note Sections 7.1 and 8.2).
 
 By default `eta` and `nu` are also rounded toward their previous values on a
 rational grid. The relative parameter change stays between `delta/2` and `delta`,
@@ -220,6 +248,14 @@ where `delta=1/(8*ceil(sqrt(n)))`. This preserves the short-step centrality boun
 while preventing denominator accumulation from repeated multiplication. Disable
 with `SolverOptions(compact_parameters=False)` for the literal rational schedule.
 This parameter compression is an extension of the paper's pseudocode.
+The compressed update explicitly verifies both ends of the relative-change
+interval, so it must preserve centrality **and** make progress (note Section 7.3).
+For the implemented grid, its spacing is less than `target*delta/4`; rounding
+toward the old value therefore leaves relative progress at least
+`delta-(1+delta)*delta/4 >= delta/2`, since `0<delta<=1/8`. The literal update
+bounds progress above by `delta` in either direction.
+For `q=t_new/t`, the decrement after updating is bounded by
+`q*lambda + |q-1|*sqrt(n) <= (1+delta)/9 + delta*sqrt(n) <= 1/4`.
 
 At the phase transition the barrier decrement is at most `1/12`; the initial
 objective contribution is at most `1/12`, ensuring a total decrement at most
@@ -231,6 +267,48 @@ eta*S = X^-1 - X^-1*N*X^-1,
 
 which is positive definite when the decrement is less than one. The independent
 certificate checker still verifies the slack explicitly before accepting a result.
+The multiplier is `y=z/eta`, with `z` from the Newton solve at the **current**
+iterate and parameter. It is mapped back to the original constraints, and the
+certificate uses the original cost, including its constant component on the
+feasible affine space (note Section 6.2).
+
+### Termination and the replacement global estimate
+
+The corrections note supplies a termination argument for the exact reference
+procedure under strict feasibility and boundedness, with unrestricted resources.
+If `B>=||X0||_2+R` and `A>=||D_aux||_F`, then after centering and rounding at
+parameter `nu`, the barrier decrement is at most `1/16+nu*B*A`. Geometrically
+decreasing `nu` eventually makes it at most `1/12`. If `D_aux=0`, the start is
+already the analytic center. These bounds support the argument; they are not
+required inputs to the executable stopping test.
+
+In phase II, the current duality gap is at most `5*n/(4*eta)` when the decrement
+is at most `1/4`. Geometrically increasing `eta` therefore eventually meets any
+positive absolute target. Resource limits may interrupt the implementation;
+termination does not imply a polynomial bound on all intermediate bit sizes.
+
+For a global central-path estimate, use a **separate** spectral lower bound
+`X0>=rho*I`, not the affine inner radius. The note's Section 5.3 proves, for
+objective `D` and central parameter `t>0`,
+
+```
+||S_D(t)||_F <= (R*||D||_F + n/t)/rho,
+||X_D(t)^-1||_2 <= (t*R*||D||_F + n)/rho.
+```
+
+Indeed, `rho*trace(S) <= <X0,S> = <D,X0-X_D(t)> + n/t`; positivity bounds
+the slack's Frobenius and operator norms by its trace. A rational spectral
+bound can be computed as `rho=1/sqrt_upper(<X0^-1,X0^-1>)`. The optimizer keeps
+using its directly verified local norm; this replacement estimate is documented
+and tested without introducing an unused global-rounding mode.
+
+The counterexamples, scale-sensitive initialization, strict rounding threshold,
+Newton contraction, and current-iterate dual certificate are tested in
+`tests/test_paper_corrections.py`:
+
+```bash
+python -m pytest -q tests/test_paper_corrections.py
+```
 
 ## Sum-of-squares application
 
@@ -309,6 +387,121 @@ also produced interface errors and failed an easy control; those results are
 retained as diagnostics, not used for a clean SDPA performance ranking.
 MOSEK has not been tested. `benchmarks/macaulay2_cases.m2` remains a short example
 that can be loaded directly in M2.
+
+## Visual n-variable SOS benchmarks
+
+`benchmarks/nvar_sos.py` compares this exact solver, **SDPA-GMP with rational
+projection**, and **Macaulay2's `solveSOS` with CSDP and built-in rational recovery**.
+It generates PNG/SVG figures, a CSV table, a JSON report, and raw solver output.
+Measured examples are already saved: the [balanced n=2..5 sweep](benchmarks/nvar_balanced-k0.png)
+and [coefficient-scaled n=2..4 sweep](benchmarks/nvar_scaled-k6.png), with their
+interpretation in [the report](benchmarks/REPORT.md#growing-n-variable-sos-comparisons).
+Use WSL to run all three on the same platform. `sosdecTernary` is not the routine
+being benchmarked: it is restricted to ternary forms, whereas `solveSOS` accepts
+the n-variable Gram problems used here.
+
+From PowerShell in the project directory, enter the existing Linux installation:
+
+```powershell
+wsl -d Ubuntu-24.04
+```
+
+Then, in the Linux terminal:
+
+```bash
+cd "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation"
+source tmp/venv-wsl/bin/activate
+```
+
+The Linux environment is separate from Windows `.venv`. On a fresh checkout,
+first create it with `python3 -m venv tmp/venv-wsl`; on this machine it already
+exists. Install/update dependencies once after pulling the new benchmark code:
+
+```bash
+python -m pip install -e ".[test,benchmark,gmp]"
+```
+
+The existing executables are `/usr/bin/M2` and `tmp/sdpa-gmp/sdpa_gmp`. The harness
+discovers them automatically here. On another installation, pass `--m2 /path/M2`
+and `--sdpa-gmp /path/sdpa_gmp`. Missing executables are explicitly marked skipped.
+
+A small first run:
+
+```bash
+python benchmarks/nvar_sos.py --variables 2 3 --digits 4 --repeats 1 --timeout 60 --output benchmarks/my_nvar_smoke.json
+```
+
+A repeated variable-count sweep, with a 120-second **per-trial** wall limit:
+
+```bash
+python benchmarks/nvar_sos.py --variables 2 3 4 5 --digits 6 --repeats 3 --timeout 120 --output benchmarks/my_nvar_run.json
+```
+
+Vary coefficient scaling separately, or request higher accuracy:
+
+```bash
+python benchmarks/nvar_sos.py --variables 2 3 4 --scale-exponents 0 3 6 --digits 6 --repeats 3 --timeout 120 --output benchmarks/my_nvar_scaling.json
+python benchmarks/nvar_sos.py --variables 2 3 --digits 20 --repeats 3 --timeout 120 --output benchmarks/my_nvar_accuracy.json
+```
+
+The figures are `benchmarks/my_nvar_run-k0.png` and `.svg`; open them directly in
+VS Code or Windows Explorer. Each coefficient scale gets its own figure. Reports
+are saved after every trial. Existing output JSON files are never overwritten:
+choose a new output name for a new experiment. Regenerate figures or independently
+recheck saved successful certificates without solving again:
+
+```bash
+python benchmarks/nvar_sos.py --plot-only benchmarks/my_nvar_run.json
+python benchmarks/nvar_sos.py --check benchmarks/my_nvar_run.json
+python -m pytest tests/test_nvar_benchmark.py -q
+```
+
+Windows-only users can activate `.venv` as above and run the same Python commands
+with `--solvers exact`; plotting and certificate checking also work on Windows.
+For comparable timings, run all backends inside the same WSL environment.
+
+### What this benchmark measures
+
+The family is `f=(sum_i a_i*x_i^2)^2`, where
+`a_i=10^floor(k*i/(n-1))`. All cases are quartic; `--variables` increases the
+number of polynomial variables and `--scale-exponents` changes the coefficient
+range. The full degree-two monomial vector has `N=n*(n+1)/2` entries, giving a
+PSD matrix of size `N x N` and `binomial(n+3,4)` coefficient equalities. All three
+backends use the same monomial order and minimize `trace(Q)`.
+
+The optimum is provably `sum_i a_i^2`: the coefficients of `x_i^4` fix those
+diagonal entries, all other diagonals are nonnegative, and the rank-one Gram
+matrix of `sum_i a_i*x_i^2` attains the bound. The exact solver receives a
+different, positive definite diagonal Gram matrix with strictly larger trace.
+This is a **structured optimization/scaling control**, not an attempt to discover
+whether these obviously SOS polynomials are SOS, nor an Artin multiplier search.
+
+Success requires exact polynomial identity, exact PSD, and an absolute trace gap
+at most `10^(-digits)`, independently checked over the original rational data.
+The plots distinguish a feasible SOS certificate from an accurate optimum.
+The known optimum is used only for auditing, never for reconstruction or solving.
+GMP receives an exact projection onto the coefficient equalities. M2 uses its
+own rational reconstruction. A failure is specific to those workflows/settings.
+
+Time includes a fresh Python process, imports, instance construction, native
+solver startup, solving, reconstruction, audit and candidate export for every
+backend. The exact backend still has the advantage of a supplied feasible start.
+Memory is the maximum **sampled sum of process-tree RSS**, including interpreters
+and descendants, at roughly 50 ms intervals. Shared pages may count more than
+once, and short spikes may be missed. It is not an algorithmic space bound.
+
+Circles show successful-run median times, with min/max bars; crosses show time
+spent on unsuccessful attempts. Timeouts and failed audits are never plotted as
+successful solves. The matrix-size panel and verification counts help interpret
+gaps in the runtime curves. The solver order rotates between repetitions.
+
+`--digits` specifies the common absolute **audit** target. It does not change
+CSDP's default numerical tolerances. GMP defaults to internal tolerance digits
+`digits + 2*k + 12` to account for objective scaling; override with
+`--sdpa-settings-digits`. `--sdpa-lambda` controls GMP initialization and
+`--round-tol` controls M2's rational recovery. Retain unsuccessful default runs
+when experimenting with improved settings, and do not treat them as impossibility
+results. Increasing `n` enlarges the SDP for every backend.
 
 ## Reproducible comparisons
 

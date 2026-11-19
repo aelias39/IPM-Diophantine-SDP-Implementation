@@ -27,8 +27,8 @@ def test_noncentral_start_and_iteration_invariants():
     def check(info, X):
         assert is_psd(X, strict=True)
         assert inner(p.A[0], X) == 1
-        assert info.decrement_squared <= sp.Rational(1, 81)
-        assert info.rounding_error_squared <= sp.Rational(1, 256)
+        assert info.decrement_squared <= sp.Rational(1, 256)
+        assert info.rounding_error_squared < sp.Rational(1, 1024)
         seen.append(info)
     result = solve(p, "1e-5", options=SolverOptions(keep_history=True), callback=check)
     assert result.phase1_iterations > 0

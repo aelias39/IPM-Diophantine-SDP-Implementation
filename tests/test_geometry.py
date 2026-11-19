@@ -57,7 +57,7 @@ def test_rounding_preserves_nondiagonal_affine_constraints():
     rounded, local_error = round_iterate(g, X)
     assert inner(a, rounded) == 3
     assert is_psd(rounded, strict=True)
-    assert 0 <= local_error <= sp.Rational(1, 256)
+    assert 0 <= local_error < sp.Rational(1, 1024)
     assert rounded != X
 
 
@@ -75,7 +75,7 @@ def test_invalid_problems(C, A, b, X0):
         SDPProblem(C, A, b, X0)
 
 
-@pytest.mark.parametrize("r,R", [(0, 2), (2, 1), (None, 2), (1, None), (2, 3)])
+@pytest.mark.parametrize("r,R", [(0, 2), (2, 1), (None, 2), (1, None), (-1, 3)])
 def test_bad_geometry_bounds(r, R):
     with pytest.raises(ValueError):
         SDPProblem(sp.eye(2), [], [], sp.eye(2), r=r, R=R)

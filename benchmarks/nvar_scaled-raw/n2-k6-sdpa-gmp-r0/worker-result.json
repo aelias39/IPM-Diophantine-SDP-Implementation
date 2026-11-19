@@ -1,0 +1,32 @@
+{
+  "verified_target": true,
+  "exact_sos": true,
+  "arithmetic_backend": "gmpy",
+  "construction_seconds": 0.7042892049998954,
+  "seconds": 0.12890681599992604,
+  "precision_bits": 288,
+  "command": [
+    "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/tmp/sdpa-gmp/sdpa_gmp",
+    "-ds",
+    "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/benchmarks/nvar_scaled-raw/n2-k6-sdpa-gmp-r0/problem.dat-s",
+    "-o",
+    "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/benchmarks/nvar_scaled-raw/n2-k6-sdpa-gmp-r0/result.txt",
+    "-p",
+    "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/benchmarks/nvar_scaled-raw/n2-k6-sdpa-gmp-r0/param.sdpa"
+  ],
+  "raw_output": "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/benchmarks/nvar_scaled-raw/n2-k6-sdpa-gmp-r0/result.txt",
+  "reported_tolerance": "1e-30",
+  "lambda_star": "1e15",
+  "child_peak_rss_bytes": 2359296,
+  "backend_status": "pdOPT",
+  "projection_seconds": 0.004596646999971199,
+  "solve_and_reconstruction_seconds": 0.24304139600008057,
+  "exact_identity": true,
+  "exact_psd": true,
+  "objective_gap": "38607868207510613598606868103395732748070784404206518186592426986564495603227113369073933747628031/150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "objective_gap_approx": "2.573857881e-19",
+  "audit_seconds": 0.004709337000122105,
+  "status": "certified",
+  "gram_encoding_bits": 2368,
+  "worker_seconds": 0.981701411999893
+}
