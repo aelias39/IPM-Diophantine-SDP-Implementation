@@ -1,0 +1,396 @@
+file,line,function,calls,primitive_calls,self_seconds,cumulative_seconds
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,202,solve,1,1,0.0575717,43.7179839
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,261,iteration,327,327,0.0539345,34.7255272
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,234,step,984,984,0.0480118,25.8618671
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,105,newton_step,984,984,0.16465210000000002,23.647197700000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\decorators.py,111,binary_op_wrapper,28929,19721,0.12731230000000002,19.186250700000002
+~,0,<built-in method builtins.sum>,27593,27593,0.4059319,15.042806700000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,150,round_iterate,327,327,0.046353700000000005,12.195745700000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2790,__mul__,8203,8203,0.038944200000000005,9.9790373
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2821,multiply,8203,8203,0.0923936,9.9400931
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,506,convert_to,55806,55806,0.36153810000000003,9.654927500000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,48,inner,8564,8564,0.08134440000000001,8.7388046
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,910,convert_to,49939,49939,0.2927446,8.6672394
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\immutable.py,106,_new,6563,6563,0.12142470000000001,8.3043704
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\decorators.py,69,__sympifyit_wrapper,103075,99776,0.25067670000000003,7.881729300000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\cache.py,69,wrapper,933372,932946,1.8474446000000002,7.6630377
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,335,__getitem__,339243,339243,0.3911433,7.3179227000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,1447,unop_dict,57170,57170,0.9156885,7.2701038
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,948,_getitem_RepMatrix,339243,339243,2.3114553,6.9267794
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3796,_handle_creation_inputs,10176,10176,0.4521174,6.629297200000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,351,_eval_matrix_mul,7874,7874,0.0641622,6.5810937
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,927,<lambda>,370225,370225,0.383587,6.1685923
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1374,_new,229549,229549,1.9914357,6.1453408000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,552,to_sympy,32841,32841,0.052528000000000005,6.0349575
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\immutable.py,122,_fromrep,24967,24967,0.40619960000000005,6.0295987
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3001,__rmul__,4283,4283,0.0201513,5.7215882
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3005,rmultiply,4283,4283,0.037275100000000005,5.7014369
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1306,__new__,73778,73778,0.3465705,5.6441751
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\rationalfield.py,64,to_sympy,509321,509321,1.9779375000000001,5.270951200000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,52,<genexpr>,85640,85640,0.3051807,5.250366700000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1450,__add__,43624,43624,1.1178561,4.477322200000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\immutable.py,42,__new__,5579,5579,0.0332212,4.4135007
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\expressions\trace.py,153,trace,2296,2296,0.041156200000000004,4.2831090000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,91,normal_coefficients,986,986,0.0319298,4.2027904000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1349,__mul__,7874,7874,0.042903800000000006,4.1993522
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\expressions\trace.py,105,doit,2296,2296,0.0348932,4.1931095
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,209,_flat_list_to_DomainMatrix,10176,10176,0.3647496,4.0418421
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,183,_dod_to_DomainMatrix,12800,12800,0.2394357,4.0368841
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,5370,_unify_with_other,12486,12486,0.0651821,3.9473036
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2683,_eval_matrix_rmul,984,984,0.0105132,3.9356131000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1562,matmul,7874,7874,0.0541313,3.9244883
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\intfunc.py,162,igcd,114236,114236,0.6526995,3.9049153000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,55,is_psd,983,983,0.13393750000000001,3.8630348000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,566,__new__,3941,3941,0.026193200000000003,3.858762
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,569,_new,3942,3942,0.0805763,3.8328870000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,781,matmul,7874,7874,0.0699058,3.7693496000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,5282,_convert_matrix,4264,4264,0.0571472,3.7387252
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\expressionrawdomain.py,45,convert_from,262525,262525,0.2257347,3.7060088
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,1484,sdm_matmul,7874,7874,3.3870613,3.4688286
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2143,doit,2296,2296,0.0236483,2.9213660000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2087,applyfunc,2296,2296,0.0186896,2.8977177000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2035,_eval_applyfunc,2296,2296,0.1094669,2.8775658
+~,0,<built-in method gmpy2.gmpy2.gcd>,114236,114236,2.7319538000000003,2.7319538000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2755,__add__,5923,5923,0.0686094,2.7086198
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2684,entry,8856,8856,0.0416781,2.6913324000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,348,_eval_add,5923,5923,0.0508991,2.5799423000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1489,__mul__,43155,43155,0.4812173,2.3629887000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,225,observe,5249,5249,0.055770600000000004,2.3519899
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,78,__init__,96544,96544,0.9568508000000001,2.1749806
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,678,from_dok,2296,2296,0.040483000000000005,2.1631792
+~,0,<built-in method builtins.any>,12141,12141,0.0577999,2.1532025000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,245,_eval_from_dok,2624,2624,0.021393000000000002,2.1514066
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,386,convert_from,107700,107700,0.2647437,2.0789965
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,124,<lambda>,984,984,0.016728200000000002,2.0558693000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,186,new,80122,80122,0.21118220000000001,1.9682424
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\sympify.py,124,sympify,239952,239952,0.9692842,1.7955
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\rationalfield.py,68,from_sympy,106021,106021,1.7061080000000002,1.7061080000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,223,_smat_to_DomainMatrix,2624,2624,0.0946457,1.6951604
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,666,from_ExpressionRawDomain,94170,94170,0.09667390000000001,1.6063745
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2685,<genexpr>,35424,35424,0.0870988,1.5734411000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,110,bit_size,5904,5904,0.0214396,1.4140927
+~,0,<built-in method builtins.all>,242769,242769,0.7203457000000001,1.3873401
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\sympify.py,514,_sympify,142385,142385,0.17690170000000002,1.3646211000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,115,<genexpr>,47228,47228,0.2049087,1.3462532
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,101,inverse,2297,2297,0.0322895,1.3096778
+~,0,<built-in method builtins.isinstance>,2930390,2930390,1.2417096,1.3019169000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,32,matrix,984,984,0.0502188,1.273347
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2077,_eval_trace,2296,2296,0.021061100000000003,1.2261306
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1334,__add__,5923,5923,0.032754000000000005,1.206711
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\decorators.py,236,_func,4616,4611,0.021791900000000003,1.1796392
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3039,__rsub__,1966,1966,0.0183567,1.1714563
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1641,__ne__,80711,80711,0.0949794,1.1648516
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1927,__mul__,70241,70241,0.3497674,1.1613634000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,851,__ne__,308802,308802,0.47074030000000006,1.1576118
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1622,__eq__,85288,85288,0.1678664,1.1241699
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,476,__mul__,3299,3299,0.0159619,1.0995633
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,228,<genexpr>,40678,40678,0.1748876,1.0284835
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,288,<genexpr>,1962,1962,0.009768,1.0182051
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,2528,inv,2297,2297,0.0144612,0.9809412000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,1010,inv,2297,2297,0.0299641,0.9536477000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,363,_eval_scalar_rmul,3299,3299,0.030291400000000003,0.9125055000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,236,flat,5250,5250,0.0235403,0.8747311000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,765,unify,13800,13800,0.12142750000000001,0.8430114000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1397,from_coprime_ints,229549,229549,0.3707666,0.8329681000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,210,getitem_sympy,78736,78736,0.1521751,0.8245699000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,598,__setitem__,7881,7881,0.0484052,0.7559879
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,99,coordinates,327,327,0.0061281,0.7214604
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,119,diophantine,327,327,0.034767900000000004,0.7010218
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,144,_unify_element_sympy,15120,15120,0.12884980000000001,0.6881369
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,88,getitem,339243,339243,0.6874119000000001,0.6874119000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,738,_unify_domain,13800,13800,0.12672150000000001,0.6754042
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\basic.py,288,__new__,252860,252860,0.4432354,0.6733556
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,359,_eval_scalar_mul,3940,3940,0.0318019,0.6494777
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1644,_Rrel,12310,12310,0.13003910000000002,0.6324197
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py,940,inv,2297,2297,0.018460400000000002,0.6188914000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3043,__sub__,661,661,0.007497500000000001,0.6118237000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2884,__neg__,3611,3611,0.0102775,0.6058903
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1391,add,5923,5923,0.0386089,0.5589299
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,138,__new__,12800,12800,0.11244810000000001,0.5402418
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\dense.py,500,ddm_iinv,2297,2297,0.0633592,0.5346272000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,104,reconstruct,327,327,0.0091686,0.5209119
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,127,<genexpr>,1968,1968,0.0127816,0.5144923
+~,0,<built-in method builtins.getattr>,596787,596787,0.48782840000000005,0.5121672
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1603,_scalarmul,7239,7239,0.0358389,0.5021521
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\utilities\misc.py,500,as_int,237113,237113,0.31546670000000004,0.4968075
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,846,__eq__,377428,377428,0.36823670000000003,0.4883943
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\dense.py,107,ddm_irref,2297,2297,0.46353970000000005,0.46958190000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1681,__lt__,8208,8208,0.0257957,0.4672271
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,225,from_rep,96544,96544,0.296352,0.4541215
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,854,add,5923,5923,0.031620100000000005,0.4532179
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,745,<genexpr>,10713,10713,0.012790600000000001,0.44206290000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,665,todok,2624,2624,0.0080765,0.41974150000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,242,_eval_todok,2624,2624,0.014598100000000001,0.411665
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,882,to_list_flat,30217,30217,0.0624219,0.37763610000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,503,copy,8170,8170,0.0348718,0.36363110000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,85,<genexpr>,763096,763096,0.36105810000000005,0.36105810000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,101,<genexpr>,654,654,0.0029729,0.34604250000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,4024,_setitem,7881,7881,0.1059067,0.3432562
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\rationalfield.py,48,__eq__,298740,298740,0.21675680000000003,0.3417353
+~,0,<built-in method __new__ of type object at 0x00007FFE9AA37E20>,362878,362878,0.325235,0.325235
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,78,sqrt_upper,656,656,0.0319682,0.320668
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,333,to_list_flat,30217,30217,0.2577167,0.3152142
+~,0,<built-in method builtins.abs>,157604,150616,0.1067448,0.30993180000000004
+~,0,<built-in method _operator.index>,655092,655092,0.2861243,0.309857
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1613,scalarmul,3940,3940,0.0104247,0.3068293
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,4352,dot,328,328,0.014937700000000002,0.3030838
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,178,update_parameter,327,327,0.0117348,0.2947207
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,215,copy,8170,8170,0.0683656,0.29195540000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1520,mul,3940,3940,0.0191354,0.2775686
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,1401,binop_dict,5923,5923,0.1746185,0.27342120000000003
+~,0,<method 'get' of 'dict' objects>,441887,441887,0.2648884,0.2648884
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\integerring.py,65,to_sympy,72726,72726,0.1629902,0.25588120000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\containers.py,54,__new__,24967,24967,0.12971760000000002,0.2500017
+~,0,<method 'items' of 'dict' objects>,449222,449222,0.24617550000000002,0.24617550000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1465,__sub__,6117,6117,0.048544000000000004,0.24121440000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1503,__truediv__,6552,6552,0.088656,0.2406474
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,823,mul,3940,3940,0.0218795,0.23885260000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1898,__radd__,26921,26921,0.08450890000000001,0.2275687
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1886,__add__,40319,40319,0.1336486,0.22755950000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2544,T,985,985,0.0033856000000000003,0.21617920000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1616,rscalarmul,3299,3299,0.009025700000000001,0.21477320000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2509,transpose,985,985,0.0038227,0.2127936
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,307,_eval_transpose,985,985,0.005423300000000001,0.20897090000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1601,__abs__,3494,3494,0.009169400000000001,0.20677320000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1559,rmul,3291,3291,0.016042900000000002,0.1884925
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,83,<genexpr>,365735,365735,0.18628080000000002,0.18628080000000002
+~,0,<built-in method builtins.divmod>,337512,337512,0.18598830000000002,0.18598830000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1697,__hash__,41390,41390,0.0646843,0.1854802
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\immutable.py,58,shape,258467,258467,0.17271550000000002,0.17271550000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,4843,key2ij,7881,7881,0.0713237,0.1684006
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,643,to_dfm_or_ddm,2297,2297,0.012412300000000001,0.1591932
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,840,rmul,3291,3291,0.0188183,0.15810110000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,105,<genexpr>,654,654,0.0017313,0.1526419
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,824,to_Matrix,2299,2299,0.043224500000000006,0.14985990000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2078,<genexpr>,9184,9184,0.0158853,0.14829420000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1975,__gt__,8537,8537,0.019670800000000002,0.14822290000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,65,to_DM,2297,2297,0.007173100000000001,0.14667470000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py,491,to_sdm,2297,2297,0.013053400000000001,0.145599
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,598,to_ddm,2297,2297,0.020971200000000002,0.13478880000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,234,from_list,2297,2297,0.0364721,0.1325456
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py,113,__init__,4594,4594,0.0683179,0.1310794
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,5306,_coerce_operand,18409,18409,0.0466945,0.1294161
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,486,reshape,328,328,0.0042637000000000005,0.1261862
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,546,__hash__,41390,41390,0.0634995,0.12079590000000001
+~,0,<built-in method builtins.hasattr>,178368,178368,0.1204852,0.1204852
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\utilities\iterables.py,3083,is_sequence,18727,18727,0.039627800000000005,0.1154724
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1984,__lt__,3937,3937,0.0121998,0.11517430000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1811,__new__,18616,18616,0.0531876,0.11489640000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\integerring.py,54,__eq__,87287,87287,0.0682153,0.1073105
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,5333,classof,28578,28578,0.0797308,0.10427990000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\expr.py,266,__pow__,1317,1312,0.0033885,0.10180230000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1938,__rmul__,6432,6432,0.0374159,0.0993628
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1377,_check,13797,13797,0.057991,0.09620000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1665,__gt__,1636,1636,0.0071627,0.09501960000000001
+~,0,<built-in method builtins.len>,216737,216737,0.09285270000000001,0.09328320000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2774,__truediv__,329,329,0.0025307000000000003,0.089896
+~,0,<built-in method _operator.add>,23604,23604,0.0853171,0.0853171
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\dense.py,1079,zeros,1319,1319,0.010474500000000001,0.0825961
+C:\Users\eleme\miniconda3\Lib\inspect.py,760,getmro,150711,150711,0.082467,0.082467
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1673,__ge__,1152,1152,0.004511,0.07308
+~,0,<method 'values' of 'dict' objects>,102123,102123,0.0726683,0.0726683
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,1189,zeros,1319,1319,0.0123406,0.07212160000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\expr.py,261,_pow,1317,1312,0.0059721,0.07190880000000001
+~,0,<method 'bit_length' of 'int' objects>,155241,155241,0.0699978,0.0699978
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\utilities.py,51,_get_intermediate_simp_bool,12486,12486,0.029320500000000003,0.0696066
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py,615,copy,2297,2297,0.015584400000000002,0.06580380000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,202,<genexpr>,25605,25605,0.0561783,0.0608906
+<frozen abc>,117,__instancecheck__,6583,6583,0.0162794,0.060207300000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\utilities\iterables.py,3025,iterable,10832,10832,0.034801900000000004,0.058406700000000006
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\basic.py,315,__hash__,41390,41390,0.040093800000000006,0.057296400000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1166,transpose,985,985,0.0053176000000000005,0.056342100000000006
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1689,__le__,1314,1314,0.0036876,0.0542202
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,338,_eval_zeros,1319,1319,0.008628,0.052597200000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,585,_fromrep,13472,13472,0.0420253,0.052593400000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\power.py,136,__new__,59,54,0.0029819,0.052556900000000004
+<frozen importlib._bootstrap>,1390,_handle_fromlist,10216,10216,0.037515900000000005,0.0523454
+~,0,<built-in method _functools.reduce>,3571,3571,0.0138183,0.0505347
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\expressions\trace.py,34,__new__,2296,2296,0.0172363,0.048843300000000006
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,731,transpose,985,985,0.007150200000000001,0.0464521
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,747,_unify_fmt,13797,13797,0.0398169,0.046179700000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\assumptions.py,497,getit,159,157,0.0016356,0.044531100000000004
+~,0,<built-in method _abc._abc_instancecheck>,6583,6583,0.043927900000000006,0.043927900000000006
+~,0,<built-in method builtins.max>,82443,82443,0.0418274,0.0418274
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1993,__ge__,1913,1913,0.005579300000000001,0.041054600000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,2144,<lambda>,20664,20664,0.0357117,0.040933500000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1059,to_dok,2624,2624,0.0088059,0.0403799
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\utilities.py,30,_get_intermediate_simp,12486,12486,0.040286100000000005,0.040286100000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\rationalfield.py,55,__hash__,24025,24025,0.0251222,0.0395592
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1972,__ne__,15150,15150,0.0183257,0.0395333
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,3789,zeros,1323,1323,0.0080091,0.0394197
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,837,<lambda>,26260,26260,0.038860700000000005,0.038860700000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,744,<lambda>,3571,3571,0.009672400000000001,0.0367164
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3910,<genexpr>,7890,7890,0.0164301,0.0364827
+<frozen importlib._bootstrap>,645,parent,8306,8306,0.020728800000000002,0.0359943
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,186,<genexpr>,27574,27574,0.0272271,0.035963600000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,136,shape,57920,57920,0.0346001,0.0346001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,309,to_list,2297,2297,0.029188500000000003,0.032957600000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1965,__eq__,22352,22352,0.024256200000000002,0.031873700000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,505,to_dok,2624,2624,0.026594000000000003,0.031574000000000005
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,61,__init__,1,1,0.0001761,0.031004300000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\basic.py,539,__ne__,984,984,0.0045173,0.0302398
+~,0,<built-in method builtins.hash>,40051,40051,0.0300598,0.0300598
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\assumptions.py,509,_ask,50,49,0.0022501,0.0291653
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,717,unify,3571,3571,0.0170532,0.027044000000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,201,<genexpr>,27574,27574,0.021830600000000002,0.0268089
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\facts.py,599,deduce_all_facts,109,109,0.012025200000000002,0.0268063
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3891,make_explicit_row,5919,5919,0.013048800000000001,0.026757200000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\repmatrix.py,53,__eq__,985,985,0.0048117,0.025860300000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,277,<genexpr>,7222,7222,0.009197,0.0256631
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2022,_eval_power,47,47,0.0010846,0.025559600000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,668,zeros,1323,1323,0.005000500000000001,0.0254232
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\rationalfield.py,116,from_ZZ,13530,13530,0.024936200000000002,0.024936200000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2014,__index__,55283,55283,0.0249312,0.0249312
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\basic.py,208,__sympy__,89241,89241,0.0243388,0.0243388
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,101,setitem,7881,7881,0.023675500000000002,0.023680200000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1907,__sub__,1970,1970,0.0112717,0.0233242
+~,0,<method 'copy' of 'dict' objects>,21296,21296,0.0229109,0.0229109
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,5384,a2idx,15757,15757,0.0186211,0.022577100000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,243,finish,1,1,9.750000000000001e-05,0.022554300000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,350,could_extract_minus_sign,56,56,0.00022030000000000002,0.0221196
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,11,rational,10173,10173,0.0140703,0.0219037
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2002,__le__,1152,1152,0.0034858000000000003,0.021713800000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,3862,unify_eq,985,985,0.0052737,0.0205305
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3876,<lambda>,7890,7890,0.0086189,0.0204848
+~,0,<built-in method builtins.issubclass>,42353,42353,0.018427100000000002,0.018427100000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,96,project,2,2,3.19e-05,0.0179938
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,841,<lambda>,9855,9855,0.016735100000000003,0.016735100000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\immutable.py,50,cols,21976,21976,0.0164979,0.0164979
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py,24,verify_certificate,1,1,0.000132,0.0164953
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,276,<lambda>,4925,4925,0.0164661,0.0164661
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,1460,sdm_transpose,985,985,0.014098500000000002,0.016055100000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3904,<genexpr>,3942,3942,0.0086733,0.015946000000000002
+~,0,<method 'rpartition' of 'str' objects>,8306,8306,0.015265500000000001,0.015265500000000001
+~,0,<built-in method builtins.min>,375,375,0.0017048,0.0150696
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,73,<lambda>,25,25,9.180000000000001e-05,0.0149709
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\assumptions.py,481,copy,49,49,0.0002817,0.0137421
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\assumptions.py,469,__init__,49,49,0.0008184,0.0134604
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\immutable.py,54,rows,22301,22301,0.013381800000000001,0.013381800000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,3819,__eq__,985,985,0.0112432,0.0123327
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py,117,<genexpr>,14444,14444,0.009672700000000001,0.0122313
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py,538,to_dfm_or_ddm,2297,2297,0.010691,0.0119921
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\logic\boolalg.py,480,<lambda>,13972,13972,0.0118174,0.0118174
+~,0,<method 'copy' of 'list' objects>,9850,9850,0.0116383,0.0116383
+~,0,<built-in method _operator.pos>,21743,21743,0.011196900000000001,0.011196900000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,1767,is_square,2296,2296,0.0081584,0.010760500000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3882,make_explicit,5919,5919,0.0071297,0.0104708
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\integerring.py,69,from_sympy,3269,3269,0.009855200000000001,0.009855200000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\expr.py,895,_eval_is_extended_positive_negative,38,38,0.0014549,0.0095274
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py,114,<genexpr>,14444,14444,0.0092908,0.0092908
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\expressions\trace.py,101,arg,2296,2296,0.0084325,0.009251800000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\expr.py,937,_eval_is_extended_negative,32,32,0.000202,0.0081665
+~,0,<built-in method time.perf_counter>,5251,5251,0.0077083,0.0077083
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,88,adjoint,2,2,2.4900000000000002e-05,0.007489600000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\integerring.py,61,__hash__,3575,3575,0.0053861000000000004,0.007460700000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\facts.py,633,<genexpr>,6718,6718,0.0056021000000000005,0.007416000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,274,<genexpr>,7222,7222,0.0056258,0.0069239
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3874,<lambda>,5919,5919,0.0047808,0.0068405
+~,0,<built-in method builtins.iter>,10832,10832,0.006787700000000001,0.006787700000000001
+~,0,<method 'extend' of 'list' objects>,3992,3992,0.005765800000000001,0.005765800000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\basic.py,2257,doit,20664,20664,0.0052218,0.0052218
+~,0,<method 'append' of 'list' objects>,5323,5323,0.0050282,0.0050282
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1438,_hashable_content,9879,9879,0.0047845000000000006,0.0047845000000000006
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,89,<genexpr>,12,12,8.09e-05,0.0041712
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\logic\boolalg.py,440,__bool__,10412,10412,0.004164,0.004164
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1518,__rtruediv__,328,328,0.0018676,0.0041066
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2011,__hash__,2572,2572,0.0024452000000000002,0.0035753000000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\evalf.py,1565,evalf,38,38,0.0010979,0.0029784
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py,97,ceil_sqrt_integer,328,328,0.0018023000000000002,0.0027882000000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py,31,<genexpr>,6,6,3.03e-05,0.0027648
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\facts.py,582,_tell,3725,3725,0.0027104,0.0027104
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1550,_eval_power,8,8,6.390000000000001e-05,0.0024783
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1136,_Frel,38,38,0.0004396,0.0023022000000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,401,_eval_evalf,38,38,0.0002811,0.0022731
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1181,__lt__,32,32,0.0001529,0.0021131
+C:\Users\eleme\miniconda3\Lib\random.py,354,shuffle,46,46,0.0007116000000000001,0.0019019000000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,922,_new,76,76,0.0005403000000000001,0.0017448000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py,250,<genexpr>,6,6,2.79e-05,0.0016709000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,53,n,335,335,0.0009157000000000001,0.0016049
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\expr.py,934,_eval_is_extended_positive,6,6,3.72e-05,0.0016001000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\logic\boolalg.py,365,__bool__,3560,3560,0.0015774,0.0015774
+~,0,<built-in method builtins.callable>,2296,2296,0.0014623000000000001,0.0014623000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,108,original_multipliers,1,1,3.91e-05,0.0014177
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py,30,<genexpr>,6,6,1.48e-05,0.0013077000000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\dfm.py,25,_supports_domain,2297,2297,0.0013011000000000001,0.0013011000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3311,nullspace,1,1,1.58e-05,0.0012043000000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\subspaces.py,38,_nullspace,1,1,3.9e-05,0.0011885
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3137,rref,2,2,8.400000000000001e-06,0.0011665
+C:\Users\eleme\miniconda3\Lib\random.py,245,_randbelow_with_getrandbits,423,423,0.0007747,0.0011581
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\reductions.py,295,_rref,2,2,1.3300000000000001e-05,0.0011581
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\reductions.py,278,_rref_dm,2,2,3.0500000000000003e-05,0.0011400000000000002
+~,0,<method 'update' of 'set' objects>,366,366,0.0010976,0.0010976
+~,0,<built-in method math.isqrt>,656,656,0.0009859,0.0009859
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,86,<genexpr>,2,2,4.000000000000001e-06,0.0008735
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\basic.py,906,args,2296,2296,0.0008193,0.0008193
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\evalf.py,1455,evalf,38,38,0.00046340000000000004,0.0008134
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\intfunc.py,502,integer_nthroot,42,42,0.000245,0.0008059
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,151,mpf_norm,76,76,0.0007095000000000001,0.0007966000000000001
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,330,from_int,160,160,0.0002367,0.0007
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,2230,rref_den,2,2,8.400000000000001e-06,0.0006736
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,89,_dm_rref_den,2,2,3.09e-05,0.0006652
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\benchmarks\profile_solver.py,308,count,327,327,0.0006334,0.0006334
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1805,_as_mpf_val,34,34,0.000163,0.0005912000000000001
+~,0,<built-in method gmpy2.gmpy2._mpmath_create>,68,68,0.00046330000000000004,0.00046330000000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,64,dps_to_prec,38,38,0.0002639,0.00043380000000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\matrixbase.py,3682,__len__,989,989,0.0004305,0.0004305
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1165,__gt__,6,6,3.07e-05,0.00040730000000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,555,to_field,6,6,2.0600000000000003e-05,0.0003979
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,184,_dm_rref_GJ,2,2,6.1e-06,0.0003751
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,200,_dm_rref_GJ_sparse,2,2,2.8700000000000003e-05,0.000369
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,67,<lambda>,30,30,7.180000000000001e-05,0.00036740000000000004
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\external\gmpy.py,223,iroot,42,42,0.0001633,0.0003443
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py,34,<genexpr>,6,6,2.6200000000000003e-05,0.00032690000000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,850,gmpy_mpf_mul,38,38,0.0002542,0.0003032
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,1592,sdm_irref,2,2,0.0002031,0.0002876
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,626,mpf_lt,32,32,0.00012140000000000001,0.00028240000000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\evalf.py,491,evalf_integer,34,34,8.53e-05,0.0002562
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py,1623,__truediv__,2,2,4.7300000000000005e-05,0.0002504
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\assumptions.py,484,generator,49,49,0.0001441,0.00023160000000000002
+~,0,<method 'getrandbits' of '_random.Random' objects>,675,675,0.0002288,0.0002288
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2137,_eval_is_composite,2,2,2.64e-05,0.00022520000000000003
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2132,_eval_is_prime,9,9,0.00010970000000000001,0.00022180000000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,416,_to_field,2,2,4.000000000000001e-06,0.0002134
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py,27,<genexpr>,6,6,1.58e-05,0.00019600000000000002
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,574,mpf_cmp,38,38,0.0001139,0.00019350000000000001
+~,0,<built-in method gmpy2.gmpy2.iroot>,42,42,0.000181,0.000181
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\facts.py,579,__init__,49,49,0.0001494,0.0001494
+~,0,<built-in method builtins.round>,38,38,0.0001273,0.0001273
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\ntheory\primetest.py,627,isprime,9,9,4.3100000000000004e-05,0.0001121
+~,0,<built-in method gmpy2.gmpy2._mpmath_normalize>,84,84,9.790000000000001e-05,9.790000000000001e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,491,from_rational,8,8,3.37e-05,8.83e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1595,_as_mpf_val,4,4,1.6800000000000002e-05,8.020000000000001e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,692,mpf_sign,38,38,7.960000000000001e-05,7.960000000000001e-05
+~,0,<method 'disable' of '_lsprof.Profiler' objects>,1,1,7.27e-05,7.27e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,636,mpf_gt,6,6,2.25e-05,5.5e-05
+~,0,<built-in method gmpy2.gmpy2.bit_length>,38,38,4.9000000000000005e-05,4.9000000000000005e-05
+~,0,<built-in method builtins.sorted>,4,4,2.85e-05,4.4000000000000006e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,474,__contains__,2,2,1.7500000000000002e-05,4.22e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\mpmath\libmp\libmpf.py,950,mpf_div,8,8,3.13e-05,4.21e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,235,_dm_rref_choose_method,2,2,7.4e-06,4.21e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1857,__neg__,4,4,1.86e-05,3.5600000000000005e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,326,_dm_rref_choose_method_ZZ,2,2,8.000000000000001e-06,3.47e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\evalf.py,487,evalf_rational,4,4,8.6e-06,3.35e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,380,_dm_row_density,2,2,1.8200000000000002e-05,2.6700000000000002e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\integerring.py,78,get_field,2,2,1.55e-05,2.33e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainscalar.py,22,__new__,2,2,1.06e-05,2.01e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\polyutils.py,191,_not_a_coeff,2,2,1.91e-05,1.98e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2835,__bool__,38,38,1.93e-05,1.93e-05
+<string>,2,__init__,1,1,1.65e-05,1.65e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,1683,<genexpr>,13,13,9.4e-06,1.55e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,470,of_type,8,8,8.200000000000001e-06,1.0700000000000001e-05
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\domain.py,403,convert,4,4,5.1e-06,9.3e-06
+~,0,<method 'pop' of 'dict' objects>,10,10,7.9e-06,7.9e-06
+~,0,<method 'pop' of 'list' objects>,11,11,7.8e-06,7.8e-06
+~,0,<method 'add' of 'set' objects>,11,11,7.100000000000001e-06,7.100000000000001e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainscalar.py,29,new,2,2,4.4e-06,6.900000000000001e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1441,_eval_is_positive,6,6,4.9000000000000005e-06,4.9000000000000005e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\matrices\reductions.py,248,_to_DM_ZZ_QQ,2,2,3.2000000000000003e-06,4.800000000000001e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1444,_eval_is_zero,5,5,4.6e-06,4.6e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\rref.py,167,_dm_to_fmt,4,4,3.7e-06,3.7e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py,70,<genexpr>,6,6,2.6e-06,2.6e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\domains\field.py,19,get_field,4,4,1.2000000000000002e-06,1.2000000000000002e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py,19,valid,1,1,1.2000000000000002e-06,1.2000000000000002e-06
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\logic.py,151,fuzzy_not,2,2,7.000000000000001e-07,7.000000000000001e-07
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,2927,__neg__,1,1,7.000000000000001e-07,7.000000000000001e-07
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py,1860,__abs__,1,1,6.000000000000001e-07,6.000000000000001e-07
+C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py,614,to_sdm,2,2,4.0000000000000003e-07,4.0000000000000003e-07

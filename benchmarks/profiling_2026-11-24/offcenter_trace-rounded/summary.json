@@ -1,0 +1,179 @@
+{
+  "format": "sdp-ipm-profile-v1",
+  "case": "offcenter_trace",
+  "tolerance": "1/1000000",
+  "matrix_dimension": 2,
+  "equality_count": 1,
+  "independent_equalities": 1,
+  "affine_dimension": 2,
+  "newton_system": "constraints",
+  "options": {
+    "max_iterations": 20000,
+    "max_seconds": 300.0,
+    "max_entry_bits": 20000,
+    "rounding": true,
+    "compact_parameters": true,
+    "keep_history": false
+  },
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+  "sympy": "1.14.0",
+  "ground_types": "gmpy",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "timing_scope": "solve only, includes Geometry; excludes imports, input construction, plotting and additional final audit",
+  "source_sha256": {
+    "benchmarks\\profile_solver.py": "bf01b438ce9c36a2e83352b79bea5ba4610d45b1411993b677698c9528edd76b",
+    "src\\sdp_ipm\\__init__.py": "c388d5f70ac5c2b1ad1ae52bdcfd8f1bf8140f6c765a582330f5bd97cd3f5bd2",
+    "src\\sdp_ipm\\certificate.py": "0079c4365dd35bad23f1faf1b0eb9975abdc6e4b0140819c7689494c4ee6562a",
+    "src\\sdp_ipm\\exact.py": "bb209672f6dbb5f84e4e877765c83030884d7ca10442dc976c0f8cf3230a4555",
+    "src\\sdp_ipm\\instances.py": "6be8da3fe9d4c57e91ae61c52c9ee5d24f870aab31066c13eb9cf35c47830199",
+    "src\\sdp_ipm\\problem.py": "5c94277295ef8e32a7e949fc0877c7259e9cf13c91de1ad795077a5360e2dfb6",
+    "src\\sdp_ipm\\sdpa.py": "3070e8bc8ea2af7cbc35de7de0087192843d952ac331b03d2791edc3504bfcd3",
+    "src\\sdp_ipm\\serialization.py": "9da61243a71a25633b452b175360fb39797c98f26b1a35c5aba5d1ef0664ae3a",
+    "src\\sdp_ipm\\solver.py": "cd144b3b68e610d1c2f7f94d09eaed04d05f1d204037d82294fe0578fc3635ff",
+    "src\\sdp_ipm\\sos.py": "86121fcf7fe20bfab3a5d8e5694ec766a92eeefb371e3fd377e76dd16c4206d7"
+  },
+  "passes": [
+    {
+      "mode": "baseline",
+      "repetition": 1,
+      "status": "certified",
+      "completed_iterations": 398,
+      "wall_seconds": 8.307457999966573,
+      "gap_exact": "21946522667952331735022349391/22460452930532794321099294107238400",
+      "objective_error": 5.002810522470008e-07,
+      "iterations": 398,
+      "phase1_iterations": 103,
+      "phase2_iterations": 295,
+      "max_stored_iterate_bits": 127,
+      "peak_observed_matrix_bits": 1975,
+      "solution_sha256": "7ab303e3d0edd4fe1ed8f271da017c373e0d12c7befc7e36374a6c31cb6cd046",
+      "independent_verification_seconds": 0.035422699991613626
+    },
+    {
+      "mode": "baseline",
+      "repetition": 2,
+      "status": "certified",
+      "completed_iterations": 398,
+      "wall_seconds": 7.88348809996387,
+      "gap_exact": "21946522667952331735022349391/22460452930532794321099294107238400",
+      "objective_error": 5.002810522470008e-07,
+      "iterations": 398,
+      "phase1_iterations": 103,
+      "phase2_iterations": 295,
+      "max_stored_iterate_bits": 127,
+      "peak_observed_matrix_bits": 1975,
+      "solution_sha256": "7ab303e3d0edd4fe1ed8f271da017c373e0d12c7befc7e36374a6c31cb6cd046",
+      "independent_verification_seconds": 0.01690940000116825
+    },
+    {
+      "mode": "profile",
+      "repetition": 1,
+      "status": "certified",
+      "completed_iterations": 398,
+      "wall_seconds": 18.676077800046187,
+      "profile_functions": [
+        {
+          "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+          "line": 202,
+          "function": "solve",
+          "calls": 1,
+          "primitive_calls": 1,
+          "self_seconds": 0.046761800000000006,
+          "cumulative_seconds": 18.675754
+        },
+        {
+          "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+          "line": 105,
+          "function": "newton_step",
+          "calls": 1300,
+          "primitive_calls": 1300,
+          "self_seconds": 0.1499269,
+          "cumulative_seconds": 10.2859063
+        },
+        {
+          "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+          "line": 150,
+          "function": "round_iterate",
+          "calls": 398,
+          "primitive_calls": 398,
+          "self_seconds": 0.0411376,
+          "cumulative_seconds": 4.0517091
+        },
+        {
+          "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+          "line": 55,
+          "function": "is_psd",
+          "calls": 1196,
+          "primitive_calls": 1196,
+          "self_seconds": 0.07731650000000001,
+          "cumulative_seconds": 2.0370677
+        },
+        {
+          "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+          "line": 101,
+          "function": "inverse",
+          "calls": 3000,
+          "primitive_calls": 3000,
+          "self_seconds": 0.035415,
+          "cumulative_seconds": 0.9660128
+        },
+        {
+          "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+          "line": 110,
+          "function": "bit_size",
+          "calls": 7697,
+          "primitive_calls": 7697,
+          "self_seconds": 0.022350000000000002,
+          "cumulative_seconds": 0.9098716
+        },
+        {
+          "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+          "line": 119,
+          "function": "diophantine",
+          "calls": 796,
+          "primitive_calls": 796,
+          "self_seconds": 0.0377879,
+          "cumulative_seconds": 0.5779374
+        }
+      ],
+      "gap_exact": "21946522667952331735022349391/22460452930532794321099294107238400",
+      "objective_error": 5.002810522470008e-07,
+      "iterations": 398,
+      "phase1_iterations": 103,
+      "phase2_iterations": 295,
+      "max_stored_iterate_bits": 127,
+      "peak_observed_matrix_bits": 1975,
+      "solution_sha256": "7ab303e3d0edd4fe1ed8f271da017c373e0d12c7befc7e36374a6c31cb6cd046",
+      "independent_verification_seconds": 0.015006600006017834
+    },
+    {
+      "mode": "audit",
+      "repetition": 1,
+      "status": "certified",
+      "completed_iterations": 398,
+      "wall_seconds": 21.47473880002508,
+      "audit": {
+        "completed_iterations": 398,
+        "newton_equations_checked": 1698,
+        "coordinate_approximations_checked": 796,
+        "rounding_changed_matrix": 397,
+        "rounding_reduced_matrix_bits": 397,
+        "rounding_increased_matrix_bits": 0,
+        "max_bits_before": 1975,
+        "max_bits_after": 127,
+        "max_local_error": 0.0016265727501698466,
+        "max_decrement_after": 0.001626732839738613
+      },
+      "gap_exact": "21946522667952331735022349391/22460452930532794321099294107238400",
+      "objective_error": 5.002810522470008e-07,
+      "iterations": 398,
+      "phase1_iterations": 103,
+      "phase2_iterations": 295,
+      "max_stored_iterate_bits": 127,
+      "peak_observed_matrix_bits": 1975,
+      "solution_sha256": "7ab303e3d0edd4fe1ed8f271da017c373e0d12c7befc7e36374a6c31cb6cd046",
+      "independent_verification_seconds": 0.015399600029923022
+    }
+  ],
+  "successful_solutions_identical": true
+}

@@ -503,6 +503,92 @@ CSDP's default numerical tolerances. GMP defaults to internal tolerance digits
 when experimenting with improved settings, and do not treat them as impossibility
 results. Increasing `n` enlarges the SDP for every backend.
 
+## Profiling and auditing rounding
+
+Use the existing activated virtual environment. Python includes `cProfile` and
+`pstats`; no profiling package needs to be installed from PyPI. The additional
+plots use Matplotlib from the existing `benchmark` extra.
+
+Start with a small complete solve:
+
+```bash
+python benchmarks/profile_solver.py --cases sqrt2 --digits 6 --output benchmarks/my_profile
+```
+
+This runs three **separate** passes over the unchanged optimizer:
+
+1. **Baseline:** normal solve timing, with a lightweight iteration counter.
+2. **Profile:** `cProfile` call counts, self times, and cumulative times.
+3. **Audit:** additional exact checks of Newton equations, every scalar
+   Diophantine approximation, and every before/after rounding pair.
+
+All successful passes export and reload an exact primal-dual certificate. The
+audit checks the original equalities, positive definiteness, local perturbation
+bound, pre/post centrality, and known analytical optimum. It also checks
+intermediate primal-dual pairs during optimization. These checks provide evidence
+for the tested trajectories; profiling and tests are not a proof for all SDPs.
+
+For more representative cases, use:
+
+```bash
+python benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --repeats 2 --max-seconds 300 --output benchmarks/my_profile_suite
+```
+
+The noncentral start exercises phase I; `dense_0` uses the constraint Newton
+system; the other cases also exercise the nullspace system. Compare rounding
+against the same implementation without it under the same entry-bit guard:
+
+```bash
+python benchmarks/profile_solver.py --cases sqrt2 rotated_sos_6 --digits 6 --no-rounding --max-entry-bits 20000 --output benchmarks/my_unrounded_profile
+```
+
+An unrounded run may hit its bit guard after very few iterations. This is a
+recorded resource limit, not an optimality certificate. Parameter compression
+stays enabled in both variants. Limits are cooperative between exact operations,
+not hard operating-system time or memory quotas.
+
+Each case directory contains:
+
+- `summary.json`: settings, versions, source hashes, timings, certificate status,
+  actual change counts, and agreement between successful passes.
+- `solver.prof`, `profile.txt`, `functions.csv`: the profile and readable tables.
+- `iterations.csv` and `iterations.jsonl`: per-iteration entry changes, matrix
+  and largest-entry bit sizes, exact perturbation scalars, objective changes,
+  centrality, and known-optimum error. Floating values are display-only.
+- `matrices.json`: exact before/after matrices at iterations 1, 2, 10 and the last
+  completed iteration. Very large scalars use hexadecimal numerator/denominator
+  text, readable with `benchmarks.profile_solver.decode_exact`.
+- `rounding.png` / `rounding.svg`: bit sizes, perturbations, objective accuracy,
+  and the profile's time breakdown. Use `--no-plots` to skip plotting.
+- `certificate-*.json`: independently rechecked successful outputs.
+
+The script refuses to overwrite an existing case summary; choose a new output
+directory for a new experiment. To inspect the saved profile interactively:
+
+```bash
+python -m pstats benchmarks/my_profile/sqrt2-rounded/solver.prof
+```
+
+At its prompt, enter `sort cumulative`, `stats 25`, then `quit`. Cumulative times
+include callees: continued-fraction time is **inside** rounding time, and matrix
+inversions appear inside several stages. Do not add overlapping cumulative times.
+Profile and audit runs include instrumentation overhead and are not normal solve
+timings. Baseline times exclude imports, problem construction, plotting, and the
+extra final recheck; they are not directly comparable with the n-variable
+benchmark's end-to-end process timings. Matrix bit counts are storage proxies,
+not peak RAM. Local rounding error is not distance to the optimal matrix.
+The per-iteration audit timing fields also include observer overhead; use the
+separate cProfile pass to locate production costs.
+
+Run the diagnostic regression tests with:
+
+```bash
+python -m pytest tests/test_profiling.py -q
+```
+
+See [the profiling findings](benchmarks/PROFILING.md) for measured results and
+priorities for further optimization.
+
 ## Reproducible comparisons
 
 ### A short demonstration on this Windows machine

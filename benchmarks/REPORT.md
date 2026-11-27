@@ -1,5 +1,33 @@
 # Validation and comparison results
 
+## November 24: solver profiling and rounding audit
+
+See [PROFILING.md](PROFILING.md) for the new measurements, exact matrix snapshots,
+per-iteration plots, and reproducible commands. The production optimizer is
+unchanged. Five representative cases completed two normal runs, one cProfile
+run, and one exact iteration audit each: **20/20 successful certificates** were
+saved and rechecked, with identical final solutions across passes for each case.
+
+The audits checked 1,945 short-step rounding events, 6,503 scalar Diophantine
+approximations, and 7,955 Newton equations. Rounding changed 1,943 matrices and
+reduced the whole-matrix bit proxy in 1,942 events. One early dense-case rounding
+increased the proxy, so compression is not guaranteed on every individual call.
+
+Continued fractions used only **0.6-6.9%** of profiled solve time across this
+corpus. Newton construction dominated the six-by-six SOS case (74.8%), while
+the entire rounding stage dominated a dense three-by-three case (57.7%), mainly
+through its supporting exact arithmetic. The unrounded controls exceeded their
+entry-bit guard after one or two completed iterations. These results favor
+investigating matrix operations, conversions, and exact norm calculations before
+replacing continued fractions. They establish no advantage over SDPA-GMP and no
+general correctness or complexity theorem.
+
+Validation completed November 25: **146 selected mathematical and diagnostic
+tests passed**, including the existing 50- and 100-digit cases and 20 new
+profiling tests. See the [validation scope and raw log](PROFILING.md#regression-validation).
+The unusually long test wall-clock durations are retained separately from the
+controlled solve/profile measurements and are not used for performance claims.
+
 ## Corrections-note audit
 
 This source audit addresses the supplied 15-page
