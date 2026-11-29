@@ -60,18 +60,17 @@ tested budget. Backend status alone is never accepted as an exact certificate.
 Failed or incomplete attempts remain in the counts and plots. Their elapsed
 time is not treated as time to a certified solution.
 
-The first partial run hit a OneDrive/WSL file replacement permission error in
-progress logging. Its records are retained alongside `INTERRUPTED_RUN.md` and
-excluded from the final comparison. A subsequent complete run lost its `/tmp`
-directory before the independent reload audit; its measurements are also
-excluded (see `UNAVAILABLE_TEMP_RUN.md`). The cause of that removal was not
-established.
+Two earlier attempts were excluded: a partial run hit a OneDrive/WSL file
+replacement error, and another run lost its `/tmp` directory before the independent
+reload audit. The cause of that removal was not established. Superseded partial
+outputs and separate incident notes were removed during organization; this folder
+contains only the final, independently verified comparison and its controls.
 
 Final outputs and a copy of the existing Python packages reside on native
 Linux `/var/tmp` storage. No packages were installed or upgraded. Source code
 and the GMP executable remain in the original Windows-mounted workspace;
 Macaulay2/CSDP use their existing Linux installation. Complete experiment groups
-are checkpointed into `final/` before the next group starts, and the reload
+are checkpointed into the durable comparison folder before the next group starts, and the reload
 audit runs before the main WSL invocation exits. Checkpoint copies are outside
 timed trials. The package and output locations differ from historical runs,
 so historical end-to-end ratios are not controlled measurements of code
@@ -82,10 +81,11 @@ The existing 46 benchmark/adapter tests passed on Windows and the original WSL
 environment before the first suite. WSL emitted a pytest cache permission
 warning on the Windows mount; it did not affect those test results. The same
 tests are rerun using the native package copy with the cache provider disabled
-before final timing, with output saved in `final/benchmark-tests.txt`. Saved
-candidates and certificates are then reloaded and checked by `summarize.py`,
-which also reparses M2 transcripts and confirms the measured source hashes
-still match. `source.zip` preserves the measured solver and benchmark code.
+before final timing, with output saved in `benchmark-tests.txt`. Saved
+candidates and certificates are then reloaded and checked by `benchmarks/summarize_comparisons.py`,
+which also reparses M2 transcripts and verifies the measured source archive.
+Working-tree differences are now reported separately, since paths and CLI defaults
+were updated during organization; the original source archive is immutable. `source.zip` preserves the measured solver and benchmark code.
 
 ## Reproduce
 
@@ -108,7 +108,7 @@ python3 -m venv --without-pip /var/tmp/my_sdp_environment
 python3 -m zipfile -e tmp/benchmark-wsl-site-packages.zip /var/tmp/my_sdp_environment/lib/python3.12
 source /var/tmp/my_sdp_environment/bin/activate
 python -m pytest -p no:cacheprovider tests/test_nvar_benchmark.py tests/test_macaulay2_audit.py tests/test_benchmark_certification.py tests/test_sdpa.py -q
-python benchmarks/comparison_2026-11-29/rerun.py --output /var/tmp/my_sdp_comparison --mirror-output benchmarks/my_sdp_comparison
+python benchmarks/rerun_comparisons.py --output /var/tmp/my_sdp_comparison --mirror-output benchmarks/comparisons/my_sdp_comparison
 ```
 
 These commands match the installed Python 3.12 WSL environment. Use fresh output
@@ -120,3 +120,15 @@ individual trial results. The runner invokes the summarizer automatically to
 generate `summary.md`, `summary.json`,
 `validation.json`, and the high-accuracy PNG/SVG chart. The SOS harness generates
 its own PNG/SVG charts and CSV tables automatically.
+
+## Recheck after organization
+
+The final dataset was moved as a unit from `comparison_2026-11-29/final/`.
+Measured JSON, CSV, transcripts, figures, manifests, and `source.zip` remain
+unchanged. Historical absolute paths in those records are provenance; local
+candidate loading uses the report directory. Use a separate output directory
+for a new audit so the original validation record stays intact:
+
+```bash
+python benchmarks/summarize_comparisons.py benchmarks/comparisons/2026-11-29-post-optimization --output benchmarks/scratch/recheck_latest
+```

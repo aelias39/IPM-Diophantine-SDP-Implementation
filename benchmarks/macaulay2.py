@@ -81,7 +81,7 @@ def main():
     parser.add_argument("--normalize", action="store_true", help="Divide polynomial by M^2 before solving; undo for audit")
     parser.add_argument("--round-tol", type=int, default=3, help="Macaulay2 rational reconstruction starting precision")
     parser.add_argument("--timeout", type=float, default=120)
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/macaulay2_results.json"))
+    parser.add_argument("--output", type=Path, default=Path("benchmarks/scratch/macaulay2_results.json"))
     args = parser.parse_args()
     if not args.m2 or any(k < 0 for k in args.exponents):
         parser.error("Install/configure M2 and supply nonnegative exponents")

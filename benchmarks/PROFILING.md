@@ -52,7 +52,7 @@ cProfile pass has none of those additional audit observers.
 ## Measured runtime and bottlenecks
 
 Raw records, profiles, certificates, exact matrix snapshots, and PNG/SVG plots
-are under [`profiling_2026-11-24/`](profiling_2026-11-24/).
+are under [`diagnostics/profiling_2026-11-24/`](diagnostics/profiling_2026-11-24/).
 
 | Case | Matrix dimension / affine dimension | Iterations | Baseline median (s) | Newton (% of profiled solve) | All rounding (%) | Continued fractions (%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -178,7 +178,7 @@ different rounding policy will be faster or have the same complexity proof.
 ## Control with iterate rounding disabled
 
 The two audit-only controls in
-[`profiling_unrounded_2026-11-24/`](profiling_unrounded_2026-11-24/) use the same
+[`diagnostics/profiling_unrounded_2026-11-24/`](diagnostics/profiling_unrounded_2026-11-24/) use the same
 inputs, `1e-6` target, 20,000-bit entry guard, and compact path parameters:
 
 | Case | Rounded audit | Unrounded audit |
@@ -196,7 +196,7 @@ SDPA-GMP. No continued-fraction calls occurred in either unrounded audit.
 Reproduce these controls with:
 
 ```bash
-python benchmarks/profile_solver.py --cases sqrt2 rotated_sos_6 --digits 6 --stages audit --no-rounding --max-seconds 300 --no-plots --output benchmarks/my_unrounded_audit
+python benchmarks/profile_solver.py --cases sqrt2 rotated_sos_6 --digits 6 --stages audit --no-rounding --max-seconds 300 --no-plots --output benchmarks/scratch/my_unrounded_audit
 ```
 
 ## Correctness checks and their limits
@@ -238,7 +238,7 @@ rerun of the external-solver adapter or entire repository test suite.
 python -m pytest tests/test_exact.py tests/test_geometry.py tests/test_paper_corrections.py tests/test_solver.py tests/test_profiling.py tests/test_serialization.py -q --durations=10
 ```
 
-The unmodified [test transcript](profiling_2026-11-24/tests.txt) reports 15,039.41
+The unmodified [test transcript](diagnostics/profiling_2026-11-24/tests.txt) reports 15,039.41
 seconds of elapsed time, dominated by the 50- and 100-digit tests. There were long
 gaps in this interactive session and no continuous CPU-time log for those tests;
 the cause of the elapsed-time inflation was not established. These timings are
@@ -252,7 +252,7 @@ does not establish that the same timing percentages hold at higher accuracy.
 To investigate that separately, run, for example:
 
 ```bash
-python benchmarks/profile_solver.py --cases sqrt2 --digits 30 --stages baseline profile --max-seconds 600 --no-plots --output benchmarks/my_profile_30digits
+python benchmarks/profile_solver.py --cases sqrt2 --digits 30 --stages baseline profile --max-seconds 600 --no-plots --output benchmarks/scratch/my_profile_30digits
 ```
 
 ## What to optimize next
@@ -286,15 +286,15 @@ Activate the existing environment in the project directory (Git Bash):
 
 ```bash
 source .venv/Scripts/activate
-python benchmarks/profile_solver.py --cases sqrt2 --digits 6 --output benchmarks/my_profile
-python -m pstats benchmarks/my_profile/sqrt2-rounded/solver.prof
+python benchmarks/profile_solver.py --cases sqrt2 --digits 6 --output benchmarks/scratch/my_profile
+python -m pstats benchmarks/scratch/my_profile/sqrt2-rounded/solver.prof
 ```
 
 In `pstats`, use `sort cumulative`, `stats 25`, `callees round_iterate`, and `quit`.
 For the full main experiment:
 
 ```bash
-python benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --repeats 2 --max-seconds 300 --output benchmarks/my_profile_suite
+python benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --repeats 2 --max-seconds 300 --output benchmarks/scratch/my_profile_suite
 ```
 
 Open the case's `rounding.png`, `iterations.csv`, and `matrices.json` to inspect
@@ -362,9 +362,9 @@ check, but exclude imports, instance construction, plotting, and extra audits.
 | `rotated_sos_6` | 3 | 24.70 | 6.74 | 3.67x | 3.32x |
 | `quartic_n3_k0` (3 polynomial variables) | 6 | 120.75 | 12.42 | 9.73x | 9.48x |
 
-See the [chart](optimization_2026-11-26/comparison.png),
-[SVG](optimization_2026-11-26/comparison.svg), and
-[individual wall/CPU timings](optimization_2026-11-26/comparison.json).
+See the [chart](diagnostics/optimization_2026-11-26/comparison.png),
+[SVG](diagnostics/optimization_2026-11-26/comparison.svg), and
+[individual wall/CPU timings](diagnostics/optimization_2026-11-26/comparison.json).
 The chart's whiskers show observed min/max, not confidence intervals. There was
 wall-time variability: the reference dense case took 62.87-90.55 wall seconds,
 versus 56.70-60.08 process CPU seconds. All three samples are retained. These are
@@ -382,10 +382,10 @@ full-matrix comparison at every iteration.
 
 The **unoptimized** certificate checker also independently reloaded and accepted
 all 25 optimized certificates, including its original inner-product and PSD
-implementations. [`validation.json`](optimization_2026-11-26/validation.json)
+implementations. [`validation.json`](diagnostics/optimization_2026-11-26/validation.json)
 records these counts, checker source hashes, and a check that the measured
 source hashes match the working solver. Reproduce this additional check with
-[`validate_saved.py`](optimization_2026-11-26/validate_saved.py), after extracting
+[`validate_optimization.py`](validate_optimization.py), after extracting
 the reference archive as shown below.
 
 ### Remaining costs and interpretation
@@ -407,8 +407,8 @@ not call for dropping rounding or its exact safeguards.
 These are implementation speedups of the same exact method, with unchanged
 observed arithmetic trajectories and bit statistics. They do not establish a
 new convergence/space theorem, generic support for all SDPs, or a runtime
-advantage over SDPA-GMP or Macaulay2. Those external comparisons need rerunning
-under matched conditions. Performance at higher precision and larger matrix
+advantage over SDPA-GMP or Macaulay2. The subsequent [November 29 comparisons](REPORT.md#november-29-external-comparisons-after-optimization)
+measure the optimized solver against those external workflows. Performance at higher precision and larger matrix
 dimensions has not been measured in this optimization experiment.
 
 The final regression suite passed **248 tests**, with **one POSIX-only test
@@ -421,11 +421,11 @@ constraints, both Newton formulations, tiny/singular PSD pivots, sparse matrices
 The full test suite is correctness evidence, not a new performance benchmark.
 
 The final test logs and raw runs are under
-[`optimization_2026-11-26/`](optimization_2026-11-26/). Its
-[`manifest.json`](optimization_2026-11-26/manifest.json) distinguishes final
-measurements (`before_final` / `after_final`) from retained development runs.
-The interrupted intermediate regression log and the first failed Python-backend
-test are not counted as final validation. The latter led to the conversion fix
+[`diagnostics/optimization_2026-11-26/`](diagnostics/optimization_2026-11-26/). Its
+[`manifest.json`](diagnostics/optimization_2026-11-26/manifest.json) distinguishes final
+measurements (`before_final` / `after_final`) from development runs that were later removed as superseded.
+The interrupted intermediate regression log and first failed Python-backend
+log were removed during organization and are not counted as final validation. The latter led to the conversion fix
 described above; the complete final logs are `tests-final.txt` and
 `tests-python-rationals-final.txt`.
 
@@ -436,11 +436,11 @@ From the project directory, in Git Bash on Windows:
 ```bash
 source .venv/Scripts/activate
 python -m pytest -q
-python -m zipfile -e benchmarks/optimization_2026-11-26/before_source.zip tmp/optimization_reference
-PYTHONPATH="$PWD/tmp/optimization_reference/src" python tmp/optimization_reference/benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --stages baseline --repeats 3 --max-seconds 600 --no-plots --output benchmarks/my_before
-python benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --stages baseline profile audit --repeats 3 --max-seconds 600 --no-plots --output benchmarks/my_after
-python benchmarks/compare_profiles.py --before benchmarks/my_before --after benchmarks/my_after --output benchmarks/my_comparison
-python benchmarks/optimization_2026-11-26/validate_saved.py --reference-source tmp/optimization_reference --after benchmarks/my_after --output benchmarks/my_comparison/validation.json
+python -m zipfile -e benchmarks/diagnostics/optimization_2026-11-26/before_source.zip tmp/optimization_reference
+PYTHONPATH="$PWD/tmp/optimization_reference/src" python tmp/optimization_reference/benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --stages baseline --repeats 3 --max-seconds 600 --no-plots --output benchmarks/scratch/my_before
+python benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --stages baseline profile audit --repeats 3 --max-seconds 600 --no-plots --output benchmarks/scratch/my_after
+python benchmarks/compare_profiles.py --before benchmarks/scratch/my_before --after benchmarks/scratch/my_after --output benchmarks/scratch/my_comparison
+python benchmarks/validate_optimization.py --reference-source tmp/optimization_reference --after benchmarks/scratch/my_after --output benchmarks/scratch/my_comparison/validation.json
 ```
 
 The archive contains the solver from revision

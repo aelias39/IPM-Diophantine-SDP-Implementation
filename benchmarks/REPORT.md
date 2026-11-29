@@ -1,5 +1,11 @@
 # Validation and comparison results
 
+Browse the [comparison index](README.md) for dated runs with figures. Exact-only
+studies are under [diagnostics](diagnostics/README.md). Historical measurements
+and manifests are unchanged; [ORGANIZATION.json](ORGANIZATION.json) records file
+relocations and removal of superseded pilots. Embedded old command paths are
+provenance, not current file locations.
+
 ## November 29: external comparisons after optimization
 
 The optimized exact solver was rerun against the installed **SDPA-GMP** and
@@ -32,9 +38,9 @@ times are approximately **10.47 s, 0.092 s, and 1.56 s**. GMP remains faster in
 the inner work. These results establish improved practical reach for this exact
 implementation on the tested family, not a speed advantage over GMP.
 
-See the [balanced chart](comparison_2026-11-29/final/balanced-k0.png),
-[SVG](comparison_2026-11-29/final/balanced-k0.svg), and
-[raw report](comparison_2026-11-29/final/balanced.json).
+See the [balanced chart](comparisons/2026-11-29-post-optimization/balanced-k0.png),
+[SVG](comparisons/2026-11-29-post-optimization/balanced-k0.svg), and
+[raw report](comparisons/2026-11-29-post-optimization/balanced.json).
 
 ### Coefficient scaling remains a performance limit
 
@@ -57,9 +63,9 @@ workflows pass all nine scaled trials. GMP uses 256 bits throughout the
 balanced sweep and 288 throughout this scaled sweep; neither shows an increase
 in configured precision as the number of variables rises.
 
-See the [scaled chart](comparison_2026-11-29/final/scaled-k6.png),
-[SVG](comparison_2026-11-29/final/scaled-k6.svg), and
-[raw report](comparison_2026-11-29/final/scaled.json).
+See the [scaled chart](comparisons/2026-11-29-post-optimization/scaled-k6.png),
+[SVG](comparisons/2026-11-29-post-optimization/scaled-k6.svg), and
+[raw report](comparisons/2026-11-29-post-optimization/scaled.json).
 
 ### High accuracy: GMP still wins on these cases
 
@@ -84,9 +90,9 @@ observed ranges are retained; for example, GMP's `sos_12` times range from
 not confidence intervals. The rerun establishes no speed or certification
 advantage over this tuned GMP workflow on these cases.
 
-See the [high-accuracy chart](comparison_2026-11-29/final/high_accuracy.png),
-[SVG](comparison_2026-11-29/final/high_accuracy.svg), and
-[raw report](comparison_2026-11-29/final/high_accuracy.json).
+See the [high-accuracy chart](comparisons/2026-11-29-post-optimization/high_accuracy.png),
+[SVG](comparisons/2026-11-29-post-optimization/high_accuracy.svg), and
+[raw report](comparisons/2026-11-29-post-optimization/high_accuracy.json).
 
 ### The specific Macaulay2 robustness contrast persists
 
@@ -108,8 +114,8 @@ a supplied strict start that is already an SOS witness, so this is an
 optimization/certification experiment rather than SOS discovery from scratch.
 No current exact-IPM success is claimed for `rotated_sos_12`, which was not in
 the high-accuracy rerun. The complete control table and transcripts are in
-[the raw report](comparison_2026-11-29/final/m2_controls.json) and
-[the generated summary](comparison_2026-11-29/final/summary.md).
+[the raw report](comparisons/2026-11-29-post-optimization/m2_controls.json) and
+[the generated summary](comparisons/2026-11-29-post-optimization/summary.md).
 
 ### Reproducibility and interpretation
 
@@ -122,10 +128,10 @@ Windows workspace; the counts above refer to distinct certificates, not the
 number of repeated checks.
 The benchmark/adapter suite passed **46 tests** in the native WSL environment
 before timing, in addition to the earlier Windows and original-WSL passes.
-See [validation counts](comparison_2026-11-29/final/validation.json),
-[the test log](comparison_2026-11-29/final/benchmark-tests.txt),
-[the command/source manifest](comparison_2026-11-29/final/manifest.json), and
-[the archived code](comparison_2026-11-29/final/source.zip).
+See [validation counts](comparisons/2026-11-29-post-optimization/validation.json),
+[the test log](comparisons/2026-11-29-post-optimization/benchmark-tests.txt),
+[the command/source manifest](comparisons/2026-11-29-post-optimization/manifest.json), and
+[the archived code](comparisons/2026-11-29-post-optimization/source.zip).
 
 The final outputs and a copy of the existing Python packages use native WSL
 `/var/tmp` storage, with durable workspace checkpoints between experiment groups.
@@ -138,7 +144,7 @@ historical end-to-end ratios are not controlled measurements of optimization
 speedup. The November 26 before/after study below supplies that separate evidence.
 The supplied-start advantage for the exact solver and the structured, known-SOS
 nature of the instances also remain. See the
-[full protocol and reproduction commands](comparison_2026-11-29/METHODS.md).
+[full protocol and reproduction commands](comparisons/2026-11-29-post-optimization/METHODS.md).
 
 ## November 26: exact arithmetic optimizations
 
@@ -161,8 +167,8 @@ the earlier audit. The full suite passed **248 tests, with one platform skip**,
 including 50/100 digits; **132 targeted tests also passed without GMP**.
 
 See [the methods, complete table, limits, and reproduction commands](PROFILING.md#november-26-optimizing-equivalent-exact-arithmetic),
-the [comparison chart](optimization_2026-11-26/comparison.png), and
-[raw timings](optimization_2026-11-26/comparison.json).
+the [comparison chart](diagnostics/optimization_2026-11-26/comparison.png), and
+[raw timings](diagnostics/optimization_2026-11-26/comparison.json).
 This compares two versions of this solver; it makes no new performance claim
 against SDPA-GMP or Macaulay2.
 
@@ -279,12 +285,12 @@ statistical performance study.
 
 ### Balanced variable-count sweep (November 6, 2026)
 
-[`nvar_balanced.json`](nvar_balanced.json) contains **24 actual trials**: n=2..5,
+[`comparisons/2026-11-06-nvar/nvar_balanced.json`](comparisons/2026-11-06-nvar/nvar_balanced.json) contains **24 actual trials**: n=2..5,
 three workflows, two repeats, k=0, absolute target `1e-6`, and a 60-second
 per-trial wall limit. Every returned successful candidate was independently
 reloaded and verified: **20/20** passed. See the
-[PNG figure](nvar_balanced-k0.png), [editable SVG figure](nvar_balanced-k0.svg),
-and [CSV data](nvar_balanced.csv).
+[PNG figure](comparisons/2026-11-06-nvar/nvar_balanced-k0.png), [editable SVG figure](comparisons/2026-11-06-nvar/nvar_balanced-k0.svg),
+and [CSV data](comparisons/2026-11-06-nvar/nvar_balanced.csv).
 
 | Variables n | Gram N | Exact IPM | GMP + projection | M2/CSDP + recovery |
 | ---: | ---: | --- | --- | --- |
@@ -316,7 +322,7 @@ space advantage.
 
 ### Coefficient-scaling sweep
 
-[`nvar_scaled.json`](nvar_scaled.json) contains **nine actual trials**, with
+[`comparisons/2026-11-06-nvar/nvar_scaled.json`](comparisons/2026-11-06-nvar/nvar_scaled.json) contains **nine actual trials**, with
 n=2,3,4 and k=6, so weights range from 1 to `10^6` and polynomial coefficients
 reach `10^12`. There is one trial per workflow/case, a `1e-6` absolute target,
 and a 60-second wall cap. GMP uses `lambdaStar=1e15`, internal tolerance `1e-30`,
@@ -334,8 +340,8 @@ The worker's cooperative budget reserves 10 seconds of the outer wall cap for
 startup/cleanup. The n=3 `resource_limit` error specifically reports time-budget
 exhaustion, not a bit-budget or mathematical-invariant failure. All **seven**
 successful saved candidates passed independent rechecking. The
-[PNG figure](nvar_scaled-k6.png), [SVG](nvar_scaled-k6.svg), and
-[CSV](nvar_scaled.csv) retain failures alongside successes.
+[PNG figure](comparisons/2026-11-06-nvar/nvar_scaled-k6.png), [SVG](comparisons/2026-11-06-nvar/nvar_scaled-k6.svg), and
+[CSV](comparisons/2026-11-06-nvar/nvar_scaled.csv) retain failures alongside successes.
 
 This family does **not** demonstrate a certification failure of Macaulay2/CSDP,
 even with this coefficient scaling. Its recovered Grams attain the exact trace
@@ -346,7 +352,7 @@ not evidence that increasing n makes a solver faster.
 
 ### Longer four-variable diagnostic
 
-[`nvar_long_budget.json`](nvar_long_budget.json) repeats the balanced n=4 case
+[`diagnostics/nvar_long_budget/nvar_long_budget.json`](diagnostics/nvar_long_budget/nvar_long_budget.json) repeats the balanced n=4 case
 with the same `1e-6` target and a larger 480-second wall cap, using the exact
 solver alone. It **completes successfully in 286.68 seconds end to end**, with
 764 iterations and exact objective gap `948/1076888075` (about `8.80e-7`). Its
@@ -357,14 +363,14 @@ This is one diagnostic trial, not a replacement for the fixed-budget sweep.
 Reproduce that diagnostic in the activated WSL environment:
 
 ```bash
-python benchmarks/nvar_sos.py --variables 4 --solvers exact --digits 6 --repeats 1 --timeout 480 --no-plots --output benchmarks/my_nvar_long_budget.json
+python benchmarks/nvar_sos.py --variables 4 --solvers exact --digits 6 --repeats 1 --timeout 480 --no-plots --output benchmarks/scratch/my_nvar_long_budget.json
 ```
 
 Reproduce the two plotted comparisons with new output names:
 
 ```bash
-python benchmarks/nvar_sos.py --variables 2 3 4 5 --digits 6 --repeats 2 --timeout 60 --output benchmarks/my_nvar_balanced.json
-python benchmarks/nvar_sos.py --variables 2 3 4 --scale-exponents 6 --digits 6 --repeats 1 --timeout 60 --sdpa-lambda 1e15 --output benchmarks/my_nvar_scaled.json
+python benchmarks/nvar_sos.py --variables 2 3 4 5 --digits 6 --repeats 2 --timeout 60 --output benchmarks/scratch/my_nvar_balanced.json
+python benchmarks/nvar_sos.py --variables 2 3 4 --scale-exponents 6 --digits 6 --repeats 1 --timeout 60 --sdpa-lambda 1e15 --output benchmarks/scratch/my_nvar_scaled.json
 ```
 
 These measurements support no speed or certification advantage for the exact
@@ -387,17 +393,16 @@ adjusted after the early runs; their recorded source hashes remain unchanged.
 
 ```bash
 python -m pytest tests/test_nvar_benchmark.py tests/test_macaulay2_audit.py tests/test_sdpa.py tests/test_benchmark_certification.py -q
-python benchmarks/nvar_sos.py --check benchmarks/nvar_balanced.json
-python benchmarks/nvar_sos.py --check benchmarks/nvar_scaled.json
-python benchmarks/nvar_sos.py --check benchmarks/nvar_long_budget.json
+python benchmarks/nvar_sos.py --check benchmarks/comparisons/2026-11-06-nvar/nvar_balanced.json
+python benchmarks/nvar_sos.py --check benchmarks/comparisons/2026-11-06-nvar/nvar_scaled.json
+python benchmarks/nvar_sos.py --check benchmarks/diagnostics/nvar_long_budget/nvar_long_budget.json
 ```
 
-The initial integration pilot (`nvar_pilot.json`) uses one trial, a `1e-4` target,
-and a 60-second per-trial wall cap. All three backends certify n=2 and n=3.
-At n=4 the exact worker times out, while GMP and M2/CSDP certify. This pilot
-overlapped a short watchdog unit test and is not used for controlled timing
-claims. The subsequent sweeps use separate output files and retain their source
-hashes, executable hashes, versions, parameters, transcripts and candidates.
+The initial integration pilot was excluded from controlled timing claims and
+removed as superseded during organization. Its historical validation count above
+includes eight certificates; the retained balanced, scaled and long-budget runs
+contain 28 successful candidates. Final sweeps retain all trial outcomes, versions,
+parameters, transcripts and candidates.
 
 See the [README commands](../README.md#visual-n-variable-sos-benchmarks) for
 environment activation, running new sweeps, regenerating plots, and certificate
@@ -453,10 +458,10 @@ an exactly verified primal-dual gap, including `1e-35` in the GMP comparison.
 
 ### Controls beyond one failing default call
 
-[`research_controls.json`](research_controls.json) contains **56 actual runs**:
+[`comparisons/2026-10-12-sos/research_controls.json`](comparisons/2026-10-12-sos/research_controls.json) contains **56 actual runs**:
 seven coefficient scales and eight settings, each in a fresh Macaulay2 process.
 All use Macaulay2 1.22 / CSDP 6.2.0. Full generated inputs and stdout/stderr are
-in `research_controls-raw/`; executable hashes are retained in the report.
+in `comparisons/2026-10-12-sos/research_controls-raw/`; executable hashes are retained in the report.
 
 Here **E** means a rational Gram matrix independently passes exact polynomial
 identity and PSD checks; **F** means numerical feasibility is reported but rational
@@ -490,13 +495,13 @@ numerical failure as an unavoidable limitation of all floating-point approaches.
 Feasibility-only calls are not penalized for nonoptimal trace values.
 
 The exact solver's successful optimizations at rotated `k=6,12` are independently
-certified in `rotated_exact.json`; the `k=6` repeated `1e-35` results are in
-`gmp_comparison.json`. We do not imply that every exponent in this new control
+certified in `comparisons/2026-10-12-sos/rotated_exact.json`; the `k=6` repeated `1e-35` results are in
+`comparisons/2026-10-12-sos/gmp_comparison.json`. We do not imply that every exponent in this new control
 sweep has also been optimized by the exact solver.
 
 ### Rounding enabled a complete certified solve under matched bit limits
 
-`rounding_completion.json` (WSL) and `rounding_completion_windows.json` compare
+`diagnostics/rounding/rounding_completion.json` (WSL) and `diagnostics/rounding/rounding_completion_windows.json` compare
 the same solver with iterate rounding enabled/disabled. Both variants receive
 the same strict start, `1e-12` absolute target, 20,000-bit entry guard, 20,000-step
 cap, and cooperative 60-second limit. Parameter compression remains enabled in
@@ -534,7 +539,7 @@ exact-certification implementation. Macaulay and Papp's
 also constructs rational SOS certificates from numerical optimization. These
 methods are related work, not additional baselines we have run here.
 
-The [de Klerk–Vallentin paper](https://arxiv.org/abs/1507.03549v2) supplies the
+The [de Klerkâ€“Vallentin paper](https://arxiv.org/abs/1507.03549v2) supplies the
 Turing-model motivation and claims polynomial-time complexity under geometric
 hypotheses; its arXiv v2 supporting estimates have the issues audited above. It
 does not establish an empirical speedup over SDPA-GMP. Our implementation's local
@@ -600,7 +605,7 @@ candidates, configurable SDPA settings, and wrapper/child timeout cleanup.
 
 ### Macaulay2 results
 
-`macaulay2_results.json` records fresh processes, settings, executable hashes,
+`comparisons/2026-10-12-sos/macaulay2_results.json` records fresh processes, settings, executable hashes,
 transcripts, and independent Python audits of returned rational Gram matrices.
 These are actual `solveSOS` calls with `TraceObj=>true`, the fixed column basis
 `(x^2,xy,y^2)`, and default reconstruction settings.
@@ -626,7 +631,7 @@ strict feasible witness from the original family. The entire Gram segment is
 transferred because `T` is invertible. Its trace is
 `6*M^2-4*M+8-8*t`, minimized at `t=-M+1/2`, giving `6*M^2+4*M+4`.
 Thus the construction proves feasibility and the optimum independently of solver
-statuses. `rotated_exact.json` stores the successful `1e-20` runs for k=6,12.
+statuses. `comparisons/2026-10-12-sos/rotated_exact.json` stores the successful `1e-20` runs for k=6,12.
 
 This is useful evidence of formulation sensitivity. Reversing the substitution
 makes CSDP succeed. It is **not** an unavoidable failure of floating-point SOS
@@ -640,12 +645,12 @@ newer Macaulay2 versions have not been tested.
 
 ### SDPA-GMP methodology
 
-`gmp_pilot.json` records default initial-scale experiments. At `lambdaStar=1e4`,
-GMP succeeded on small controls but stopped after tiny steps on large cases.
-`gmp_tuned_pilot.json` shows that `lambdaStar=1e25` and internal stopping tolerance
-`1e-65` overcome those failures on the tested cases. Its native memory values came
-from Python's child resource accounting, which includes a pre-exec Python footprint;
-use the subsequent GNU-time measurements in `gmp_comparison.json` for native RSS.
+The retained paired comparison uses tuned `lambdaStar=1e25` and internal
+stopping tolerance `1e-65`. Superseded default-scale and tuning pilots were
+removed during organization. Their unsuccessful default settings are not used
+to claim a fundamental limitation of arbitrary precision. Native RSS in the
+retained comparison uses GNU time, rather than the earlier smoke runs' Python
+child resource accounting.
 
 The main comparison runs both implementations on the same WSL platform with
 Python 3.12.3, SymPy 1.14.0 and gmpy2 2.3.2, three fresh processes per case/solver.
@@ -689,15 +694,15 @@ about 85.5 MiB. These measurements do not establish an algorithmic memory advant
 for the rational IPM; runtime/interpreter costs dominate these tiny examples.
 
 After those timings were recorded, process cleanup was strengthened so a timeout
-also kills the solver child of a wrapper on POSIX. `gmp_cleanup_check.json` is a
-successful certificate smoke check of that change, not an additional timing
-trial. Benchmark reports retain the source hashes from their actual run.
+also kills the solver child of a wrapper on POSIX. The redundant certificate smoke
+check was removed; regression tests cover this behavior. Historical benchmark
+reports retain the source hashes from their actual run.
 
 Reproduce from PowerShell in this repository:
 
 ```powershell
 wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py --backends CSDP SDPA
-wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/run.py --digits 35 --repeats 3 --sdpa-settings-digits 65 --sdpa-lambda 1e25 --solvers exact SDPA-GMP --sdpa-gmp tmp/sdpa-gmp/sdpa_gmp --cases sqrt2 sos_12 rotated_sos_6 --output benchmarks/gmp_comparison.json
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/run.py --digits 35 --repeats 3 --sdpa-settings-digits 65 --sdpa-lambda 1e25 --solvers exact SDPA-GMP --sdpa-gmp tmp/sdpa-gmp/sdpa_gmp --cases sqrt2 sos_12 rotated_sos_6 --output benchmarks/comparisons/my_run/gmp_comparison.json
 ```
 
 For a rebuild (the downloaded source archive is still required):
@@ -720,7 +725,7 @@ the actual GMP comparison; no speedup over GMP has been demonstrated.
 
 ## Exact high-accuracy results
 
-`results.json` records an absolute requested gap of `1e-35`:
+`comparisons/2026-10-09-floating-point/results.json` records an absolute requested gap of `1e-35`:
 
 | Case | Exact certified gap (display rounded) | Equality residual | Additional check |
 | --- | ---: | ---: | --- |
@@ -761,7 +766,7 @@ Its nontrivial 2x2 principal block has determinant `M/2-1/16 > 0`, and its middl
 diagonal is positive. The exact minimum trace is `M^2+1`. Therefore infeasibility
 reports for these instances cannot be mathematical certificates of infeasibility.
 
-`ordinary_accuracy.json` and `sdpa_results.json` request tolerance `1e-6`:
+`comparisons/2026-10-09-floating-point/ordinary_accuracy.json` and `comparisons/2026-10-09-floating-point/sdpa_results.json` request tolerance `1e-6`:
 
 | Case | Clarabel | SCS | Standard SDPA 7.3.9 |
 | --- | --- | --- | --- |
@@ -774,7 +779,8 @@ reports for these instances cannot be mathematical certificates of infeasibility
 `pFEAS_dINF` is SDPA's reported status in its own primal/dual convention. This
 repository maps that convention explicitly; all candidate matrices are audited
 in the original minimization problem. Raw SDPA inputs, settings, stdout, stderr
-and result files are retained at the paths in each JSON row. Separate report
+and result files are retained beside the relocated reports. JSON rows retain
+their original paths; use ORGANIZATION.json to resolve the moves. Separate report
 directories and accuracy labels prevent runs at different tolerances from
 overwriting one another's raw evidence.
 
@@ -801,7 +807,7 @@ executable directly is not testing Macaulay2's full preprocessing/reconstruction
 
 ## What rounding improves here
 
-`ablation.json` compares the same short-step implementation with and without
+`diagnostics/rounding/ablation.json` compares the same short-step implementation with and without
 iterate rounding, both with compact path parameters and a 20,000-bit per-entry
 guard. It deliberately caps the experiment at six iterations; neither run is
 presented as an optimization result.
@@ -821,11 +827,12 @@ temporary allocations and differ from process peak memory.
 ## Reproduction and performance interpretation
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe benchmarks/run.py --digits 35 --repeats 3
-.\.venv\Scripts\python.exe benchmarks/run.py --digits 6 --solvers CLARABEL SCS --cases sqrt2 sos_0 sos_6 sos_12 sos_20 --output benchmarks/ordinary_accuracy.json
-.\.venv\Scripts\python.exe benchmarks/run.py --digits 6 --solvers SDPA --sdpa C:/path/sdpa.exe --cases sqrt2 sos_0 sos_6 sos_12 sos_20 --output benchmarks/sdpa_results.json
-.\.venv\Scripts\python.exe benchmarks/ablation.py
+.\.venv\Scripts\Activate.ps1
+python -m pytest -q
+python benchmarks/run.py --digits 35 --repeats 3
+python benchmarks/run.py --digits 6 --solvers CLARABEL SCS --cases sqrt2 sos_0 sos_6 sos_12 sos_20 --output benchmarks/comparisons/my_run/ordinary_accuracy.json
+python benchmarks/run.py --digits 6 --solvers SDPA --sdpa C:/path/sdpa.exe --cases sqrt2 sos_0 sos_6 sos_12 sos_20 --output benchmarks/comparisons/my_run/sdpa_results.json
+python benchmarks/ablation.py
 ```
 
 The initial reports contain one trial per solver/case. Their times are diagnostic,

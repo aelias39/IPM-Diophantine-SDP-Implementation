@@ -12,9 +12,8 @@ import os
 from pathlib import Path
 from statistics import median
 import sys
-import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "benchmarks")]
 
 
@@ -25,14 +24,17 @@ def read(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--output", type=Path,
+                        help="Write new summaries/audits here, preserving the recorded run")
     args = parser.parse_args()
     directory = args.directory.resolve()
+    output = args.output.resolve() if args.output else directory
+    output.mkdir(parents=True, exist_ok=True)
     manifest = read(directory / "manifest.json")
     if "finished_utc" not in manifest or any(j.get("returncode") != 0 for j in manifest["jobs"]):
         raise ValueError("The experiment has not finished successfully")
-    for name, digest in manifest["source_sha256"].items():
-        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
-            raise ValueError(f"Measured source changed: {name}")
+    from benchmarks.artifact_sources import verify_sources
+    provenance = verify_sources(ROOT, manifest["source_sha256"], directory / "source.zip")
 
     from benchmarks.nvar_cases import quartic_case
     from benchmarks.nvar_sos import audit_gram
@@ -42,12 +44,12 @@ def main():
     from sdp_ipm.serialization import check_certificate_file
     from sdp_ipm.sos import large_coefficient_case, rotated_large_coefficient_case
 
-    validation = {"platform": sys.platform, "measured_source_hashes_match": True, "gram_candidates_rechecked": 0,
+    validation = {"platform": sys.platform, **provenance, "gram_candidates_rechecked": 0,
                   "successful_gram_certificates": 0, "primal_dual_certificates_rechecked": 0,
                   "m2_transcripts_reparsed": 0,
                   "analysis_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     lines = ["# Post-optimization comparison tables", "",
-             "Measured November 29, 2026. Three trials per main case/backend; "
+             f"Run started {manifest['started_utc']}. Three trials per main case/backend; "
              "one per Macaulay2 control setting. Times below are medians of "
              "successful trials only. Consult REPORT.md for interpretation.", ""]
     summaries = {}
@@ -160,14 +162,9 @@ def main():
     for row in controls["results"]:
         lines.append(f"| {row['exponent']} | {row['variant']} | {row['status']} | {row['exact_sos']} | {row.get('trace_error', '--')} |")
 
-    (directory / "validation.json").write_text(json.dumps(validation, indent=2) + "\n", encoding="utf-8")
-    (directory / "summary.json").write_text(json.dumps(summaries, indent=2) + "\n", encoding="utf-8")
-    (directory / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    with zipfile.ZipFile(directory / "source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-        names = set(manifest["source_sha256"])
-        names.update(("pyproject.toml", Path(__file__).relative_to(ROOT).as_posix()))
-        for name in sorted(names):
-            archive.write(ROOT / name, name)
+    (output / "validation.json").write_text(json.dumps(validation, indent=2) + "\n", encoding="utf-8")
+    (output / "summary.json").write_text(json.dumps(summaries, indent=2) + "\n", encoding="utf-8")
+    (output / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "tmp" / f"matplotlib-{sys.platform}"))
     import matplotlib
@@ -201,7 +198,7 @@ def main():
              "Inner timings exclude common imports and extra audits. Exact IPM receives a supplied strict start.", fontsize=9)
     fig.subplots_adjust(left=.1, right=.97, bottom=.2, top=.88)
     for extension in ("png", "svg"):
-        fig.savefig(directory / ("high_accuracy." + extension), dpi=180, facecolor="white")
+        fig.savefig(output / ("high_accuracy." + extension), dpi=180, facecolor="white")
     plt.close(fig)
     print(json.dumps(validation, indent=2))
 

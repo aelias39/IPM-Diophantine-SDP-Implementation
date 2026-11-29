@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--complete", action="store_true", help="Allow convergence, rather than cap at six iterations")
     parser.add_argument("--cases", nargs="+", choices=["sqrt2", "rotated_sos_6"], default=["sqrt2"])
     parser.add_argument("--digits", type=int, default=50)
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/ablation.json"))
+    parser.add_argument("--output", type=Path, default=Path("benchmarks/scratch/ablation.json"))
     args = parser.parse_args()
     if args.digits < 1:
         parser.error("digits must be positive")

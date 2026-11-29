@@ -382,7 +382,7 @@ not a claim that all floating-point approaches necessarily fail.
 
 `benchmarks/macaulay2.py` runs fresh M2 processes and independently checks the
 rational Gram matrices in Python. Its transcripts and outcomes are saved in
-`benchmarks/macaulay2_results.json`. The SDPA backend of this installed M2 version
+`benchmarks/comparisons/2026-10-12-sos/macaulay2_results.json`. The SDPA backend of this installed M2 version
 also produced interface errors and failed an easy control; those results are
 retained as diagnostics, not used for a clean SDPA performance ranking.
 MOSEK has not been tested. `benchmarks/macaulay2_cases.m2` remains a short example
@@ -390,17 +390,21 @@ that can be loaded directly in M2.
 
 ## Visual n-variable SOS benchmarks
 
+Browse the [benchmark index](benchmarks/README.md) for dated comparison folders
+with figures and raw evidence. Profiling and internal ablations are organized
+separately under [diagnostics](benchmarks/diagnostics/README.md).
+
 `benchmarks/nvar_sos.py` compares this exact solver, **SDPA-GMP with rational
 projection**, and **Macaulay2's `solveSOS` with CSDP and built-in rational recovery**.
 It generates PNG/SVG figures, a CSV table, a JSON report, and raw solver output.
 The November 29 post-optimization rerun has a new
-[balanced n=2..5 chart](benchmarks/comparison_2026-11-29/final/balanced-k0.png),
-[scaled n=2..4 chart](benchmarks/comparison_2026-11-29/final/scaled-k6.png), and
-[35-digit GMP comparison](benchmarks/comparison_2026-11-29/final/high_accuracy.png).
+[balanced n=2..5 chart](benchmarks/comparisons/2026-11-29-post-optimization/balanced-k0.png),
+[scaled n=2..4 chart](benchmarks/comparisons/2026-11-29-post-optimization/scaled-k6.png), and
+[35-digit GMP comparison](benchmarks/comparisons/2026-11-29-post-optimization/high_accuracy.png).
 See [the latest results](benchmarks/REPORT.md#november-29-external-comparisons-after-optimization)
-and [the method and complete rerun commands](benchmarks/comparison_2026-11-29/METHODS.md).
-The earlier [balanced sweep](benchmarks/nvar_balanced-k0.png) and
-[scaled sweep](benchmarks/nvar_scaled-k6.png) remain available with their
+and [the method and complete rerun commands](benchmarks/comparisons/2026-11-29-post-optimization/METHODS.md).
+The earlier [balanced sweep](benchmarks/comparisons/2026-11-06-nvar/nvar_balanced-k0.png) and
+[scaled sweep](benchmarks/comparisons/2026-11-06-nvar/nvar_scaled-k6.png) remain available with their
 [historical interpretation](benchmarks/REPORT.md#growing-n-variable-sos-comparisons).
 Use WSL to run all three on the same platform. `sosdecTernary` is not the routine
 being benchmarked: it is restricted to ternary forms, whereas `solveSOS` accepts
@@ -434,31 +438,31 @@ and `--sdpa-gmp /path/sdpa_gmp`. Missing executables are explicitly marked skipp
 A small first run:
 
 ```bash
-python benchmarks/nvar_sos.py --variables 2 3 --digits 4 --repeats 1 --timeout 60 --output benchmarks/my_nvar_smoke.json
+python benchmarks/nvar_sos.py --variables 2 3 --digits 4 --repeats 1 --timeout 60 --output benchmarks/scratch/my_nvar_smoke.json
 ```
 
 A repeated variable-count sweep, with a 120-second **per-trial** wall limit:
 
 ```bash
-python benchmarks/nvar_sos.py --variables 2 3 4 5 --digits 6 --repeats 3 --timeout 120 --output benchmarks/my_nvar_run.json
+python benchmarks/nvar_sos.py --variables 2 3 4 5 --digits 6 --repeats 3 --timeout 120 --output benchmarks/scratch/my_nvar_run.json
 ```
 
 Vary coefficient scaling separately, or request higher accuracy:
 
 ```bash
-python benchmarks/nvar_sos.py --variables 2 3 4 --scale-exponents 0 3 6 --digits 6 --repeats 3 --timeout 120 --output benchmarks/my_nvar_scaling.json
-python benchmarks/nvar_sos.py --variables 2 3 --digits 20 --repeats 3 --timeout 120 --output benchmarks/my_nvar_accuracy.json
+python benchmarks/nvar_sos.py --variables 2 3 4 --scale-exponents 0 3 6 --digits 6 --repeats 3 --timeout 120 --output benchmarks/scratch/my_nvar_scaling.json
+python benchmarks/nvar_sos.py --variables 2 3 --digits 20 --repeats 3 --timeout 120 --output benchmarks/scratch/my_nvar_accuracy.json
 ```
 
-The figures are `benchmarks/my_nvar_run-k0.png` and `.svg`; open them directly in
+The figures are `benchmarks/scratch/my_nvar_run-k0.png` and `.svg`; open them directly in
 VS Code or Windows Explorer. Each coefficient scale gets its own figure. Reports
 are saved after every trial. Existing output JSON files are never overwritten:
 choose a new output name for a new experiment. Regenerate figures or independently
 recheck saved successful certificates without solving again:
 
 ```bash
-python benchmarks/nvar_sos.py --plot-only benchmarks/my_nvar_run.json
-python benchmarks/nvar_sos.py --check benchmarks/my_nvar_run.json
+python benchmarks/nvar_sos.py --plot-only benchmarks/scratch/my_nvar_run.json
+python benchmarks/nvar_sos.py --check benchmarks/scratch/my_nvar_run.json
 python -m pytest tests/test_nvar_benchmark.py -q
 ```
 
@@ -518,7 +522,7 @@ plots use Matplotlib from the existing `benchmark` extra.
 Start with a small complete solve:
 
 ```bash
-python benchmarks/profile_solver.py --cases sqrt2 --digits 6 --output benchmarks/my_profile
+python benchmarks/profile_solver.py --cases sqrt2 --digits 6 --output benchmarks/scratch/my_profile
 ```
 
 This runs three **separate** passes over the current optimizer, without altering its calculations:
@@ -537,7 +541,7 @@ for the tested trajectories; profiling and tests are not a proof for all SDPs.
 For more representative cases, use:
 
 ```bash
-python benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --repeats 2 --max-seconds 300 --output benchmarks/my_profile_suite
+python benchmarks/profile_solver.py --cases sqrt2 offcenter_trace dense_0 rotated_sos_6 quartic_n3_k0 --digits 6 --repeats 2 --max-seconds 300 --output benchmarks/scratch/my_profile_suite
 ```
 
 The noncentral start exercises phase I; `dense_0` uses the constraint Newton
@@ -545,7 +549,7 @@ system; the other cases also exercise the nullspace system. Compare rounding
 against the same implementation without it under the same entry-bit guard:
 
 ```bash
-python benchmarks/profile_solver.py --cases sqrt2 rotated_sos_6 --digits 6 --no-rounding --max-entry-bits 20000 --output benchmarks/my_unrounded_profile
+python benchmarks/profile_solver.py --cases sqrt2 rotated_sos_6 --digits 6 --no-rounding --max-entry-bits 20000 --output benchmarks/scratch/my_unrounded_profile
 ```
 
 An unrounded run may hit its bit guard after very few iterations. This is a
@@ -572,7 +576,7 @@ The script refuses to overwrite an existing case summary; choose a new output
 directory for a new experiment. To inspect the saved profile interactively:
 
 ```bash
-python -m pstats benchmarks/my_profile/sqrt2-rounded/solver.prof
+python -m pstats benchmarks/scratch/my_profile/sqrt2-rounded/solver.prof
 ```
 
 At its prompt, enter `sort cumulative`, `stats 25`, then `quit`. Cumulative times
@@ -608,7 +612,7 @@ For a shorter run, use `python -m pytest -q -m "not slow"`. To compare two saved
 profiling runs with the same cases, settings, and environment:
 
 ```bash
-python benchmarks/compare_profiles.py --before benchmarks/my_before --after benchmarks/my_after --output benchmarks/my_comparison
+python benchmarks/compare_profiles.py --before benchmarks/scratch/my_before --after benchmarks/scratch/my_after --output benchmarks/scratch/my_comparison
 ```
 
 This writes a JSON table, Markdown table, and PNG/SVG chart. It rejects failed
@@ -630,11 +634,11 @@ and activate the Windows environment:
 Set-Location "C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation"
 .\.venv\Scripts\Activate.ps1
 # Trace optimization: the tested M2/CSDP workflow reports dual infeasibility.
-wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --output benchmarks/demo_m2.json
-Get-Content benchmarks/demo_m2-raw/csdp-rotated_sos_6/stdout.txt
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --output benchmarks/scratch/demo_m2.json
+Get-Content benchmarks/scratch/demo_m2-raw/csdp-rotated_sos_6/stdout.txt
 # Solve the identical rational trace problem and check its saved certificate.
-python example.py --case rotated_sos_6 --digits 12 --certificate benchmarks/demo-exact.json
-python -c "from sdp_ipm.serialization import check_certificate_file; c=check_certificate_file('benchmarks/demo-exact.json'); assert c.valid; print('Exact certificate verified; gap =', c.gap.evalf(8))"
+python example.py --case rotated_sos_6 --digits 12 --certificate benchmarks/scratch/demo-exact.json
+python -c "from sdp_ipm.serialization import check_certificate_file; c=check_certificate_file('benchmarks/scratch/demo-exact.json'); assert c.valid; print('Exact certificate verified; gap =', c.gap.evalf(8))"
 ```
 
 Expected evidence is `SDP solved, dual infeasible` / `NO_GRAM` from the recorded
@@ -649,11 +653,11 @@ Check the stronger control as well: a feasibility-only call after dividing by
 `rounding failed, returning real solution`; it does not obtain an exact SOS.
 
 ```powershell
-wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --normalize --feasibility-only --round-tol 20 --output benchmarks/demo_m2_normalized.json
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --normalize --feasibility-only --round-tol 20 --output benchmarks/scratch/demo_m2_normalized.json
 # All 56 objective / normalization / reconstruction / variable-change controls:
 wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/research_controls.py
 # Complete rounded solves versus the same solver without iterate rounding:
-python benchmarks/ablation.py --complete --cases sqrt2 rotated_sos_6 --digits 12 --output benchmarks/rounding_completion_windows.json
+python benchmarks/ablation.py --complete --cases sqrt2 rotated_sos_6 --digits 12 --output benchmarks/diagnostics/my_run/rounding_completion_windows.json
 ```
 
 The controls include successful M2 runs and are analyzed in
@@ -667,7 +671,7 @@ PowerShell, then run:
 ```bash
 cd '/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation'
 source tmp/venv-wsl/bin/activate
-python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --output benchmarks/demo_m2.json
+python benchmarks/macaulay2.py --backends CSDP --families rotated --exponents 6 --output benchmarks/scratch/demo_m2.json
 exit
 ```
 
@@ -692,15 +696,16 @@ Macaulay2 and a compiled SDPA-GMP executable are now available in the existing
 # Run Macaulay2's full SOS workflow, including rational reconstruction:
 wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/macaulay2.py
 # Same-platform, repeated exact-vs-GMP benchmark with tuned numerical settings:
-wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/run.py --digits 35 --repeats 3 --sdpa-settings-digits 65 --sdpa-lambda 1e25 --solvers exact SDPA-GMP --sdpa-gmp tmp/sdpa-gmp/sdpa_gmp --cases sqrt2 sos_12 rotated_sos_6 --output benchmarks/gmp_comparison.json
+wsl -d Ubuntu-24.04 -- tmp/venv-wsl/bin/python benchmarks/run.py --digits 35 --repeats 3 --sdpa-settings-digits 65 --sdpa-lambda 1e25 --solvers exact SDPA-GMP --sdpa-gmp tmp/sdpa-gmp/sdpa_gmp --cases sqrt2 sos_12 rotated_sos_6 --output benchmarks/comparisons/my_run/gmp_comparison.json
 ```
 
 `--digits` is the absolute audit target. `--sdpa-settings-digits` is SDPA's
 internal relative stopping tolerance; large objective magnitudes require tighter
 settings to attain an absolute target. `--sdpa-lambda` controls its initial scale.
 Default settings failed some large cases; the tuned settings above succeeded.
-The benchmark retains both experiments rather than counting a default-setting
-failure as a fundamental limitation of arbitrary precision.
+The retained paired comparison uses the successful tuned settings. Superseded
+pilots were removed; a default-setting failure is not evidence of a fundamental
+limitation of arbitrary precision.
 
 The harness runs fresh processes, records versions and settings, and evaluates
 returned matrices against the **original rational data**, not float-converted
@@ -720,7 +725,7 @@ backends initialize themselves, so timings do not isolate algorithmic difference
 
 Standard **SDPA 7.3.9 for Windows** was found in the user's separate
 `sdpam-7.3.9-windows.zip` archive and tested, including ordinary-accuracy controls.
-These results are in `benchmarks/sdpa_results.json`; they are not SDPA-GMP results.
+These results are in `benchmarks/comparisons/2026-10-09-floating-point/sdpa_results.json`; they are not SDPA-GMP results.
 To reproduce with an available standard SDPA executable:
 
 ```bash
@@ -732,7 +737,7 @@ These can be rechecked independently of the optimizer:
 
 ```python
 from sdp_ipm.serialization import check_certificate_file
-assert check_certificate_file("benchmarks/exact-sos_20-0/certificate.json").valid
+assert check_certificate_file("benchmarks/comparisons/2026-10-09-floating-point/exact-sos_20-0/certificate.json").valid
 ```
 
 The SDPA adapter clears denominators to export integer data **without decimal

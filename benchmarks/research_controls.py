@@ -20,7 +20,7 @@ from sdp_ipm.sdpa import _run_process
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exponents", type=int, nargs="+", default=[0, 2, 4, 6, 8, 12, 20])
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/research_controls.json"))
+    parser.add_argument("--output", type=Path, default=Path("benchmarks/scratch/research_controls.json"))
     parser.add_argument("--timeout", type=float, default=90)
     args = parser.parse_args()
     if any(k < 0 for k in args.exponents):

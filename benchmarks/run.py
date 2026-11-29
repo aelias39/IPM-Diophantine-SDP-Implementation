@@ -180,7 +180,7 @@ def main():
     parser.add_argument("--sdpa-settings-digits", type=int,
                         help="Tighten SDPA's relative stopping tolerance independently of the absolute audit target")
     parser.add_argument("--timeout", type=float, default=300)
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/results.json"))
+    parser.add_argument("--output", type=Path, default=Path("benchmarks/scratch/results.json"))
     parser.add_argument("--worker", choices=["exact", "CLARABEL", "SCS", "SDPA-GMP", "SDPA"])
     parser.add_argument("--case")
     parser.add_argument("--raw-directory", default="tmp/sdpa")

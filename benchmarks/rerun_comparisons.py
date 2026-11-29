@@ -14,8 +14,9 @@ import platform
 import shutil
 import subprocess
 import sys
+import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
@@ -73,6 +74,11 @@ def main():
             print(f"Saved durable checkpoint: {mirror}", flush=True)
 
     save()
+    # Preserve the measured source before running. Later analysis never rewrites
+    # this archive with a newer working tree or silently changes its provenance.
+    with zipfile.ZipFile(output / "source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        for name in sorted(set(manifest["source_sha256"]) | {"pyproject.toml"}):
+            archive.write(ROOT / name, name)
     for name, arguments in jobs:
         command = [sys.executable, "-u", *arguments, "--output", str(output / (name + ".json"))]
         job = {"name": name, "command": command, "started_utc": datetime.now(timezone.utc).isoformat()}
@@ -97,7 +103,7 @@ def main():
     checkpoint()
     # Validate before this WSL invocation exits, and mirror even if analysis
     # fails so a reporting problem never requires repeating the timed solves.
-    command = [sys.executable, str(Path(__file__).with_name("summarize.py")), str(output)]
+    command = [sys.executable, str(Path(__file__).with_name("summarize_comparisons.py")), str(output)]
     with (output / "validation.log").open("w", encoding="utf-8") as log:
         result = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
     manifest["validation_returncode"] = result.returncode

@@ -433,5 +433,49 @@
     "retained_files_checked": 1406,
     "all_hashes_unchanged_immediately_after_move": true,
     "note": "Documentation and helper scripts are subsequently updated for the new layout; recorded results remain unchanged."
+  },
+  "final_validation": {
+    "measured_artifacts_hash_checked_after_all_edits": 1389,
+    "all_measured_artifacts_unchanged": true,
+    "broken_local_markdown_links": 0,
+    "focused_tests_passed": 49,
+    "latest_comparison_audit": {
+      "platform": "win32",
+      "archived_source_hashes_match": true,
+      "measured_source_hashes_match": false,
+      "working_source_differences": [
+        "benchmarks/ablation.py",
+        "benchmarks/comparison_2026-11-29/rerun.py",
+        "benchmarks/macaulay2.py",
+        "benchmarks/nvar_sos.py",
+        "benchmarks/profile_solver.py",
+        "benchmarks/research_controls.py",
+        "benchmarks/run.py"
+      ],
+      "gram_candidates_rechecked": 57,
+      "successful_gram_certificates": 57,
+      "primal_dual_certificates_rechecked": 18,
+      "m2_transcripts_reparsed": 24,
+      "analysis_script_sha256": "5dd4a932572f2563b34476f24b2924eb2533b8a5794d4f09371fde690e8a8a76"
+    },
+    "older_gram_certificates_rechecked": 28,
+    "older_primal_dual_certificates_rechecked": 28,
+    "optimization_audit": {
+      "cases": 5,
+      "certificates_rechecked_by_original_code": 25,
+      "identical_audit_records": 1945,
+      "identical_matrix_snapshots": 20,
+      "working_source_differences": [
+        "benchmarks/profile_solver.py"
+      ],
+      "archived_source_hashes_match": true,
+      "working_source_hashes_match": false,
+      "reference_checker_sha256": {
+        "exact.py": "bb209672f6dbb5f84e4e877765c83030884d7ca10442dc976c0f8cf3230a4555",
+        "certificate.py": "0079c4365dd35bad23f1faf1b0eb9975abdc6e4b0140819c7689494c4ee6562a",
+        "serialization.py": "9da61243a71a25633b452b175360fb39797c98f26b1a35c5aba5d1ef0664ae3a"
+      }
+    },
+    "new_figures": "Three October comparison figures generated from retained measured data and visually inspected; no solvers rerun."
   }
 }

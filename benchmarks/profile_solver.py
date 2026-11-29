@@ -434,7 +434,7 @@ def main():
     parser.add_argument("--max-entry-bits", type=int, default=20000)
     parser.add_argument("--no-rounding", action="store_true")
     parser.add_argument("--no-plots", action="store_true")
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/profiling"))
+    parser.add_argument("--output", type=Path, default=Path("benchmarks/scratch/profiling"))
     args = parser.parse_args()
     if args.digits < 1 or args.repeats < 1:
         parser.error("digits and repeats must be positive")

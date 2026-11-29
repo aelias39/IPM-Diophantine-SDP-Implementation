@@ -1,7 +1,7 @@
 """Recheck final artifacts with the unoptimized certificate checker and old audit.
 
 Example (project directory):
-python benchmarks/optimization_2026-11-26/validate_saved.py --reference-source tmp/optimization_reference
+python benchmarks/validate_optimization.py --reference-source tmp/optimization_reference
 """
 
 import argparse
@@ -10,8 +10,8 @@ import json
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[2]
-FOLDER = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "benchmarks/diagnostics/optimization_2026-11-26"
 
 
 def require(condition, message):
@@ -23,9 +23,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference-source", type=Path, required=True)
     parser.add_argument("--after", type=Path, default=FOLDER / "after_final")
-    parser.add_argument("--prior-audit", type=Path, default=ROOT / "benchmarks/profiling_2026-11-24")
+    parser.add_argument("--prior-audit", type=Path, default=ROOT / "benchmarks/diagnostics/profiling_2026-11-24")
     parser.add_argument("--output", type=Path, default=FOLDER / "validation.json")
     args = parser.parse_args()
+    from artifact_sources import verify_sources
     reference = args.reference_source.resolve()
     sys.path.insert(0, str(reference / "src"))
     from sdp_ipm import serialization
@@ -36,9 +37,17 @@ def main():
     for folder in sorted(args.after.glob("*-rounded")):
         summary = json.loads((folder / "summary.json").read_text())
         require(all(p["status"] == "certified" for p in summary["passes"]), "Uncertified pass")
-        for name, digest in summary["source_sha256"].items():
-            actual = hashlib.sha256((ROOT / name.replace("\\", "/")).read_bytes()).hexdigest()
-            require(actual == digest, f"Working source changed since measurement: {name}")
+        # Historical runs have an immutable source archive; user-supplied new
+        # runs must still match the live source unless they carry such an archive.
+        source_archive = args.after.parent / "after_source.zip"
+        if source_archive.exists():
+            source_check = verify_sources(ROOT, summary["source_sha256"], source_archive)
+            counts.setdefault("working_source_differences", []).extend(source_check["working_source_differences"])
+            counts["archived_source_hashes_match"] = True
+        else:
+            for name, digest in summary["source_sha256"].items():
+                actual = hashlib.sha256((ROOT / name.replace("\\", "/")).read_bytes()).hexdigest()
+                require(actual == digest, f"Working source changed since measurement: {name}")
         for certificate in folder.glob("certificate-*.json"):
             require(serialization.check_certificate_file(certificate).valid,
                     f"Original checker rejected {certificate}")
@@ -56,7 +65,8 @@ def main():
         counts["identical_audit_records"] += len(new)
         counts["identical_matrix_snapshots"] += len(new_matrices)
     require(counts["cases"] > 0, "No cases found")
-    counts["working_source_hashes_match"] = True
+    counts["working_source_differences"] = sorted(set(counts.get("working_source_differences", [])))
+    counts["working_source_hashes_match"] = not counts["working_source_differences"]
     counts["reference_checker_sha256"] = {
         name: hashlib.sha256((reference / "src/sdp_ipm" / name).read_bytes()).hexdigest()
         for name in ("exact.py", "certificate.py", "serialization.py")}

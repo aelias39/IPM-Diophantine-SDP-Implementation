@@ -328,7 +328,7 @@ def main():
     parser.add_argument("--sdpa-lambda", default="1e4")
     parser.add_argument("--sdpa-settings-digits", type=int)
     parser.add_argument("--round-tol", type=int, default=3)
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/nvar_results.json"))
+    parser.add_argument("--output", type=Path, default=Path("benchmarks/scratch/nvar_results.json"))
     parser.add_argument("--no-plots", action="store_true")
     parser.add_argument("--plot-only", type=Path, help="Regenerate plots/CSV without rerunning solvers")
     parser.add_argument("--check", type=Path, help="Recheck successful saved Gram certificates")
