@@ -6,10 +6,46 @@ and manifests are unchanged; [ORGANIZATION.json](ORGANIZATION.json) records file
 relocations and removal of superseded pilots. Embedded old command paths are
 provenance, not current file locations.
 
-The later [November 29 native arithmetic optimization study](diagnostics/optimization_2026-11-29_native/README.md)
+## November 29: external comparisons with FLINT
+
+The current optimized solver was rerun with **FLINT exact rational matrices**
+against **SDPA-GMP + exact projection** and **Macaulay2 1.22/CSDP + rational
+recovery**, all in the same Ubuntu WSL environment. The new
+[comparison folder](comparisons/2026-11-29-native-flint/README.md) contains the
+105 trials, three comparison figures, settings, raw evidence, and measured
+source archive. The existing cases, targets, and budgets were preserved.
+
+All **36 balanced trials** certified. Median end-to-end seconds:
+
+| Variables | Exact + FLINT | SDPA-GMP | M2/CSDP |
+| ---: | ---: | ---: | ---: |
+| 2 | 2.81 | 1.39 | 3.97 |
+| 3 | 4.80 | 1.25 | 2.66 |
+| 4 | 14.03 | 1.41 | 2.81 |
+| 5 | 45.94 | 1.87 | 3.17 |
+
+The scaled k=6 sweep has **21/27 target successes**: exact IPM still reaches
+its budget at n=3 and n=4 in every repetition, while GMP and M2 certify all
+their trials. All **18 high-accuracy trials** certify an absolute primal-dual
+gap of 1e-35; GMP remains faster. M2's rotated k=6 and k=12 controls still fail
+rational certification under all six tested settings. Both exact IPM and GMP
+certify the paired `rotated_sos_6` case. This is a reliability example against
+that M2/CSDP recovery pipeline, not an advantage over GMP or every M2 method.
+
+The new run does **not** demonstrate a speed advantage over SDPA-GMP. It also
+does not isolate optimization-only speedup versus the historical WSL run:
+arithmetic backends and workstation conditions differ, and substantial timing
+variation is retained. The largest exact median is higher than the historical
+31.62 seconds. See the [new methods and commands](comparisons/2026-11-29-native-flint/METHODS.md)
+and [full tables](comparisons/2026-11-29-native-flint/summary.md) for timing
+boundaries, failures, and limits on interpretation.
+
+## November 29: native arithmetic implementation study
+
+The [November 29 native arithmetic optimization study](diagnostics/optimization_2026-11-29_native/README.md)
 contains a new source revision, same-backend before/after measurements, a
 separate FLINT experiment, and post-change profiles. It is a Windows
-implementation study. The WSL external comparisons below predate that revision;
+implementation study. The older WSL external comparisons below predate that revision;
 their timings must not be combined with the new Windows timings to infer a
 speed advantage over another solver.
 

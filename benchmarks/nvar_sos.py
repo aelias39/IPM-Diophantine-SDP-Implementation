@@ -379,7 +379,7 @@ def main():
                   "m2_tolerance": "CSDP package defaults; --digits changes the common exact audit, not CSDP's internal tolerance.",
               }, "results": []}
     report["versions"] = {}
-    for package in ("sympy", "psutil", "numpy", "gmpy2", "matplotlib"):
+    for package in ("sympy", "psutil", "numpy", "gmpy2", "python-flint", "matplotlib"):
         try:
             report["versions"][package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:

@@ -8,7 +8,9 @@ and transcripts and prevents accidentally overwriting an earlier experiment.
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib.metadata
 import json
+import os
 from pathlib import Path
 import platform
 import shutil
@@ -24,7 +26,14 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mirror-output", type=Path,
                         help="Copy completed experiments to durable storage between timed stages")
+    parser.add_argument("--ground-types", choices=("gmpy", "flint", "python"),
+                        help="Explicit SymPy arithmetic backend for all Python workers")
     args = parser.parse_args()
+    if args.ground_types:
+        os.environ["SYMPY_GROUND_TYPES"] = args.ground_types
+    from sympy.external.gmpy import GROUND_TYPES
+    if args.ground_types and GROUND_TYPES != args.ground_types:
+        parser.error(f"Requested {args.ground_types}, but SymPy selected {GROUND_TYPES}")
     output = args.output.resolve()
     mirror = args.mirror_output.resolve() if args.mirror_output else None
     if mirror and (mirror == output or mirror.exists()):
@@ -53,6 +62,8 @@ def main():
     manifest = {
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "platform": platform.platform(), "python": sys.version,
+        "arithmetic_backend": GROUND_TYPES,
+        "versions": {},
         "output_directory": str(output), "working_directory": str(ROOT),
         "mirror_directory": str(mirror) if mirror else None,
         "protocol": "Sequential fresh-process trials; no profilers or concurrent test suite. "
@@ -62,6 +73,11 @@ def main():
                           for p in sorted(sources)},
         "jobs": [],
     }
+    for package in ("sympy", "gmpy2", "python-flint", "psutil", "numpy", "matplotlib"):
+        try:
+            manifest["versions"][package] = importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            manifest["versions"][package] = None
 
     def save():
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

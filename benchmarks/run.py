@@ -201,7 +201,7 @@ def main():
         print(json.dumps(result))
         return
     versions = {}
-    for package in ("sympy", "gmpy2", "cvxpy", "clarabel", "scs", "numpy"):
+    for package in ("sympy", "gmpy2", "python-flint", "cvxpy", "clarabel", "scs", "numpy"):
         try:
             versions[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:

@@ -1,0 +1,9 @@
+{
+  "status": "resource_limit",
+  "verified_target": false,
+  "exact_sos": false,
+  "arithmetic_backend": "flint",
+  "construction_seconds": 0.06200372000000698,
+  "error": "ResourceLimit: Time budget exceeded between exact operations",
+  "worker_seconds": 50.14100873299992
+}

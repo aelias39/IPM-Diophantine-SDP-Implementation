@@ -1,0 +1,39 @@
+[1/36] n=2 N=3 k=0 exact r=0: certified  2.81s
+[2/36] n=2 N=3 k=0 SDPA-GMP r=0: certified  1.36s
+[3/36] n=2 N=3 k=0 M2-CSDP r=0: certified  5.43s
+[4/36] n=2 N=3 k=0 SDPA-GMP r=1: certified  1.50s
+[5/36] n=2 N=3 k=0 M2-CSDP r=1: certified  3.97s
+[6/36] n=2 N=3 k=0 exact r=1: certified  3.72s
+[7/36] n=2 N=3 k=0 M2-CSDP r=2: certified  3.63s
+[8/36] n=2 N=3 k=0 exact r=2: certified  2.79s
+[9/36] n=2 N=3 k=0 SDPA-GMP r=2: certified  1.39s
+[10/36] n=3 N=6 k=0 exact r=0: certified  4.80s
+[11/36] n=3 N=6 k=0 SDPA-GMP r=0: certified  1.45s
+[12/36] n=3 N=6 k=0 M2-CSDP r=0: certified  2.66s
+[13/36] n=3 N=6 k=0 SDPA-GMP r=1: certified  1.25s
+[14/36] n=3 N=6 k=0 M2-CSDP r=1: certified  2.66s
+[15/36] n=3 N=6 k=0 exact r=1: certified  4.82s
+[16/36] n=3 N=6 k=0 M2-CSDP r=2: certified  2.44s
+[17/36] n=3 N=6 k=0 exact r=2: certified  4.61s
+[18/36] n=3 N=6 k=0 SDPA-GMP r=2: certified  1.19s
+[19/36] n=4 N=10 k=0 exact r=0: certified  13.91s
+[20/36] n=4 N=10 k=0 SDPA-GMP r=0: certified  1.41s
+[21/36] n=4 N=10 k=0 M2-CSDP r=0: certified  2.81s
+[22/36] n=4 N=10 k=0 SDPA-GMP r=1: certified  1.35s
+[23/36] n=4 N=10 k=0 M2-CSDP r=1: certified  2.60s
+[24/36] n=4 N=10 k=0 exact r=1: certified  14.16s
+[25/36] n=4 N=10 k=0 M2-CSDP r=2: certified  2.81s
+[26/36] n=4 N=10 k=0 exact r=2: certified  14.03s
+[27/36] n=4 N=10 k=0 SDPA-GMP r=2: certified  1.45s
+[28/36] n=5 N=15 k=0 exact r=0: certified  46.97s
+[29/36] n=5 N=15 k=0 SDPA-GMP r=0: certified  1.87s
+[30/36] n=5 N=15 k=0 M2-CSDP r=0: certified  2.96s
+[31/36] n=5 N=15 k=0 SDPA-GMP r=1: certified  1.93s
+[32/36] n=5 N=15 k=0 M2-CSDP r=1: certified  3.19s
+[33/36] n=5 N=15 k=0 exact r=1: certified  45.91s
+[34/36] n=5 N=15 k=0 M2-CSDP r=2: certified  3.17s
+[35/36] n=5 N=15 k=0 exact r=2: certified  45.94s
+[36/36] n=5 N=15 k=0 SDPA-GMP r=2: certified  1.83s
+Wrote /var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/balanced.csv
+Wrote /var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/balanced-k0.png
+Wrote /var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/balanced-k0.svg

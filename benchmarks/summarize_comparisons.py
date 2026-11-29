@@ -183,7 +183,8 @@ def main():
             xpos = x+(index-.5)*.3
             ax.errorbar([xpos], [m], yerr=[[m-min(values)], [max(values)-m]],
                         fmt="o", color=color, markersize=8, capsize=5,
-                        label=("Exact rational IPM" if solver == "exact" else "SDPA-GMP + projection/check") if x == 0 else None)
+                        label=(("Exact rational IPM (FLINT)" if manifest.get("arithmetic_backend") == "flint"
+                                else "Exact rational IPM") if solver == "exact" else "SDPA-GMP + projection/check") if x == 0 else None)
             ax.annotate(f"{m:.3f} s; {len(values)}/{entry['attempts']}", (xpos, max(values)),
                         xytext=(0, 12), textcoords="offset points", ha="center", fontsize=9)
     ax.set_xticks(range(len(cases_order)), cases_order)

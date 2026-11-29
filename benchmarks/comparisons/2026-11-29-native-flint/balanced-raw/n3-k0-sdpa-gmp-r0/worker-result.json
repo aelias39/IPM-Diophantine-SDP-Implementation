@@ -1,0 +1,32 @@
+{
+  "verified_target": true,
+  "exact_sos": true,
+  "arithmetic_backend": "flint",
+  "construction_seconds": 0.07275187700000174,
+  "seconds": 0.07508539299999484,
+  "precision_bits": 256,
+  "command": [
+    "/mnt/c/Users/eleme/OneDrive/Desktop/CS Research Track Program/sdp_research_implementation/tmp/sdpa-gmp/sdpa_gmp",
+    "-ds",
+    "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/balanced-raw/n3-k0-sdpa-gmp-r0/problem.dat-s",
+    "-o",
+    "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/balanced-raw/n3-k0-sdpa-gmp-r0/result.txt",
+    "-p",
+    "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/balanced-raw/n3-k0-sdpa-gmp-r0/param.sdpa"
+  ],
+  "raw_output": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/balanced-raw/n3-k0-sdpa-gmp-r0/result.txt",
+  "reported_tolerance": "1e-18",
+  "lambda_star": "1e4",
+  "child_peak_rss_bytes": 2490368,
+  "backend_status": "pdOPT",
+  "projection_seconds": 0.007234724999989339,
+  "solve_and_reconstruction_seconds": 0.09638045600001988,
+  "exact_identity": true,
+  "exact_psd": true,
+  "objective_gap": "2149772351278243859137362335689195958212434454930442038513773475261967048549627/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "objective_gap_approx": "4.299544703e-20",
+  "audit_seconds": 0.00985043800000085,
+  "status": "certified",
+  "gram_encoding_bits": 5790,
+  "worker_seconds": 0.18014263599999936
+}

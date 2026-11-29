@@ -432,12 +432,14 @@ separately under [diagnostics](benchmarks/diagnostics/README.md).
 `benchmarks/nvar_sos.py` compares this exact solver, **SDPA-GMP with rational
 projection**, and **Macaulay2's `solveSOS` with CSDP and built-in rational recovery**.
 It generates PNG/SVG figures, a CSV table, a JSON report, and raw solver output.
-The November 29 post-optimization rerun has a new
-[balanced n=2..5 chart](benchmarks/comparisons/2026-11-29-post-optimization/balanced-k0.png),
-[scaled n=2..4 chart](benchmarks/comparisons/2026-11-29-post-optimization/scaled-k6.png), and
-[35-digit GMP comparison](benchmarks/comparisons/2026-11-29-post-optimization/high_accuracy.png).
-See [the latest results](benchmarks/REPORT.md#november-29-external-comparisons-after-optimization)
-and [the method and complete rerun commands](benchmarks/comparisons/2026-11-29-post-optimization/METHODS.md).
+The latest November 29 rerun uses the optimized FLINT backend in WSL:
+[balanced n=2..5 chart](benchmarks/comparisons/2026-11-29-native-flint/balanced-k0.png),
+[scaled n=2..4 chart](benchmarks/comparisons/2026-11-29-native-flint/scaled-k6.png), and
+[35-digit GMP comparison](benchmarks/comparisons/2026-11-29-native-flint/high_accuracy.png).
+See [the latest results](benchmarks/comparisons/2026-11-29-native-flint/README.md)
+and [the method and complete rerun commands](benchmarks/comparisons/2026-11-29-native-flint/METHODS.md#run-it-again).
+The [preceding optimization comparison](benchmarks/comparisons/2026-11-29-post-optimization/README.md)
+remains available as a historical run.
 The earlier [balanced sweep](benchmarks/comparisons/2026-11-06-nvar/nvar_balanced-k0.png) and
 [scaled sweep](benchmarks/comparisons/2026-11-06-nvar/nvar_scaled-k6.png) remain available with their
 [historical interpretation](benchmarks/REPORT.md#growing-n-variable-sos-comparisons).

@@ -1,0 +1,11 @@
+{
+  "reference_directory": "benchmarks/comparisons/2026-11-29-post-optimization",
+  "compared_directory": "benchmarks/comparisons/2026-11-29-native-flint",
+  "matched_successful_exact_trials": {
+    "balanced": 12,
+    "scaled": 3,
+    "high_accuracy": 9
+  },
+  "all_equal": true,
+  "comparison": "Compare exact Gram entries and iteration counts for successful SOS trials, and full certificate JSON plus iteration counts for high-accuracy exact trials. Failed attempts are excluded; repetitions are not distinct problem instances."
+}

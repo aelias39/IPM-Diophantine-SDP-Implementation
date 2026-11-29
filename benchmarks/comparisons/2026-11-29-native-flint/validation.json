@@ -1,0 +1,11 @@
+{
+  "platform": "linux",
+  "archived_source_hashes_match": true,
+  "measured_source_hashes_match": true,
+  "working_source_differences": [],
+  "gram_candidates_rechecked": 57,
+  "successful_gram_certificates": 57,
+  "primal_dual_certificates_rechecked": 18,
+  "m2_transcripts_reparsed": 24,
+  "analysis_script_sha256": "7144b0669e1c3b942837b43131e9422d7576e1327d7afbf86655653f2b32b6a1"
+}

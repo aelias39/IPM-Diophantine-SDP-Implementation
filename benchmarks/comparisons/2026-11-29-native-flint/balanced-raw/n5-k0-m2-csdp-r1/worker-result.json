@@ -1,0 +1,19 @@
+{
+  "status": "certified",
+  "verified_target": true,
+  "exact_sos": true,
+  "arithmetic_backend": "flint",
+  "construction_seconds": 0.2595960500000274,
+  "backend_returncode": 0,
+  "backend_status": "SDP solved, primal-dual feasible",
+  "macaulay2_version": "1.22",
+  "rational_gram_returned": true,
+  "solve_and_reconstruction_seconds": 1.8703365700000063,
+  "exact_identity": true,
+  "exact_psd": true,
+  "objective_gap": "0",
+  "objective_gap_approx": "0",
+  "audit_seconds": 0.008965787000022374,
+  "gram_encoding_bits": 900,
+  "worker_seconds": 2.140970052
+}

@@ -40,6 +40,10 @@ def plot_report(path):
     if report.get("format") != "nvar-sos-benchmark-v1":
         raise ValueError("Expected an nvar SOS benchmark report")
     rows = report["results"]
+    labels = dict(LABELS)
+    backends = {r.get("arithmetic_backend") for r in rows if r["solver"] == "exact"}
+    if backends == {"flint"}:
+        labels["exact"] += " (FLINT)"
     csv_path = path.with_suffix(".csv")
     columns = ["nvariables", "scale_exponent", "polynomial_degree", "gram_dimension", "constraints",
                "affine_dimension", "solver", "repetition", "tolerance", "status", "verified_target",
@@ -83,7 +87,7 @@ def plot_report(path):
             memory = [groups[solver, n]["memory_mib"] for n in variables]
             mem.plot(x+offset, [median(v) if v else np.nan for v in memory],
                      "o-", color=color, linewidth=1.7, markersize=5)
-            handles.append(Line2D([], [], color=color, marker="o", label=LABELS[solver]))
+            handles.append(Line2D([], [], color=color, marker="o", label=labels[solver]))
         ax.set_title("Time to verified trace target", loc="left")
         ax.set_ylabel("End-to-end wall time (seconds, log scale)")
         ax.set_yscale("log")
@@ -108,7 +112,7 @@ def plot_report(path):
                 heat.text(j, i, label, ha="center", va="center", fontsize=10,
                           color="white" if g["attempted"] and g["successes"]/g["attempted"] > .7 else "#222222")
         heat.set_title("Exact verification: successes / attempts", loc="left")
-        heat.set_yticks(range(len(solvers)), [LABELS[s] for s in solvers], fontsize=9)
+        heat.set_yticks(range(len(solvers)), [labels[s] for s in solvers], fontsize=9)
         heat.text(0, -.34, "Target = exact SOS + absolute trace gap. SOS alone does not certify optimality.",
                   transform=heat.transAxes, fontsize=8, color="#444444")
         mem.set_title("Sampled process-tree RSS", loc="left")

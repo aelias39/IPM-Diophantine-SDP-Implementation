@@ -1,0 +1,28 @@
+M2_VERSION      1.22
+ 4      2 2    4
+x  + 14x y  + y
+Solving SOS feasibility problem...
+Executing CSDP
+Input file: /tmp/M2-2231-0/2.dat-s
+Output file: /tmp/M2-2231-0/3
+CSDP 6.2.0
+This is a pure dual feasibility problem.
+Iter:  0 Ap: 0.00e+00 Pobj: -2.6969385e+01 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -9.9220946e+01 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  2 Ap: 1.00e+00 Pobj: -5.3577525e+01 Ad: 1.00e+00 Dobj:  0.0000000e+00 
+Success: SDP solved
+Primal objective value: -1.0000000e-10 
+Dual objective value: 0.0000000e+00 
+Relative primal infeasibility: 5.00e-11 
+Relative dual infeasibility: 1.14e-16 
+Real Relative Gap: 1.00e-10 
+XZ Relative Gap: 7.98e-10 
+DIMACS error measures: 5.00e-11 0.00e+00 1.57e-16 0.00e+00 1.00e-10 7.98e-10
+
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {1, 0, 0, 0, 14, 0, 0, 0, 1}
+M2_EXACT_SOS    true

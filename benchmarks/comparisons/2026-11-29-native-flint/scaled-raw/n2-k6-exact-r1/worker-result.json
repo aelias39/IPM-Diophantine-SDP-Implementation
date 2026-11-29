@@ -1,0 +1,19 @@
+{
+  "status": "certified",
+  "verified_target": true,
+  "exact_sos": true,
+  "arithmetic_backend": "flint",
+  "construction_seconds": 0.05299596299994391,
+  "iterations": 611,
+  "max_stored_iterate_bits": 374,
+  "peak_observed_matrix_bits": 5753,
+  "own_primal_dual_certificate": true,
+  "solve_and_reconstruction_seconds": 2.462258848000033,
+  "exact_identity": true,
+  "exact_psd": true,
+  "objective_gap": "59778161/88147539319484",
+  "objective_gap_approx": "6.781602920e-7",
+  "audit_seconds": 0.004668043000037869,
+  "gram_encoding_bits": 374,
+  "worker_seconds": 2.520679321999978
+}

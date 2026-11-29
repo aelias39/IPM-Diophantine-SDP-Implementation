@@ -1,0 +1,46 @@
+M2_VERSION      1.22
+              4           2 2    4
+1000000000000x  - 1999999x y  + y
+Solving SOS optimization problem...
+Executing CSDP
+Input file: /tmp/M2-2854-0/2.dat-s
+Output file: /tmp/M2-2854-0/3
+CSDP 6.2.0
+Iter:  0 Ap: 0.00e+00 Pobj: -2.6969385e+13 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -2.2715837e+13 Ad: 9.00e-01 Dobj:  1.8129706e+12 
+Iter:  2 Ap: 4.71e-02 Pobj: -2.3647767e+12 Ad: 5.31e-01 Dobj: -1.1271507e+11 
+Iter:  3 Ap: 1.00e+00 Pobj: -5.2061717e+11 Ad: 9.00e-01 Dobj:  4.1575303e+10 
+Iter:  4 Ap: 1.00e+00 Pobj: -8.0618887e+10 Ad: 9.00e-01 Dobj:  2.6298058e+10 
+Iter:  5 Ap: 1.00e+00 Pobj: -1.1669493e+10 Ad: 9.00e-01 Dobj:  1.0496267e+10 
+Iter:  6 Ap: 1.00e+00 Pobj: -1.3260249e+09 Ad: 9.00e-01 Dobj:  2.9661824e+09 
+Iter:  7 Ap: 1.00e+00 Pobj: -1.0705187e+08 Ad: 9.00e-01 Dobj:  4.8842344e+08 
+Iter:  8 Ap: 1.00e+00 Pobj: -3.7737439e+06 Ad: 9.00e-01 Dobj:  5.5926708e+07 
+Iter:  9 Ap: 1.00e+00 Pobj: -8.5880947e+04 Ad: 9.00e-01 Dobj:  5.7788637e+06 
+Iter: 10 Ap: 9.00e-01 Pobj: -1.0493543e+04 Ad: 9.00e-01 Dobj:  5.8262793e+05 
+Iter: 11 Ap: 9.00e-01 Pobj: -1.1115783e+03 Ad: 9.00e-01 Dobj:  5.8418109e+04 
+Iter: 12 Ap: 9.00e-01 Pobj: -1.1115905e+02 Ad: 9.00e-01 Dobj:  5.8448485e+03 
+Iter: 13 Ap: 9.00e-01 Pobj: -1.1115974e+01 Ad: 1.00e+00 Dobj:  1.0971964e-01 
+Iter: 14 Ap: 1.00e+00 Pobj: -2.1288820e+00 Ad: 1.00e+00 Dobj:  8.7896806e-01 
+Iter: 15 Ap: 5.90e-01 Pobj: -4.8066339e-01 Ad: 1.00e+00 Dobj:  6.6239070e-01 
+Iter: 16 Ap: 9.00e-01 Pobj: -1.6832965e-01 Ad: 8.10e-01 Dobj:  1.7617249e-02 
+Iter: 17 Ap: 1.00e+00 Pobj: -6.5825498e-02 Ad: 1.00e+00 Dobj:  2.7147954e-02 
+Iter: 18 Ap: 9.00e-01 Pobj: -6.5753206e-03 Ad: 1.00e+00 Dobj:  8.0324006e-06 
+Iter: 19 Ap: 1.00e+00 Pobj: -2.1982607e-03 Ad: 1.00e+00 Dobj:  1.0934158e-03 
+Iter: 20 Ap: 9.00e-01 Pobj: -2.1982606e-04 Ad: 1.00e+00 Dobj:  1.0621446e-11 
+Iter: 21 Ap: 1.00e+00 Pobj: -3.1423008e-14 Ad: 1.00e+00 Dobj:  4.7993126e-15 
+Success: SDP solved
+Primal objective value: -3.1423008e-14 
+Dual objective value: 4.7993126e-15 
+Relative primal infeasibility: 0.00e+00 
+Relative dual infeasibility: 0.00e+00 
+Real Relative Gap: 3.62e-14 
+XZ Relative Gap: 3.62e-14 
+DIMACS error measures: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 3.62e-14 3.62e-14
+
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   true
+GRAM    {1000000000000, 0, -1999999/2, 0, 0, 0, -1999999/2, 0, 1}
+M2_EXACT_SOS    true

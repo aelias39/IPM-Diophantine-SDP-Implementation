@@ -1,0 +1,457 @@
+{
+  "balanced": [
+    {
+      "nvariables": 2,
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 2.8094324630000074,
+        "min": 2.7929012400000204,
+        "max": 3.720209311000019
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 1.4420538749999992,
+        "min": 1.3510869009999738,
+        "max": 1.9936133619999907
+      }
+    },
+    {
+      "nvariables": 2,
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 1.3913511229999926,
+        "min": 1.363658385000008,
+        "max": 1.4995364149999943
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 0.06979625200000328,
+        "min": 0.0666061690000106,
+        "max": 0.07141270500000019
+      }
+    },
+    {
+      "nvariables": 2,
+      "solver": "M2-CSDP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 3.967836214000016,
+        "min": 3.634809135000012,
+        "max": 5.433300634000005
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 2.182846903000012,
+        "min": 1.963361161999984,
+        "max": 3.948987017999997
+      }
+    },
+    {
+      "nvariables": 3,
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 4.796999564000004,
+        "min": 4.608078500000033,
+        "max": 4.822789465999961
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 3.463011477000009,
+        "min": 3.417737050000028,
+        "max": 3.644615528999992
+      }
+    },
+    {
+      "nvariables": 3,
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 1.2494809160000386,
+        "min": 1.1912489030000302,
+        "max": 1.450605459000002
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 0.08478499800003192,
+        "min": 0.07228387800000746,
+        "max": 0.09638045600001988
+      }
+    },
+    {
+      "nvariables": 3,
+      "solver": "M2-CSDP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 2.6576056069999936,
+        "min": 2.439431802999991,
+        "max": 2.6610449799999856
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 1.4175209659999837,
+        "min": 1.3781840229999602,
+        "max": 1.4599875769999642
+      }
+    },
+    {
+      "nvariables": 4,
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 14.029787491000036,
+        "min": 13.913115699999992,
+        "max": 14.160530359999996
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 12.70814574100001,
+        "min": 12.627836933000026,
+        "max": 12.938413651000019
+      }
+    },
+    {
+      "nvariables": 4,
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 1.4071474870000316,
+        "min": 1.351007811000045,
+        "max": 1.4547353179999618
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 0.15588762599998063,
+        "min": 0.14244820900000832,
+        "max": 0.1560895399999822
+      }
+    },
+    {
+      "nvariables": 4,
+      "solver": "M2-CSDP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 2.806894762000013,
+        "min": 2.6035076360000176,
+        "max": 2.8115015010000093
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 1.447183162999977,
+        "min": 1.4370190380000167,
+        "max": 1.531834038999989
+      }
+    },
+    {
+      "nvariables": 5,
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 45.936215472000015,
+        "min": 45.91044545899996,
+        "max": 46.96860587399999
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 44.42340666999996,
+        "min": 44.40473063500002,
+        "max": 45.44637690799999
+      }
+    },
+    {
+      "nvariables": 5,
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 1.865679732999979,
+        "min": 1.827119386999982,
+        "max": 1.9277973819999943
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 0.38419622099996786,
+        "min": 0.3816062919999581,
+        "max": 0.41279268599998886
+      }
+    },
+    {
+      "nvariables": 5,
+      "solver": "M2-CSDP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 3.174200159999998,
+        "min": 2.955099956999959,
+        "max": 3.1859584129999803
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 1.6854873039999916,
+        "min": 1.6403080530000125,
+        "max": 1.8703365700000063
+      }
+    }
+  ],
+  "scaled": [
+    {
+      "nvariables": 2,
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 3.7356213650000427,
+        "min": 3.72194899699997,
+        "max": 3.742250244999923
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 2.462258848000033,
+        "min": 2.4101994310000237,
+        "max": 2.471122974000025
+      }
+    },
+    {
+      "nvariables": 2,
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 1.3508836380000275,
+        "min": 1.2982060449999153,
+        "max": 1.4014104029999999
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 0.07268397199993615,
+        "min": 0.06274685699997917,
+        "max": 0.07312580300003901
+      }
+    },
+    {
+      "nvariables": 2,
+      "solver": "M2-CSDP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 2.555787672000008,
+        "min": 2.5428435940000327,
+        "max": 2.766957341999955
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 1.4220482389999916,
+        "min": 1.3719318750000866,
+        "max": 1.5256639699999823
+      }
+    },
+    {
+      "nvariables": 3,
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 0,
+      "statuses": {
+        "resource_limit": 3
+      },
+      "wall_seconds": null,
+      "solve_and_reconstruction_seconds": null
+    },
+    {
+      "nvariables": 3,
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 1.3508126279999715,
+        "min": 1.3474763940000685,
+        "max": 1.4070878989999756
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 0.10425883199991404,
+        "min": 0.09714854600008493,
+        "max": 0.11235832600004869
+      }
+    },
+    {
+      "nvariables": 3,
+      "solver": "M2-CSDP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 2.706277806000003,
+        "min": 2.5941631059999963,
+        "max": 2.708123952000051
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 1.38873404200001,
+        "min": 1.3855391170000075,
+        "max": 1.4228068200000052
+      }
+    },
+    {
+      "nvariables": 4,
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 0,
+      "statuses": {
+        "resource_limit": 3
+      },
+      "wall_seconds": null,
+      "solve_and_reconstruction_seconds": null
+    },
+    {
+      "nvariables": 4,
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 1.557091291000006,
+        "min": 1.4508255089999693,
+        "max": 1.6139683719999312
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 0.22748162000004868,
+        "min": 0.20822614299993347,
+        "max": 0.2497625620000008
+      }
+    },
+    {
+      "nvariables": 4,
+      "solver": "M2-CSDP",
+      "attempts": 3,
+      "successes": 3,
+      "statuses": {
+        "certified": 3
+      },
+      "wall_seconds": {
+        "median": 2.7613194960000556,
+        "min": 2.5914534930000173,
+        "max": 2.8111746590000166
+      },
+      "solve_and_reconstruction_seconds": {
+        "median": 1.4294323609999537,
+        "min": 1.370444083999928,
+        "max": 1.5639966799999456
+      }
+    }
+  ],
+  "high_accuracy": [
+    {
+      "case": "sqrt2",
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "seconds": [
+        7.741704348999974,
+        7.61546900999997,
+        7.724026882999965
+      ]
+    },
+    {
+      "case": "sqrt2",
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "seconds": [
+        0.06882691499993143,
+        0.058068260000027294,
+        0.06228388200008794
+      ]
+    },
+    {
+      "case": "sos_12",
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "seconds": [
+        15.95515543800002,
+        15.712897068000075,
+        15.414402022000104
+      ]
+    },
+    {
+      "case": "sos_12",
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "seconds": [
+        0.0717503339999439,
+        0.08563094700002694,
+        0.07769641899994895
+      ]
+    },
+    {
+      "case": "rotated_sos_6",
+      "solver": "exact",
+      "attempts": 3,
+      "successes": 3,
+      "seconds": [
+        24.211306603000025,
+        20.759700356000053,
+        12.076621116999945
+      ]
+    },
+    {
+      "case": "rotated_sos_6",
+      "solver": "SDPA-GMP",
+      "attempts": 3,
+      "successes": 3,
+      "seconds": [
+        0.05611922400021285,
+        0.35444800200002646,
+        0.4118651779999709
+      ]
+    }
+  ]
+}

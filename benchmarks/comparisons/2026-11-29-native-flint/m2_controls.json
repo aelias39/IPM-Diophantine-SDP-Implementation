@@ -1,0 +1,555 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "backend": "CSDP",
+  "variants": [
+    [
+      "rotated-trace-raw-round3",
+      true,
+      true,
+      false,
+      3
+    ],
+    [
+      "rotated-feas-raw-round3",
+      true,
+      false,
+      false,
+      3
+    ],
+    [
+      "rotated-trace-normalized-round3",
+      true,
+      true,
+      true,
+      3
+    ],
+    [
+      "rotated-feas-normalized-round3",
+      true,
+      false,
+      true,
+      3
+    ],
+    [
+      "rotated-trace-raw-round20",
+      true,
+      true,
+      false,
+      20
+    ],
+    [
+      "rotated-feas-normalized-round20",
+      true,
+      false,
+      true,
+      20
+    ],
+    [
+      "original-trace-raw-round3",
+      false,
+      true,
+      false,
+      3
+    ],
+    [
+      "original-feas-raw-round3",
+      false,
+      false,
+      false,
+      3
+    ]
+  ],
+  "results": [
+    {
+      "exponent": 0,
+      "variant": "rotated-trace-raw-round3",
+      "case": "rotated_sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-rotated-trace-raw-round3/stdout.txt",
+      "seconds": 2.0076659379999455,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "12",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "exponent": 0,
+      "variant": "rotated-feas-raw-round3",
+      "case": "rotated_sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-rotated-feas-raw-round3/stdout.txt",
+      "seconds": 0.9039181310001823,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "14",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "2"
+    },
+    {
+      "exponent": 0,
+      "variant": "rotated-trace-normalized-round3",
+      "case": "rotated_sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-rotated-trace-normalized-round3/stdout.txt",
+      "seconds": 4.038934543000096,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "12",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "exponent": 0,
+      "variant": "rotated-feas-normalized-round3",
+      "case": "rotated_sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-rotated-feas-normalized-round3/stdout.txt",
+      "seconds": 3.7515080640000633,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "14",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "2"
+    },
+    {
+      "exponent": 0,
+      "variant": "rotated-trace-raw-round20",
+      "case": "rotated_sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-rotated-trace-raw-round20/stdout.txt",
+      "seconds": 4.0594044679999115,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "12",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "exponent": 0,
+      "variant": "rotated-feas-normalized-round20",
+      "case": "rotated_sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-rotated-feas-normalized-round20/stdout.txt",
+      "seconds": 3.407907024999986,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "60259/2621440"
+        ],
+        [
+          "0",
+          "18289821/1310720",
+          "0"
+        ],
+        [
+          "60259/2621440",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "2561181/1310720"
+    },
+    {
+      "exponent": 0,
+      "variant": "original-trace-raw-round3",
+      "case": "sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-original-trace-raw-round3/stdout.txt",
+      "seconds": 0.9823237630000676,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "-1/2"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-1/2",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "exponent": 0,
+      "variant": "original-feas-raw-round3",
+      "case": "sos_0",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k0-original-feas-raw-round3/stdout.txt",
+      "seconds": 0.9384475659999225,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1",
+          "0",
+          "-3/4"
+        ],
+        [
+          "0",
+          "1/2",
+          "0"
+        ],
+        [
+          "-3/4",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "1/2"
+    },
+    {
+      "exponent": 6,
+      "variant": "rotated-trace-raw-round3",
+      "case": "rotated_sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-rotated-trace-raw-round3/stdout.txt",
+      "seconds": 3.635823438999978,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 6,
+      "variant": "rotated-feas-raw-round3",
+      "case": "rotated_sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-rotated-feas-raw-round3/stdout.txt",
+      "seconds": 5.47337197700017,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 6,
+      "variant": "rotated-trace-normalized-round3",
+      "case": "rotated_sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-rotated-trace-normalized-round3/stdout.txt",
+      "seconds": 4.683297847999938,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 6,
+      "variant": "rotated-feas-normalized-round3",
+      "case": "rotated_sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-rotated-feas-normalized-round3/stdout.txt",
+      "seconds": 1.9417996960000892,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 6,
+      "variant": "rotated-trace-raw-round20",
+      "case": "rotated_sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-rotated-trace-raw-round20/stdout.txt",
+      "seconds": 3.116306547000022,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 6,
+      "variant": "rotated-feas-normalized-round20",
+      "case": "rotated_sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-rotated-feas-normalized-round20/stdout.txt",
+      "seconds": 0.9347020430000157,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 6,
+      "variant": "original-trace-raw-round3",
+      "case": "sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-original-trace-raw-round3/stdout.txt",
+      "seconds": 2.7715971259999606,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1000000000000",
+          "0",
+          "-1999999/2"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-1999999/2",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "exponent": 6,
+      "variant": "original-feas-raw-round3",
+      "case": "sos_6",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k6-original-feas-raw-round3/stdout.txt",
+      "seconds": 3.9005009009999867,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 12,
+      "variant": "rotated-trace-raw-round3",
+      "case": "rotated_sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-rotated-trace-raw-round3/stdout.txt",
+      "seconds": 3.740224421999983,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 12,
+      "variant": "rotated-feas-raw-round3",
+      "case": "rotated_sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-rotated-feas-raw-round3/stdout.txt",
+      "seconds": 3.6723341859999437,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 12,
+      "variant": "rotated-trace-normalized-round3",
+      "case": "rotated_sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-rotated-trace-normalized-round3/stdout.txt",
+      "seconds": 3.304391599000155,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 12,
+      "variant": "rotated-feas-normalized-round3",
+      "case": "rotated_sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-rotated-feas-normalized-round3/stdout.txt",
+      "seconds": 3.9952882180000415,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 12,
+      "variant": "rotated-trace-raw-round20",
+      "case": "rotated_sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-rotated-trace-raw-round20/stdout.txt",
+      "seconds": 3.5078896960001202,
+      "returncode": 0,
+      "status": "SDP solved, dual infeasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 12,
+      "variant": "rotated-feas-normalized-round20",
+      "case": "rotated_sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-rotated-feas-normalized-round20/stdout.txt",
+      "seconds": 3.6492742779998935,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    },
+    {
+      "exponent": 12,
+      "variant": "original-trace-raw-round3",
+      "case": "sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-original-trace-raw-round3/stdout.txt",
+      "seconds": 3.778085143999988,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": true,
+      "exact_sos": true,
+      "gram": [
+        [
+          "1000000000000000000000000",
+          "0",
+          "-1999999999999/2"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-1999999999999/2",
+          "0",
+          "1"
+        ]
+      ],
+      "exact_polynomial_identity": true,
+      "exact_psd": true,
+      "trace_error": "0"
+    },
+    {
+      "exponent": 12,
+      "variant": "original-feas-raw-round3",
+      "case": "sos_12",
+      "transcript": "/var/tmp/sdp-flint-comparison-2026-11-29-NAzLwpGN/results/m2_controls-raw/k12-original-feas-raw-round3/stdout.txt",
+      "seconds": 3.6135127579998425,
+      "returncode": 0,
+      "status": "SDP solved, primal-dual feasible",
+      "macaulay2_version": "1.22",
+      "m2_exact_sos": false,
+      "exact_sos": false
+    }
+  ],
+  "protocol": "Fresh M2 process. Same standard Gram basis. Exact QQ Gram audits undo scalar normalization. Original family controls undo the variable transformation. Feasibility-only calls do not promise trace optimality.",
+  "M2_sha256": "50f74bff4aa1e34093ee70550beee3eacc73ae7dbebd8fb0a406d38dd0576a76",
+  "csdp_sha256": "f95a6a7a56ef175ec31b3c6ad0f98925530f5a293902d0c515abab3eb3f77f25"
+}
