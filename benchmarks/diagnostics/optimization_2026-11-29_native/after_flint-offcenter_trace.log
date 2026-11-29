@@ -1,0 +1,10 @@
+offcenter_trace: baseline 1 starting
+  certified: 3.254s; 398 iterations
+offcenter_trace: baseline 2 starting
+  certified: 3.151s; 398 iterations
+offcenter_trace: baseline 3 starting
+  certified: 3.093s; 398 iterations
+offcenter_trace: profile 1 starting
+  certified: 7.063s; 398 iterations
+offcenter_trace: audit 1 starting
+  certified: 12.147s; 398 iterations

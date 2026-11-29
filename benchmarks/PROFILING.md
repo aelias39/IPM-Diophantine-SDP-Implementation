@@ -1,5 +1,22 @@
 # Profiling the exact SDP solver
 
+The latest measurements are in the
+[November 29 native arithmetic study](diagnostics/optimization_2026-11-29_native/README.md).
+It separates code changes from the effect of FLINT, retains all exact checks,
+and adds a five-variable quartic SOS case. The November 24 and 26 findings below
+describe the source versions archived with those studies.
+
+The new study certified all 76 passes. Same-backend code changes reduced median
+process CPU time by 1.06–1.91×; new code plus FLINT improved it by 1.56–2.61×
+relative to the pre-change GMP solver. The five-variable SOS wall median fell
+from 126.07 to 69.39 seconds. Wall times were variable, and some small cases
+regressed in wall time despite lower CPU time; see the
+[wall/CPU overview](diagnostics/optimization_2026-11-29_native/overview.png).
+On the five-variable FLINT profile, Hessian assembly is now about 30%, bit scans
+13%, and continued fractions 9%. The dense case instead spends about 70% in
+rounding. See the [bottleneck figure](diagnostics/optimization_2026-11-29_native/bottlenecks.png)
+and the study's explicit limitations before drawing performance conclusions.
+
 The initial measurements below were collected on November 24, 2026. The production solver and arithmetic
 implementation were **not changed** for that investigation. The diagnostic
 driver is [`profile_solver.py`](profile_solver.py); instructions are also in the

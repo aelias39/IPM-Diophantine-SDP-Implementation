@@ -13,8 +13,10 @@ from time import perf_counter
 from typing import Callable
 
 import sympy as sp
+from sympy.polys.matrices import DomainMatrix
 
-from ._linalg import as_qq, frobenius, from_flat, trace_gram, trace_product
+from ._linalg import (ExactFactorization, as_qq, frobenius, from_flat, symbolic,
+                      trace_gram, trace_product)
 from .certificate import Certificate, verify_certificate
 from .exact import (bit_size, bit_statistics, ceil_sqrt_integer, diophantine, inner,
                     inverse, is_psd, rational, sqrt_upper)
@@ -98,61 +100,83 @@ class SolverResult:
 
 @dataclass(frozen=True)
 class NewtonStep:
-    direction: sp.MatrixBase
-    multipliers: sp.MatrixBase
-    inverse: sp.MatrixBase
+    direction: sp.MatrixBase | DomainMatrix
+    multipliers: sp.MatrixBase | DomainMatrix
+    inverse: sp.MatrixBase | DomainMatrix
     decrement_squared: sp.Rational
 
 
-def newton_step(geometry, X, C, eta, *, method="auto"):
+class _NewtonWorkspace:
+    """Matrix-only data for ONE immutable internal iterate, never a history.
+
+    A new barrier parameter changes the RHS, not X^-1 or the Newton system.
+    Reusing these between the post-rounding check and the next short step is
+    exact. Public mutable Matrix calls always construct a fresh workspace.
+    """
+
+    def __init__(self, geometry, X, method):
+        self.geometry, self.X, self.method = geometry, X, method
+        self.prepared = False
+
+    def prepare(self):
+        if self.prepared:
+            return
+        geometry, X, method = self.geometry, self.X, self.method
+        self.inverse = X.inv()
+        self.kernel = method == "nullspace" or (method == "auto" and len(geometry.basis) < len(geometry.A))
+        self.factor = None
+        if self.kernel and geometry.basis:
+            products = [self.inverse * basis for basis in geometry._tangent.matrices]
+            self.factor = ExactFactorization(trace_gram(products))
+        elif not self.kernel and geometry.A:
+            self.factor = ExactFactorization(trace_gram([X * a for a in geometry._constraints.matrices]))
+        self.prepared = True
+
+
+def newton_step(geometry, X, C, eta, *, method="auto", _workspace=None):
     """Equations (6)-(7); for eta>0, multipliers are z=eta*y, not the dual y.
 
-    The independent rows avoid singular systems from redundant equalities.
-    All products/linear solves remain in QQ. DomainMatrix uses exact elimination.
-    Corrections note Section 6: eta*S = X^-1 - X^-1*N*X^-1, so for eta>0 a
-    decrement <1 certifies positive dual slack. Keeping the original C includes
-    its normal component in z, even though the direction only depends on pi_L(C).
+    The same exact systems are solved directly, without forming their inverse.
+    Native internal inputs return native matrices; public Matrix inputs retain
+    the original Matrix API. The private workspace is confined to solve().
+    Corrections note Section 6: eta*S = X^-1 - X^-1*N*X^-1. Keeping the original
+    C retains its normal component in z, even when the direction is tangent.
     """
     if method not in ("auto", "constraints", "nullspace"):
         raise ValueError("Unknown Newton linear system")
-    n, A = X.rows, geometry.A
-    # Keep the whole Newton calculation in QQ. Converting each intermediate
-    # product to symbolic Matrix entries used to dominate these small systems.
+    native = isinstance(X, DomainMatrix)
     X, C = as_qq(X), as_qq(C)
     eta = sp.QQ.from_sympy(rational(eta))
-    Xinv = X.inv()
-    use_kernel = method == "nullspace" or (method == "auto" and len(geometry.basis) < len(A))
-    if use_kernel and geometry.basis:
-        # The same projected Newton equation in the rational basis of ker(A).
-        # SOS coefficient matching often leaves d << m, making this much cheaper.
-        B = geometry._tangent.matrices
-        products = [Xinv * basis for basis in B]
-        H = trace_gram(products)
+    work = _workspace or _NewtonWorkspace(geometry, X, method)
+    if work.X is not X or work.geometry is not geometry or work.method != method:
+        raise ValueError("Newton workspace does not belong to this iterate/system")
+    # Include preparation in the profiled Newton stage. Only matrix-only data
+    # are reused; a different eta or C always produces a newly solved RHS.
+    work.prepare()
+    Xinv, n = work.inverse, X.shape[0]
+    if work.kernel and geometry.basis:
         residual = C.scalarmul(eta) - Xinv
         gradient = geometry._tangent.apply(residual)
-        coordinates = -(H.inv() * gradient)
+        coordinates = -work.factor.solve(gradient)
         direction = geometry._tangent.adjoint(coordinates)
         multipliers = geometry._normal_coefficients(residual + Xinv * direction * Xinv)
-    elif use_kernel:
-        direction = as_qq(sp.zeros(n))
+    elif work.kernel:
+        direction = from_flat([sp.QQ.zero] * (n*n), (n, n))
         multipliers = geometry._normal_coefficients(C.scalarmul(eta) - Xinv)
-    elif A:
-        XA = [X * a for a in geometry._constraints.matrices]
-        M = trace_gram(XA)
+    elif geometry.A:
         XCX = X * C * X
         v = geometry._constraints.apply(XCX).scalarmul(eta) - geometry._rhs
-        multipliers = M.inv() * v
+        multipliers = work.factor.solve(v)
         direction = X * geometry._constraints.adjoint(multipliers) * X + X - XCX.scalarmul(eta)
     else:
         multipliers = from_flat([], (0, 1))
-        XCX = X * C * X
-        direction = X - XCX.scalarmul(eta)
+        direction = X - (X * C * X).scalarmul(eta)
     product = Xinv * direction
     decrement = trace_product(product, product)
     if decrement < 0:
         raise SolverError("Negative squared local norm")
-    return NewtonStep(direction.to_Matrix(), multipliers.to_Matrix(), Xinv.to_Matrix(),
-                      sp.QQ.to_sympy(decrement))
+    convert = (lambda a: a) if native else symbolic
+    return NewtonStep(convert(direction), convert(multipliers), convert(Xinv), sp.QQ.to_sympy(decrement))
 
 
 def round_iterate(geometry, X):
@@ -166,6 +190,7 @@ def round_iterate(geometry, X):
     The strict 1/32 budget is stronger than the paper's 1/16 budget and yields
     the stronger post-rounding centrality used for phase-I termination.
     """
+    native = isinstance(X, DomainMatrix)
     d = len(geometry.basis)
     if not d:
         return X, sp.S.Zero
@@ -177,7 +202,7 @@ def round_iterate(geometry, X):
     rounded_q = geometry._reconstruct(coordinates)
     product = Xinv * (rounded_q - Xq)
     error2 = sp.QQ.to_sympy(trace_product(product, product))
-    rounded = rounded_q.to_Matrix()
+    rounded = rounded_q if native else rounded_q.to_Matrix()
     if not 0 <= error2 < sp.Rational(1, 1024):
         raise SolverError("Rounding must have squared local error < 1/1024")
     if not is_psd(rounded, strict=True):
@@ -227,7 +252,10 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         raise TypeError("options must be SolverOptions")
     started = perf_counter()
     geometry = Geometry(problem)
-    X = sp.Matrix(problem.X0)
+    X = as_qq(problem.X0)
+    cost = as_qq(problem.C)
+    zero_cost = from_flat([sp.QQ.zero] * (problem.n**2), (problem.n, problem.n))
+    workspace = None
     counts = {"centering": 0, "optimization": 0}
     history = []
     peak_bits = stored_bits = bit_size(X)
@@ -242,9 +270,12 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
             raise ResourceLimit("Time budget exceeded between exact operations")
 
     def step(W, cost, parameter):
+        nonlocal workspace
         observe(W)
         observe([parameter])
-        result = newton_step(geometry, W, cost, parameter)
+        if workspace is None or workspace.X is not W:
+            workspace = _NewtonWorkspace(geometry, W, "auto")
+        result = newton_step(geometry, W, cost, parameter, _workspace=workspace)
         observe(result.direction)
         observe(result.inverse)
         observe(result.multipliers)
@@ -253,6 +284,7 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
     def finish(W, multipliers):
         observe(W)
         observe(multipliers)
+        W, multipliers = symbolic(W), symbolic(multipliers)
         y = geometry.original_multipliers(multipliers)
         cert = verify_certificate(problem, W, y, tolerance)
         if not cert.valid:
@@ -295,7 +327,7 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         # consequence: 1/9 alone is not enough for phase-I termination (8.2).
         if check.decrement_squared > sp.Rational(1, 256):
             raise SolverError("Post-rounding Newton decrement exceeded 1/16")
-        if any(inner(a, rounded) != b for a, b in zip(problem.A, problem.b)):
+        if not geometry.equalities_hold(rounded):
             raise SolverError("An equality constraint was lost")
         after = bit_size(rounded)
         stored_bits = max(stored_bits, after)
@@ -305,15 +337,15 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         if options.keep_history:
             history.append(info)
         if callback is not None:
-            callback(info, sp.ImmutableMatrix(rounded))
+            callback(info, sp.ImmutableMatrix(symbolic(rounded)))
         return rounded
 
     # Paper Section 4 / note Section 3.1: auxiliary cost is -g(X0) =
     # +pi_L(X0^-1). X0 is central at nu=1; Algorithm 3 prints the wrong sign.
-    auxiliary_cost = geometry.project(inverse(X))
+    auxiliary_cost = as_qq(geometry.project(symbolic(X.inv())))
     nu = sp.S.One
     while True:
-        barrier = step(X, sp.zeros(problem.n), sp.S.Zero)
+        barrier = step(X, zero_cost, sp.S.Zero)
         # Directly certify closeness to the analytic center. This permits an
         # early transition compared with the r/R bound in (9). By note 8.2,
         # boundedness plus post-rounding lambda<=1/16 and decreasing nu imply
@@ -327,7 +359,7 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
     # The difference of two Newton directions isolates -H^-1*pi_L(C).
     # sqrt_upper gives a <= U_C <2a, hence eta*a<=1/12; together with the
     # barrier decrement <=1/12 this starts phase II at decrement <=1/6 (8.1).
-    with_cost = step(X, problem.C, sp.S.One)
+    with_cost = step(X, cost, sp.S.One)
     cost_direction = with_cost.direction - barrier.direction
     product = barrier.inverse * cost_direction
     product_q = as_qq(product)
@@ -336,7 +368,7 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         raise SolverError("Nonconstant objective has a nonpositive Hessian norm")
     eta = 1 / (12 * sqrt_upper(cost_norm2))
     while True:
-        current = step(X, problem.C, eta)
+        current = step(X, cost, eta)
         if current.decrement_squared > sp.Rational(1, 16):
             raise SolverError("Optimization centrality invariant failed")
         # Note 6.2: z=current.multipliers, y=z/eta, and
@@ -345,9 +377,9 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
         # Decrement<=1/4 gives 0<=gap<=5*n/(4*eta); increasing eta therefore
         # eventually meets any positive absolute target (8.3). Check the actual
         # gap, then independently verify both cones and ORIGINAL data at exit.
-        dual = current.multipliers / eta
-        gap = inner(problem.C, X) - (geometry.b.dot(dual) if geometry.A else 0)
+        dual = current.multipliers.scalarmul(sp.QQ.one / sp.QQ.from_sympy(eta))
+        gap = sp.QQ.to_sympy(frobenius(cost, X) - frobenius(geometry._rhs, dual))
         if 0 <= gap <= tolerance:
             return finish(X, dual)
-        X = iteration(X, problem.C, eta, "optimization", first=current)
+        X = iteration(X, cost, eta, "optimization", first=current)
         eta = update_parameter(eta, delta, increase=True, compact=options.compact_parameters)

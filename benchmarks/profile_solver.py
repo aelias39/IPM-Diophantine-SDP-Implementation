@@ -9,7 +9,7 @@ import argparse
 from contextlib import ExitStack
 import cProfile
 import csv
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import hashlib
 import io
 import json
@@ -22,6 +22,7 @@ from time import perf_counter, process_time
 from unittest.mock import patch
 
 import sympy as sp
+from sympy.polys.matrices import DomainMatrix
 from sympy.core.cache import clear_cache
 from sympy.external.gmpy import GROUND_TYPES
 
@@ -42,6 +43,16 @@ def require(condition, message):
     # Do not use assertions: audits must also run under python -O.
     if not condition:
         raise ArithmeticError(message)
+
+
+def symbolic(value):
+    """Convert native storage in the separate audit, outside baseline timings."""
+    return value.to_Matrix() if isinstance(value, DomainMatrix) else value
+
+
+def symbolic_step(step):
+    return replace(step, direction=symbolic(step.direction),
+                   inverse=symbolic(step.inverse), multipliers=symbolic(step.multipliers))
 
 
 def exact_text(value):
@@ -172,9 +183,10 @@ class IterationAudit:
 
         def newton(geometry, X, C, parameter, **kwargs):
             result = original_newton(geometry, X, C, parameter, **kwargs)
-            check_newton(geometry, X, C, parameter, result)
+            checked = symbolic_step(result)
+            check_newton(geometry, symbolic(X), symbolic(C), parameter, checked)
             self.newton_checks += 1
-            self.last_newton = (geometry, X, C, parameter, result)
+            self.last_newton = (geometry, symbolic(X), symbolic(C), parameter, checked)
             return result
 
         def approximate(value, epsilon):
@@ -196,20 +208,21 @@ class IterationAudit:
             _, _, cost, parameter, _ = self.last_newton
             # Audit-only extra Newton solve at the point BEFORE compression.
             before_step = original_newton(geometry, X, cost, parameter)
-            check_newton(geometry, X, cost, parameter, before_step)
+            check_newton(geometry, symbolic(X), cost, parameter, symbolic_step(before_step))
             self.newton_checks += 1
             require(before_step.decrement_squared <= sp.Rational(1, 4096),
                     "Two-step pre-rounding centrality bound violated")
-            record = measure_rounding(self.case.problem, X, rounded, error2)
+            before_matrix, after_matrix = symbolic(X), symbolic(rounded)
+            record = measure_rounding(self.case.problem, before_matrix, after_matrix, error2)
             record.update({
                 "rounding_seconds_in_audit": elapsed,
                 "diophantine_seconds_in_audit": sum(v for _, v in self.last_coordinate_calls),
                 "coordinate_calls": len(self.last_coordinate_calls),
                 "changed_coordinates": sum(v for v, _ in self.last_coordinate_calls),
                 "decrement_before": root_display(before_step.decrement_squared),
-                "objective_gap_before": display(inner(self.case.problem.C, X) - self.case.optimum),
+                "objective_gap_before": display(inner(self.case.problem.C, before_matrix) - self.case.optimum),
             })
-            self.pending = (record, sp.ImmutableMatrix(X), sp.ImmutableMatrix(rounded))
+            self.pending = (record, sp.ImmutableMatrix(before_matrix), sp.ImmutableMatrix(after_matrix))
             return rounded, error2
 
         self.stack.enter_context(patch.object(solver, "newton_step", newton))
@@ -371,6 +384,13 @@ def run_pass(case, tolerance, options, mode, folder, repetition=1):
     return info
 
 
+def profile_stage_times(functions):
+    """Distinguish the top-level optimizer from ExactFactorization.solve()."""
+    return {p["function"]: p["cumulative_seconds"] for p in functions
+            if p["function"] != "solve" or
+            p["file"].replace("\\", "/").rsplit("/", 1)[-1] == "solver.py"}
+
+
 def plot_case(folder, summary):
     import matplotlib
     matplotlib.use("Agg")
@@ -401,7 +421,7 @@ def plot_case(folder, summary):
     ax = axes[1, 1]
     prof = next((p for p in summary["passes"] if p["mode"] == "profile"), None)
     if prof:
-        times = {p["function"]: p["cumulative_seconds"] for p in prof["profile_functions"]}
+        times = profile_stage_times(prof["profile_functions"])
         total = times.get("solve", prof["wall_seconds"])
         newton, rounding, cf = (times.get(k, 0.) for k in ("newton_step", "round_iterate", "diophantine"))
         labels = ["Newton steps", "Continued fractions", "Other rounding work", "Other solver work"]

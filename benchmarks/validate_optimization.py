@@ -25,6 +25,8 @@ def main():
     parser.add_argument("--after", type=Path, default=FOLDER / "after_final")
     parser.add_argument("--prior-audit", type=Path, default=ROOT / "benchmarks/diagnostics/profiling_2026-11-24")
     parser.add_argument("--output", type=Path, default=FOLDER / "validation.json")
+    parser.add_argument("--skip-missing-audits", action="store_true",
+                        help="Recheck certificates for larger cases without a saved iteration audit")
     args = parser.parse_args()
     from artifact_sources import verify_sources
     reference = args.reference_source.resolve()
@@ -53,6 +55,10 @@ def main():
                     f"Original checker rejected {certificate}")
             counts["certificates_rechecked_by_original_code"] += 1
         prior = args.prior_audit / folder.name
+        counts["cases"] += 1
+        if args.skip_missing_audits and not (folder / "iterations.jsonl").exists():
+            counts.setdefault("cases_without_iteration_audit", []).append(folder.name)
+            continue
         old = [json.loads(line) for line in (prior / "iterations.jsonl").read_text().splitlines()]
         new = [json.loads(line) for line in (folder / "iterations.jsonl").read_text().splitlines()]
         strip_timing = lambda row: {k: v for k, v in row.items() if not k.endswith("_seconds_in_audit")}
@@ -61,7 +67,6 @@ def main():
         old_matrices = json.loads((prior / "matrices.json").read_text())
         new_matrices = json.loads((folder / "matrices.json").read_text())
         require(old_matrices == new_matrices, f"Exact matrix snapshots changed in {folder.name}")
-        counts["cases"] += 1
         counts["identical_audit_records"] += len(new)
         counts["identical_matrix_snapshots"] += len(new_matrices)
     require(counts["cases"] > 0, "No cases found")

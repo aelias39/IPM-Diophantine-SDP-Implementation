@@ -1,0 +1,6 @@
+sqrt2: baseline 1 starting
+  certified: 2.263s; 320 iterations
+sqrt2: baseline 2 starting
+  certified: 2.828s; 320 iterations
+sqrt2: baseline 3 starting
+  certified: 2.740s; 320 iterations

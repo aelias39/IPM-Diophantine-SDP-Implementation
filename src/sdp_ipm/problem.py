@@ -88,11 +88,18 @@ class Geometry:
         # Fixed native-rational maps avoid scanning/converting each A_i and B_i
         # on every Newton/rounding call. No changing iterate is cached here.
         self._constraints = MatrixForms(self.A, n)
+        # The iterate audit must include every ORIGINAL row, even redundant
+        # constraints. Batch the same exact checks in one fixed sparse map.
+        self._original_constraints = MatrixForms(problem.A, n)
+        self._original_rhs = from_flat([sp.QQ.from_sympy(v) for v in problem.b], (len(problem.A), 1))
         self._tangent = MatrixForms(self.basis, n)
         self._gram_inverse = as_qq(self.gram_inverse)
         self._start = as_qq(problem.X0)
         self._rhs = from_flat([sp.QQ.from_sympy(v) for v in self.b], (len(self.A), 1))
         self._norms = tuple(sp.QQ.from_sympy(v) for v in self.basis_norm2)
+
+    def equalities_hold(self, X):
+        return self._original_constraints.apply(X) == self._original_rhs
 
     def adjoint(self, y):
         coefficients = sp.Matrix(len(self.A), 1, list(y))

@@ -1,0 +1,148 @@
+         66174414 function calls (66096956 primitive calls) in 143.476 seconds
+
+   Ordered by: cumulative time
+   List reduced from 432 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.315    0.315  143.509  143.509 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:237(solve)
+      780    0.170    0.000  126.437    0.162 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:303(iteration)
+     2425    0.513    0.000  108.564    0.045 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:272(step)
+     2425    0.902    0.000   98.428    0.041 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:136(newton_step)
+     2425    0.349    0.000   75.463    0.031 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:121(prepare)
+     1561    0.033    0.000   49.701    0.032 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:46(__init__)
+     1561    0.906    0.001   49.250    0.032 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py:3214(lu)
+     1561    0.117    0.000   48.309    0.031 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:1050(lu)
+     1561    0.041    0.000   45.282    0.029 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py:950(lu)
+     1561    0.284    0.000   44.658    0.029 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\dense.py:547(ddm_ilu_split)
+     1561   44.344    0.028   44.345    0.028 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\dense.py:593(ddm_ilu)
+      780    0.157    0.000   19.124    0.025 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:182(round_iterate)
+    98152    0.286    0.000   17.918    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py:1349(__mul__)
+    98152    0.377    0.000   16.351    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py:1562(matmul)
+     1561    3.612    0.002   15.114    0.010 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:113(trace_gram)
+    98152    0.507    0.000   15.096    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:781(matmul)
+    14391    0.280    0.000   14.007    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:29(from_flat)
+     6412    0.081    0.000   12.570    0.002 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:154(apply)
+    14468    6.960    0.000   12.192    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:143(bit_statistics)
+    98152   10.545    0.000   11.764    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:1484(sdm_matmul)
+     9619    0.060    0.000   11.193    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:84(reshape)
+    12907    0.139    0.000   10.526    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:263(observe)
+    19856    1.218    0.000    9.957    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:234(from_list)
+  2004746    4.526    0.000    9.921    0.000 {built-in method builtins.sum}
+    39000    0.923    0.000    9.492    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:164(diophantine)
+    16734    0.090    0.000    7.596    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py:491(to_sdm)
+425432/424592    3.254    0.000    7.440    0.000 {built-in method builtins.all}
+    14590    0.044    0.000    7.389    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:23(native_format)
+    14590    0.078    0.000    7.345    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py:581(to_sparse)
+    14391    0.243    0.000    6.338    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\domainmatrix.py:905(from_list_flat)
+    23760    1.399    0.000    6.040    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py:113(__init__)
+    14391    0.933    0.000    5.947    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py:218(from_list_flat)
+        1    0.044    0.044    5.769    5.769 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:62(__init__)
+   188279    1.615    0.000    5.659    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:78(__init__)
+  1940606    1.281    0.000    5.210    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:277(<genexpr>)
+
+
+         66174414 function calls (66096956 primitive calls) in 143.476 seconds
+
+   Ordered by: internal time
+   List reduced from 432 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1561   44.344    0.028   44.345    0.028 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\dense.py:593(ddm_ilu)
+    98152   10.545    0.000   11.764    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:1484(sdm_matmul)
+    14468    6.960    0.000   12.192    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:143(bit_statistics)
+  2738515    4.824    0.000    4.824    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:133(<genexpr>)
+  2004746    4.526    0.000    9.921    0.000 {built-in method builtins.sum}
+  1920750    3.929    0.000    3.929    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:276(<lambda>)
+     1561    3.612    0.002   15.114    0.010 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:113(trace_gram)
+425432/424592    3.254    0.000    7.440    0.000 {built-in method builtins.all}
+     2425    2.484    0.001    3.621    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:56(solve)
+   890756    2.382    0.000    4.416    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\sympify.py:124(sympify)
+     2343    2.257    0.001    2.279    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\dense.py:107(ddm_irref)
+  5270052    1.962    0.000    1.962    0.000 {method 'items' of 'dict' objects}
+   188279    1.615    0.000    5.659    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:78(__init__)
+  4675852    1.591    0.000    1.591    0.000 {method 'bit_length' of 'int' objects}
+  4685968    1.479    0.000    1.479    0.000 {built-in method builtins.max}
+     2342    1.474    0.001    1.940    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:68(is_psd)
+    23760    1.399    0.000    6.040    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\ddm.py:113(__init__)
+1040140/1040023    1.324    0.000    2.244    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\cache.py:69(wrapper)
+  1940606    1.281    0.000    5.210    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:277(<genexpr>)
+  3196416    1.273    0.000    1.273    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:85(<genexpr>)
+    19856    1.218    0.000    9.957    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:234(from_list)
+   112126    1.195    0.000    1.474    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\polys\matrices\sdm.py:505(to_dok)
+  2901350    1.163    0.000    1.163    0.000 {method 'get' of 'dict' objects}
+  2034000    1.140    0.000    1.140    0.000 {method 'copy' of 'list' objects}
+   187679    1.127    0.000    5.023    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\.venv\Lib\site-packages\sympy\core\numbers.py:1644(_Rrel)
+
+
+         66174414 function calls (66096956 primitive calls) in 143.476 seconds
+
+   Ordered by: cumulative time
+   List reduced from 432 to 64 due to restriction <'sdp_ipm'>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.315    0.315  143.509  143.509 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:237(solve)
+      780    0.170    0.000  126.437    0.162 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:303(iteration)
+     2425    0.513    0.000  108.564    0.045 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:272(step)
+     2425    0.902    0.000   98.428    0.041 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:136(newton_step)
+     2425    0.349    0.000   75.463    0.031 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:121(prepare)
+     1561    0.033    0.000   49.701    0.032 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:46(__init__)
+      780    0.157    0.000   19.124    0.025 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:182(round_iterate)
+     1561    3.612    0.002   15.114    0.010 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:113(trace_gram)
+    14391    0.280    0.000   14.007    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:29(from_flat)
+     6412    0.081    0.000   12.570    0.002 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:154(apply)
+    14468    6.960    0.000   12.192    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:143(bit_statistics)
+     9619    0.060    0.000   11.193    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:84(reshape)
+    12907    0.139    0.000   10.526    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:263(observe)
+    39000    0.923    0.000    9.492    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:164(diophantine)
+    14590    0.044    0.000    7.389    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:23(native_format)
+        1    0.044    0.044    5.769    5.769 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:62(__init__)
+     2427    0.020    0.000    5.206    0.002 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:108(_normal_coefficients)
+  2738515    4.824    0.000    4.824    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:133(<genexpr>)
+     7521    0.118    0.000    3.685    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:51(inner)
+     2425    2.484    0.001    3.621    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:56(solve)
+     4900    0.025    0.000    2.509    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:74(<lambda>)
+     3207    0.035    0.000    2.444    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:159(adjoint)
+      780    0.042    0.000    2.091    0.003 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:120(_coordinates)
+     2342    1.474    0.001    1.940    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:68(is_psd)
+     1561    0.013    0.000    1.841    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:135(bit_size)
+      780    0.008    0.000    1.588    0.002 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:101(equalities_hold)
+      780    0.066    0.000    1.464    0.002 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:127(_reconstruct)
+     3206    0.038    0.000    1.424    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:99(trace_product)
+  2345688    1.111    0.000    1.111    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:152(<genexpr>)
+     9699    0.063    0.000    0.998    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:88(frobenius)
+     1611    0.067    0.000    0.669    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:103(sqrt_upper)
+      780    0.026    0.000    0.601    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:213(update_parameter)
+   115221    0.395    0.000    0.395    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:109(<genexpr>)
+    39780    0.068    0.000    0.252    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:122(<genexpr>)
+        1    0.000    0.000    0.212    0.212 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:284(finish)
+   121783    0.121    0.000    0.205    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:14(rational)
+     8400    0.036    0.000    0.170    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:68(<lambda>)
+        1    0.000    0.000    0.154    0.154 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py:24(verify_certificate)
+      783    0.004    0.000    0.122    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:33(symbolic)
+    63559    0.084    0.000    0.084    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:96(<genexpr>)
+       71    0.001    0.000    0.075    0.001 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py:31(<genexpr>)
+     5830    0.026    0.000    0.058    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:13(as_qq)
+    79611    0.053    0.000    0.053    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:53(<genexpr>)
+        3    0.003    0.001    0.028    0.009 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:147(__init__)
+        3    0.001    0.000    0.025    0.008 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:35(matrix)
+       71    0.000    0.000    0.015    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:292(<genexpr>)
+       51    0.000    0.000    0.014    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:87(<genexpr>)
+       71    0.000    0.000    0.013    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py:30(<genexpr>)
+        2    0.000    0.000    0.013    0.007 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:114(project)
+      193    0.000    0.000    0.012    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\_linalg.py:149(<genexpr>)
+        1    0.000    0.000    0.009    0.009 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:126(inverse)
+        2    0.000    0.000    0.007    0.003 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:104(adjoint)
+      781    0.004    0.000    0.006    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:122(ceil_sqrt_integer)
+        1    0.000    0.000    0.006    0.006 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:132(original_multipliers)
+        2    0.000    0.000    0.005    0.002 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:111(normal_coefficients)
+     4850    0.003    0.000    0.003    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\exact.py:154(<genexpr>)
+       71    0.000    0.000    0.002    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py:34(<genexpr>)
+     7275    0.002    0.000    0.002    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:178(<lambda>)
+     1561    0.002    0.000    0.002    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\solver.py:117(__init__)
+       71    0.000    0.000    0.002    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py:27(<genexpr>)
+       51    0.000    0.000    0.000    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:99(<genexpr>)
+       71    0.000    0.000    0.000    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:71(<genexpr>)
+        8    0.000    0.000    0.000    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\problem.py:54(n)
+        1    0.000    0.000    0.000    0.000 C:\Users\eleme\OneDrive\Desktop\CS Research Track Program\sdp_research_implementation\src\sdp_ipm\certificate.py:19(valid)
+
+

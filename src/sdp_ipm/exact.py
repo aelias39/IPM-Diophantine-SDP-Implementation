@@ -6,6 +6,7 @@ from math import isqrt
 from numbers import Integral
 
 import sympy as sp
+from sympy.polys.matrices import DomainMatrix
 
 from ._linalg import frobenius
 
@@ -70,20 +71,30 @@ def is_psd(a, *, strict=False):
     A PSD matrix with a zero diagonal must have a zero corresponding row.
     Testing leading minors alone would incorrectly accept some indefinite matrices.
     """
-    a = matrix(a)
+    if isinstance(a, DomainMatrix):
+        # Internal native matrices are already rational. Retain dimension and
+        # symmetry validation without rebuilding every entry as a SymPy object.
+        if a.domain != sp.QQ or not a.shape[0] or a.shape[0] != a.shape[1]:
+            raise ValueError("Expected a nonempty square rational matrix")
+        if a != a.transpose():
+            raise ValueError("matrix must be symmetric")
+        native, n = a, a.shape[0]
+    else:
+        a = matrix(a)
+        native, n = a.to_DM(domain=sp.QQ), a.rows
     # The same Schur complements, using native rational rows to avoid symbolic
     # matrix indexing/conversion for every update. Input validation stays above.
-    work = a.to_DM(domain=sp.QQ).to_list()
-    for k in range(a.rows):
+    work = native.to_list()
+    for k in range(n):
         pivot = work[k][k]
         if pivot < 0 or (strict and pivot == 0):
             return False
         if pivot == 0:
-            if any(work[k][j] != 0 for j in range(k + 1, a.rows)):
+            if any(work[k][j] != 0 for j in range(k + 1, n)):
                 return False
             continue
-        for i in range(k + 1, a.rows):
-            for j in range(i, a.rows):
+        for i in range(k + 1, n):
+            for j in range(i, n):
                 work[i][j] -= work[i][k] * work[k][j] / pivot
                 work[j][i] = work[i][j]
     return True
@@ -136,8 +147,8 @@ def bit_statistics(values):
     rationals as before. Zero entries and both triangles are still counted.
     This also avoids scanning the same matrix twice at each resource check.
     """
-    if isinstance(values, sp.MatrixBase):
-        native = values.to_DM(domain=sp.QQ).to_list_flat()
+    if isinstance(values, (sp.MatrixBase, DomainMatrix)):
+        native = (values if isinstance(values, DomainMatrix) else values.to_DM(domain=sp.QQ)).to_list_flat()
         pairs = ((v.numerator, v.denominator) for v in native)
     else:
         pairs = ((v.p, v.q) for v in values)

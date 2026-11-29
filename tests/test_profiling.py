@@ -176,6 +176,32 @@ def test_comparison_excludes_profiler_overhead_and_does_not_invent_cpu_time():
     assert "cpu_speedup" not in compare(before, after)
 
 
+def test_backend_comparison_requires_explicit_opt_in_and_keeps_other_checks():
+    before = comparison_fixture()
+    after = deepcopy(before)
+    after["ground_types"] = "flint"
+    with pytest.raises(ValueError, match="ground_types"):
+        compare(before, after)
+    row = compare(before, after, allow_backend_change=True)
+    assert row["before_backend"] == "test" and row["after_backend"] == "flint"
+    after["tolerance"] = "1/1000"
+    with pytest.raises(ValueError, match="tolerance"):
+        compare(before, after, allow_backend_change=True)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_profile_total_distinguishes_optimizer_and_linear_solve(reverse):
+    from benchmarks.profile_solver import profile_stage_times
+    functions = [
+        {"file": r"C:\work\src\sdp_ipm\solver.py", "function": "solve", "cumulative_seconds": 10.},
+        {"file": "/work/src/sdp_ipm/_linalg.py", "function": "solve", "cumulative_seconds": .1},
+        {"file": "/work/src/sdp_ipm/solver.py", "function": "newton_step", "cumulative_seconds": 4.},
+    ]
+    if reverse:
+        functions.reverse()
+    assert profile_stage_times(functions) == {"solve": 10., "newton_step": 4.}
+
+
 @pytest.mark.parametrize("corruption", ["status", "solution", "iterations", "settings", "no_baseline"])
 def test_comparison_rejects_incomparable_or_uncertified_runs(corruption):
     before = comparison_fixture()

@@ -1,0 +1,3962 @@
+[
+  {
+    "variant": "after_gmp",
+    "case": "sqrt2",
+    "profile_seconds": 4.0794303,
+    "stage_percent": {
+      "Newton steps": 40.797537342407836,
+      "Continued fractions": 11.933131937564909,
+      "Other rounding work": 18.953168534341668,
+      "Other solver work": 28.316162185685585
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0307368",
+        "cumulative_seconds": "4.0794303"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.0274509",
+        "cumulative_seconds": "3.1594277"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "963",
+        "primitive_calls": "963",
+        "self_seconds": "0.0291934",
+        "cumulative_seconds": "1.9008892000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "963",
+        "primitive_calls": "963",
+        "self_seconds": "0.0541688",
+        "cumulative_seconds": "1.6643071"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.022225500000000002",
+        "cumulative_seconds": "1.2599851"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "5783",
+        "primitive_calls": "5783",
+        "self_seconds": "0.0213534",
+        "cumulative_seconds": "0.5001057"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.030085",
+        "cumulative_seconds": "0.4868038"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "2568",
+        "primitive_calls": "2568",
+        "self_seconds": "0.0119772",
+        "cumulative_seconds": "0.4815822"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "963",
+        "primitive_calls": "963",
+        "self_seconds": "0.0108783",
+        "cumulative_seconds": "0.40350070000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3853",
+        "primitive_calls": "3853",
+        "self_seconds": "0.0104934",
+        "cumulative_seconds": "0.3932759"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "642",
+        "primitive_calls": "642",
+        "self_seconds": "0.0255709",
+        "cumulative_seconds": "0.2694162"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "23",
+        "function": "native_format",
+        "calls": "5797",
+        "primitive_calls": "5797",
+        "self_seconds": "0.007565700000000001",
+        "cumulative_seconds": "0.2619291"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.0093285",
+        "cumulative_seconds": "0.23264720000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "965",
+        "primitive_calls": "965",
+        "self_seconds": "0.0034918",
+        "cumulative_seconds": "0.2259674"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "5137",
+        "primitive_calls": "5137",
+        "self_seconds": "0.0254448",
+        "cumulative_seconds": "0.2220395"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5778",
+        "primitive_calls": "5778",
+        "self_seconds": "0.1113298",
+        "cumulative_seconds": "0.21141900000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1285",
+        "primitive_calls": "1285",
+        "self_seconds": "0.0045713",
+        "cumulative_seconds": "0.19780550000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "127",
+        "function": "_reconstruct",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.0043103",
+        "cumulative_seconds": "0.1353484"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.0053083",
+        "cumulative_seconds": "0.1260579"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "46",
+        "function": "__init__",
+        "calls": "641",
+        "primitive_calls": "641",
+        "self_seconds": "0.0048967",
+        "cumulative_seconds": "0.12053340000000001"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "78",
+        "function": "__init__",
+        "calls": "25204",
+        "primitive_calls": "25204",
+        "self_seconds": "0.19066860000000002",
+        "cumulative_seconds": "0.3875775"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1484",
+        "function": "sdm_matmul",
+        "calls": "8669",
+        "primitive_calls": "8669",
+        "self_seconds": "0.18343410000000002",
+        "cumulative_seconds": "0.2130111"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.all>",
+        "calls": "71556",
+        "primitive_calls": "71532",
+        "self_seconds": "0.1455089",
+        "cumulative_seconds": "0.2713255"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "41868",
+        "primitive_calls": "41868",
+        "self_seconds": "0.1382885",
+        "cumulative_seconds": "0.2719091"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "47934",
+        "primitive_calls": "47831",
+        "self_seconds": "0.1246816",
+        "cumulative_seconds": "0.4561947"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5778",
+        "primitive_calls": "5778",
+        "self_seconds": "0.1113298",
+        "cumulative_seconds": "0.21141900000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "9632",
+        "primitive_calls": "9632",
+        "self_seconds": "0.0913104",
+        "cumulative_seconds": "0.181876"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "207959",
+        "primitive_calls": "207959",
+        "self_seconds": "0.0903187",
+        "cumulative_seconds": "0.0903888"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "225",
+        "function": "from_rep",
+        "calls": "30987",
+        "primitive_calls": "30987",
+        "self_seconds": "0.08054710000000001",
+        "cumulative_seconds": "0.121311"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1644",
+        "function": "_Rrel",
+        "calls": "8976",
+        "primitive_calls": "8976",
+        "self_seconds": "0.0736909",
+        "cumulative_seconds": "0.3357061"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "234",
+        "function": "from_list",
+        "calls": "8028",
+        "primitive_calls": "8028",
+        "self_seconds": "0.0707992",
+        "cumulative_seconds": "0.28023750000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1374",
+        "function": "_new",
+        "calls": "16968",
+        "primitive_calls": "16968",
+        "self_seconds": "0.0650207",
+        "cumulative_seconds": "0.2378682"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "765",
+        "function": "unify",
+        "calls": "12207",
+        "primitive_calls": "12207",
+        "self_seconds": "0.0641302",
+        "cumulative_seconds": "0.1657912"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1401",
+        "function": "binop_dict",
+        "calls": "3535",
+        "primitive_calls": "3535",
+        "self_seconds": "0.0638332",
+        "cumulative_seconds": "0.0823199"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "3542",
+        "primitive_calls": "3542",
+        "self_seconds": "0.063725",
+        "cumulative_seconds": "0.1118901"
+      }
+    ]
+  },
+  {
+    "variant": "after_gmp",
+    "case": "offcenter_trace",
+    "profile_seconds": 4.705439200000001,
+    "stage_percent": {
+      "Newton steps": 40.310564420851506,
+      "Continued fractions": 12.108045089606087,
+      "Other rounding work": 18.700972695598747,
+      "Other solver work": 28.880417793943657
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.030139100000000002",
+        "cumulative_seconds": "4.705439200000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.032008",
+        "cumulative_seconds": "3.6924062"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.024953200000000002",
+        "cumulative_seconds": "2.1814722"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.075592",
+        "cumulative_seconds": "1.8967891000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.0286012",
+        "cumulative_seconds": "1.4496996000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "796",
+        "primitive_calls": "796",
+        "self_seconds": "0.0395939",
+        "cumulative_seconds": "0.5697367"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "6299",
+        "primitive_calls": "6299",
+        "self_seconds": "0.0246514",
+        "cumulative_seconds": "0.5244155"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.0149551",
+        "cumulative_seconds": "0.42701750000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "2098",
+        "primitive_calls": "2098",
+        "self_seconds": "0.0105173",
+        "cumulative_seconds": "0.3838537"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3798",
+        "primitive_calls": "3798",
+        "self_seconds": "0.0131044",
+        "cumulative_seconds": "0.3809866"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "799",
+        "primitive_calls": "799",
+        "self_seconds": "0.028790800000000002",
+        "cumulative_seconds": "0.32073880000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.0123219",
+        "cumulative_seconds": "0.3065523"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1700",
+        "primitive_calls": "1700",
+        "self_seconds": "0.0084014",
+        "cumulative_seconds": "0.2812383"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "6900",
+        "primitive_calls": "6900",
+        "self_seconds": "0.0324939",
+        "cumulative_seconds": "0.2791284"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "7697",
+        "primitive_calls": "7697",
+        "self_seconds": "0.14162570000000002",
+        "cumulative_seconds": "0.27142350000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "23",
+        "function": "native_format",
+        "calls": "6312",
+        "primitive_calls": "6312",
+        "self_seconds": "0.0082754",
+        "cumulative_seconds": "0.2642493"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "127",
+        "function": "_reconstruct",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.0065306",
+        "cumulative_seconds": "0.1741587"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.0062236",
+        "cumulative_seconds": "0.16575990000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "46",
+        "function": "__init__",
+        "calls": "797",
+        "primitive_calls": "797",
+        "self_seconds": "0.006681100000000001",
+        "cumulative_seconds": "0.1371764"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "56",
+        "function": "solve",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.016632900000000003",
+        "cumulative_seconds": "0.11153740000000001"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "78",
+        "function": "__init__",
+        "calls": "32726",
+        "primitive_calls": "32726",
+        "self_seconds": "0.2220505",
+        "cumulative_seconds": "0.43274050000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1484",
+        "function": "sdm_matmul",
+        "calls": "11496",
+        "primitive_calls": "11496",
+        "self_seconds": "0.1801104",
+        "cumulative_seconds": "0.20494590000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "51237",
+        "primitive_calls": "51237",
+        "self_seconds": "0.1686468",
+        "cumulative_seconds": "0.333523"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.all>",
+        "calls": "89646",
+        "primitive_calls": "89634",
+        "self_seconds": "0.15904410000000002",
+        "cumulative_seconds": "0.2835867"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "57739",
+        "primitive_calls": "57632",
+        "self_seconds": "0.1479272",
+        "cumulative_seconds": "0.533692"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "7697",
+        "primitive_calls": "7697",
+        "self_seconds": "0.14162570000000002",
+        "cumulative_seconds": "0.27142350000000004"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "261664",
+        "primitive_calls": "261664",
+        "self_seconds": "0.11308750000000001",
+        "cumulative_seconds": "0.11317360000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "11084",
+        "primitive_calls": "11084",
+        "self_seconds": "0.11046560000000001",
+        "cumulative_seconds": "0.20746550000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "225",
+        "function": "from_rep",
+        "calls": "39025",
+        "primitive_calls": "39025",
+        "self_seconds": "0.0903525",
+        "cumulative_seconds": "0.13841730000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1644",
+        "function": "_Rrel",
+        "calls": "11423",
+        "primitive_calls": "11423",
+        "self_seconds": "0.0860482",
+        "cumulative_seconds": "0.42656910000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "234",
+        "function": "from_list",
+        "calls": "9090",
+        "primitive_calls": "9090",
+        "self_seconds": "0.08044620000000001",
+        "cumulative_seconds": "0.2840113"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "765",
+        "function": "unify",
+        "calls": "17397",
+        "primitive_calls": "17397",
+        "self_seconds": "0.07997130000000001",
+        "cumulative_seconds": "0.2166993"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.075592",
+        "cumulative_seconds": "1.8967891000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1401",
+        "function": "binop_dict",
+        "calls": "5898",
+        "primitive_calls": "5898",
+        "self_seconds": "0.0727102",
+        "cumulative_seconds": "0.09959000000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1374",
+        "function": "_new",
+        "calls": "19137",
+        "primitive_calls": "19137",
+        "self_seconds": "0.07158890000000001",
+        "cumulative_seconds": "0.2798578"
+      }
+    ]
+  },
+  {
+    "variant": "after_gmp",
+    "case": "dense_0",
+    "profile_seconds": 27.6962197,
+    "stage_percent": {
+      "Newton steps": 29.02041465247331,
+      "Continued fractions": 20.160364701324205,
+      "Other rounding work": 42.25111631389897,
+      "Other solver work": 8.568104332303506
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0356669",
+        "cumulative_seconds": "27.6962197"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "340",
+        "primitive_calls": "340",
+        "self_seconds": "0.046699000000000004",
+        "cumulative_seconds": "25.816077900000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "340",
+        "primitive_calls": "340",
+        "self_seconds": "0.05454030000000001",
+        "cumulative_seconds": "17.2856209"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "0.031336800000000005",
+        "cumulative_seconds": "8.4403737"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "0.08486300000000001",
+        "cumulative_seconds": "8.0375578"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "1700",
+        "primitive_calls": "1700",
+        "self_seconds": "0.2138594",
+        "cumulative_seconds": "5.5836589000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "99",
+        "function": "trace_product",
+        "calls": "1364",
+        "primitive_calls": "1364",
+        "self_seconds": "0.0190163",
+        "cumulative_seconds": "3.5333496"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "88",
+        "function": "frobenius",
+        "calls": "1055",
+        "primitive_calls": "1055",
+        "self_seconds": "0.0095405",
+        "cumulative_seconds": "1.8848083000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "109",
+        "function": "<genexpr>",
+        "calls": "13607",
+        "primitive_calls": "13607",
+        "self_seconds": "1.36071",
+        "cumulative_seconds": "1.36071"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "1705",
+        "primitive_calls": "1705",
+        "self_seconds": "0.0137985",
+        "cumulative_seconds": "1.3069693"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "0.0167035",
+        "cumulative_seconds": "1.1865212"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "340",
+        "primitive_calls": "340",
+        "self_seconds": "0.010999",
+        "cumulative_seconds": "1.0647575"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "1022",
+        "primitive_calls": "1022",
+        "self_seconds": "0.5845139",
+        "cumulative_seconds": "0.7245462"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "5120",
+        "primitive_calls": "5120",
+        "self_seconds": "0.0273981",
+        "cumulative_seconds": "0.6846473000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3070",
+        "primitive_calls": "3070",
+        "self_seconds": "0.009722600000000001",
+        "cumulative_seconds": "0.5099953"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "6138",
+        "primitive_calls": "6138",
+        "self_seconds": "0.2319344",
+        "cumulative_seconds": "0.42596710000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1365",
+        "primitive_calls": "1365",
+        "self_seconds": "0.0074529",
+        "cumulative_seconds": "0.4170241"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "5457",
+        "primitive_calls": "5457",
+        "self_seconds": "0.035943800000000005",
+        "cumulative_seconds": "0.4055404"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "23",
+        "function": "native_format",
+        "calls": "5136",
+        "primitive_calls": "5136",
+        "self_seconds": "0.0098438",
+        "cumulative_seconds": "0.3584104"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "686",
+        "primitive_calls": "686",
+        "self_seconds": "0.031138500000000003",
+        "cumulative_seconds": "0.3405445"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1484",
+        "function": "sdm_matmul",
+        "calls": "9209",
+        "primitive_calls": "9209",
+        "self_seconds": "7.706682000000001",
+        "cumulative_seconds": "7.8489966"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "3786",
+        "primitive_calls": "3786",
+        "self_seconds": "3.9737595000000003",
+        "cumulative_seconds": "5.519862900000001"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method gmpy2.gmpy2.gcd>",
+        "calls": "59733",
+        "primitive_calls": "59733",
+        "self_seconds": "2.3499032",
+        "cumulative_seconds": "2.3499032"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\dense.py",
+        "line": "107",
+        "function": "ddm_irref",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "2.2195848000000002",
+        "cumulative_seconds": "2.2235603"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "109",
+        "function": "<genexpr>",
+        "calls": "13607",
+        "primitive_calls": "13607",
+        "self_seconds": "1.36071",
+        "cumulative_seconds": "1.36071"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "178645",
+        "primitive_calls": "178500",
+        "self_seconds": "0.5925654",
+        "cumulative_seconds": "4.1194971"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "1022",
+        "primitive_calls": "1022",
+        "self_seconds": "0.5845139",
+        "cumulative_seconds": "0.7245462"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "165943",
+        "primitive_calls": "165943",
+        "self_seconds": "0.5638384000000001",
+        "cumulative_seconds": "1.2433768"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1374",
+        "function": "_new",
+        "calls": "88467",
+        "primitive_calls": "88467",
+        "self_seconds": "0.36897860000000005",
+        "cumulative_seconds": "3.2634215"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\intfunc.py",
+        "line": "162",
+        "function": "igcd",
+        "calls": "59733",
+        "primitive_calls": "59733",
+        "self_seconds": "0.278758",
+        "cumulative_seconds": "2.8702746"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "78",
+        "function": "__init__",
+        "calls": "26935",
+        "primitive_calls": "26935",
+        "self_seconds": "0.2760245",
+        "cumulative_seconds": "0.6185001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1644",
+        "function": "_Rrel",
+        "calls": "34343",
+        "primitive_calls": "34343",
+        "self_seconds": "0.2760242",
+        "cumulative_seconds": "1.3612418000000002"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "593313",
+        "primitive_calls": "593313",
+        "self_seconds": "0.25083900000000003",
+        "cumulative_seconds": "0.2509863"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.all>",
+        "calls": "75102",
+        "primitive_calls": "75090",
+        "self_seconds": "0.23631270000000001",
+        "cumulative_seconds": "0.43997220000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "6138",
+        "primitive_calls": "6138",
+        "self_seconds": "0.2319344",
+        "cumulative_seconds": "0.42596710000000004"
+      }
+    ]
+  },
+  {
+    "variant": "after_gmp",
+    "case": "rotated_sos_6",
+    "profile_seconds": 8.014066600000001,
+    "stage_percent": {
+      "Newton steps": 38.33102285423982,
+      "Continued fractions": 8.170683283315862,
+      "Other rounding work": 32.92418108928618,
+      "Other solver work": 20.57411277315814
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0323251",
+        "cumulative_seconds": "8.014066600000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.037731600000000004",
+        "cumulative_seconds": "6.7622911000000006"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.027001400000000002",
+        "cumulative_seconds": "3.4488747"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.031606",
+        "cumulative_seconds": "3.2933698000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.0676384",
+        "cumulative_seconds": "3.0718737000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "99",
+        "function": "trace_product",
+        "calls": "1312",
+        "primitive_calls": "1312",
+        "self_seconds": "0.0105226",
+        "cumulative_seconds": "0.9668595000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "2624",
+        "primitive_calls": "2624",
+        "self_seconds": "0.0159701",
+        "cumulative_seconds": "0.8061592000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "5909",
+        "primitive_calls": "5909",
+        "self_seconds": "0.0264056",
+        "cumulative_seconds": "0.7259571"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.0326713",
+        "cumulative_seconds": "0.654804"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.0140108",
+        "cumulative_seconds": "0.6372478"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3937",
+        "primitive_calls": "3937",
+        "self_seconds": "0.010258600000000001",
+        "cumulative_seconds": "0.6026369"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "88",
+        "function": "frobenius",
+        "calls": "1016",
+        "primitive_calls": "1016",
+        "self_seconds": "0.0086834",
+        "cumulative_seconds": "0.5316899"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "986",
+        "primitive_calls": "986",
+        "self_seconds": "0.005676400000000001",
+        "cumulative_seconds": "0.4169253"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5904",
+        "primitive_calls": "5904",
+        "self_seconds": "0.2105476",
+        "cumulative_seconds": "0.39666290000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "23",
+        "function": "native_format",
+        "calls": "5929",
+        "primitive_calls": "5929",
+        "self_seconds": "0.0094826",
+        "cumulative_seconds": "0.38876900000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "5249",
+        "primitive_calls": "5249",
+        "self_seconds": "0.027017000000000003",
+        "cumulative_seconds": "0.3779786"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "109",
+        "function": "<genexpr>",
+        "calls": "13120",
+        "primitive_calls": "13120",
+        "self_seconds": "0.3223259",
+        "cumulative_seconds": "0.3223259"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "656",
+        "primitive_calls": "656",
+        "self_seconds": "0.025584000000000003",
+        "cumulative_seconds": "0.2910372"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.0107147",
+        "cumulative_seconds": "0.2629496"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1313",
+        "primitive_calls": "1313",
+        "self_seconds": "0.0059389",
+        "cumulative_seconds": "0.2594937"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "3643",
+        "primitive_calls": "3643",
+        "self_seconds": "1.1539963",
+        "cumulative_seconds": "1.5553349"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1484",
+        "function": "sdm_matmul",
+        "calls": "8858",
+        "primitive_calls": "8858",
+        "self_seconds": "0.8855885",
+        "cumulative_seconds": "0.9548553000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\dense.py",
+        "line": "107",
+        "function": "ddm_irref",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.36849350000000003",
+        "cumulative_seconds": "0.37184860000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "109",
+        "function": "<genexpr>",
+        "calls": "13120",
+        "primitive_calls": "13120",
+        "self_seconds": "0.3223259",
+        "cumulative_seconds": "0.3223259"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method gmpy2.gmpy2.gcd>",
+        "calls": "11875",
+        "primitive_calls": "11875",
+        "self_seconds": "0.2581892",
+        "cumulative_seconds": "0.2581892"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "78",
+        "function": "__init__",
+        "calls": "25921",
+        "primitive_calls": "25921",
+        "self_seconds": "0.21139860000000002",
+        "cumulative_seconds": "0.5042972"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5904",
+        "primitive_calls": "5904",
+        "self_seconds": "0.2105476",
+        "cumulative_seconds": "0.39666290000000004"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.all>",
+        "calls": "73441",
+        "primitive_calls": "73381",
+        "self_seconds": "0.20610130000000002",
+        "cumulative_seconds": "0.40506060000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "54037",
+        "primitive_calls": "53934",
+        "self_seconds": "0.1713067",
+        "cumulative_seconds": "0.7732939000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "44351",
+        "primitive_calls": "44351",
+        "self_seconds": "0.1532443",
+        "cumulative_seconds": "0.32745470000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "9842",
+        "primitive_calls": "9842",
+        "self_seconds": "0.1265042",
+        "cumulative_seconds": "0.271299"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "223242",
+        "primitive_calls": "223242",
+        "self_seconds": "0.1085339",
+        "cumulative_seconds": "0.10866640000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "983",
+        "primitive_calls": "983",
+        "self_seconds": "0.1080127",
+        "cumulative_seconds": "0.2077313"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1401",
+        "function": "binop_dict",
+        "calls": "3618",
+        "primitive_calls": "3618",
+        "self_seconds": "0.10183790000000001",
+        "cumulative_seconds": "0.15996010000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "234",
+        "function": "from_list",
+        "calls": "8203",
+        "primitive_calls": "8203",
+        "self_seconds": "0.09370360000000001",
+        "cumulative_seconds": "0.4110497"
+      }
+    ]
+  },
+  {
+    "variant": "after_gmp",
+    "case": "quartic_n3_k0",
+    "profile_seconds": 15.3660163,
+    "stage_percent": {
+      "Newton steps": 45.06153556533713,
+      "Continued fractions": 10.46631845626768,
+      "Other rounding work": 15.986519550939171,
+      "Other solver work": 28.48562642745602
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.08330960000000001",
+        "cumulative_seconds": "15.3660163"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "560",
+        "primitive_calls": "560",
+        "self_seconds": "0.06259060000000001",
+        "cumulative_seconds": "12.4203997"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "1740",
+        "primitive_calls": "1740",
+        "self_seconds": "0.0652421",
+        "cumulative_seconds": "8.4315864"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "1740",
+        "primitive_calls": "1740",
+        "self_seconds": "0.1353028",
+        "cumulative_seconds": "6.924162900000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "560",
+        "primitive_calls": "560",
+        "self_seconds": "0.049523700000000004",
+        "cumulative_seconds": "4.0647474"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "4602",
+        "primitive_calls": "4602",
+        "self_seconds": "0.0326703",
+        "cumulative_seconds": "2.3020384000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "10331",
+        "primitive_calls": "10331",
+        "self_seconds": "0.057430800000000004",
+        "cumulative_seconds": "2.2998844000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "1740",
+        "primitive_calls": "1740",
+        "self_seconds": "0.039615700000000004",
+        "cumulative_seconds": "2.2123697"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "6904",
+        "primitive_calls": "6904",
+        "self_seconds": "0.019666000000000003",
+        "cumulative_seconds": "1.9411930000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "10383",
+        "primitive_calls": "10383",
+        "self_seconds": "0.9672745",
+        "cumulative_seconds": "1.7499711"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "3360",
+        "primitive_calls": "3360",
+        "self_seconds": "0.1354864",
+        "cumulative_seconds": "1.6082562"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "9262",
+        "primitive_calls": "9262",
+        "self_seconds": "0.05316920000000001",
+        "cumulative_seconds": "1.5739438000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "23",
+        "function": "native_format",
+        "calls": "10376",
+        "primitive_calls": "10376",
+        "self_seconds": "0.0190553",
+        "cumulative_seconds": "1.2367563000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "1742",
+        "primitive_calls": "1742",
+        "self_seconds": "0.0092431",
+        "cumulative_seconds": "1.0404934000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "2302",
+        "primitive_calls": "2302",
+        "self_seconds": "0.013496500000000002",
+        "cumulative_seconds": "0.7017558"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "1121",
+        "primitive_calls": "1121",
+        "self_seconds": "0.07722720000000001",
+        "cumulative_seconds": "0.564354"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "46",
+        "function": "__init__",
+        "calls": "1121",
+        "primitive_calls": "1121",
+        "self_seconds": "0.0111038",
+        "cumulative_seconds": "0.5464665000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "1127",
+        "primitive_calls": "1127",
+        "self_seconds": "0.0446247",
+        "cumulative_seconds": "0.48050400000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "560",
+        "primitive_calls": "560",
+        "self_seconds": "0.012464600000000001",
+        "cumulative_seconds": "0.47216090000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "560",
+        "primitive_calls": "560",
+        "self_seconds": "0.017315200000000003",
+        "cumulative_seconds": "0.44152980000000003"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1484",
+        "function": "sdm_matmul",
+        "calls": "21153",
+        "primitive_calls": "21153",
+        "self_seconds": "1.397126",
+        "cumulative_seconds": "1.6023234000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "10383",
+        "primitive_calls": "10383",
+        "self_seconds": "0.9672745",
+        "cumulative_seconds": "1.7499711"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.all>",
+        "calls": "139857",
+        "primitive_calls": "139677",
+        "self_seconds": "0.5855115000000001",
+        "cumulative_seconds": "1.2709729"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "28819",
+        "primitive_calls": "28819",
+        "self_seconds": "0.4531",
+        "cumulative_seconds": "0.6870183000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "136139",
+        "primitive_calls": "136139",
+        "self_seconds": "0.45048740000000004",
+        "cumulative_seconds": "0.8599965"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "78",
+        "function": "__init__",
+        "calls": "52159",
+        "primitive_calls": "52159",
+        "self_seconds": "0.4190046",
+        "cumulative_seconds": "1.1972769"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "160843",
+        "primitive_calls": "160736",
+        "self_seconds": "0.3228978",
+        "cumulative_seconds": "0.8804362"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "17060",
+        "primitive_calls": "17060",
+        "self_seconds": "0.31218310000000005",
+        "cumulative_seconds": "0.9532751"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "276",
+        "function": "<lambda>",
+        "calls": "223641",
+        "primitive_calls": "223641",
+        "self_seconds": "0.29946890000000004",
+        "cumulative_seconds": "0.29946890000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\dense.py",
+        "line": "107",
+        "function": "ddm_irref",
+        "calls": "1683",
+        "primitive_calls": "1683",
+        "self_seconds": "0.298616",
+        "cumulative_seconds": "0.3057886"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "234",
+        "function": "from_list",
+        "calls": "14256",
+        "primitive_calls": "14256",
+        "self_seconds": "0.2611191",
+        "cumulative_seconds": "1.3765467"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1401",
+        "function": "binop_dict",
+        "calls": "6330",
+        "primitive_calls": "6330",
+        "self_seconds": "0.2581465",
+        "cumulative_seconds": "0.35036720000000005"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "495159",
+        "primitive_calls": "495159",
+        "self_seconds": "0.24495640000000002",
+        "cumulative_seconds": "0.24523350000000002"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<method 'items' of 'dict' objects>",
+        "calls": "551775",
+        "primitive_calls": "551775",
+        "self_seconds": "0.2362313",
+        "cumulative_seconds": "0.2362313"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "85",
+        "function": "<genexpr>",
+        "calls": "502682",
+        "primitive_calls": "502682",
+        "self_seconds": "0.22991040000000001",
+        "cumulative_seconds": "0.22991040000000001"
+      }
+    ]
+  },
+  {
+    "variant": "after_gmp",
+    "case": "quartic_n5_k0",
+    "profile_seconds": 143.5092902,
+    "stage_percent": {
+      "Newton steps": 68.58661168404274,
+      "Continued fractions": 6.614322868415943,
+      "Other rounding work": 6.711500061478251,
+      "Other solver work": 18.087565386063073
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.3154285",
+        "cumulative_seconds": "143.5092902"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "780",
+        "primitive_calls": "780",
+        "self_seconds": "0.17006600000000002",
+        "cumulative_seconds": "126.4374837"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "0.5125027",
+        "cumulative_seconds": "108.5635041"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "0.9017369000000001",
+        "cumulative_seconds": "98.4281596"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "0.3488487",
+        "cumulative_seconds": "75.4627358"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "46",
+        "function": "__init__",
+        "calls": "1561",
+        "primitive_calls": "1561",
+        "self_seconds": "0.0332691",
+        "cumulative_seconds": "49.7006159"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "780",
+        "primitive_calls": "780",
+        "self_seconds": "0.1568653",
+        "cumulative_seconds": "19.123793900000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "1561",
+        "primitive_calls": "1561",
+        "self_seconds": "3.6119838000000004",
+        "cumulative_seconds": "15.1138106"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "14391",
+        "primitive_calls": "14391",
+        "self_seconds": "0.2801368",
+        "cumulative_seconds": "14.0074366"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "6412",
+        "primitive_calls": "6412",
+        "self_seconds": "0.0813459",
+        "cumulative_seconds": "12.5697603"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "14468",
+        "primitive_calls": "14468",
+        "self_seconds": "6.9603839",
+        "cumulative_seconds": "12.191534"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "9619",
+        "primitive_calls": "9619",
+        "self_seconds": "0.0604323",
+        "cumulative_seconds": "11.192666200000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "12907",
+        "primitive_calls": "12907",
+        "self_seconds": "0.138576",
+        "cumulative_seconds": "10.5264863"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "39000",
+        "primitive_calls": "39000",
+        "self_seconds": "0.9229058000000001",
+        "cumulative_seconds": "9.4921678"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "23",
+        "function": "native_format",
+        "calls": "14590",
+        "primitive_calls": "14590",
+        "self_seconds": "0.0441478",
+        "cumulative_seconds": "7.389188900000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "62",
+        "function": "__init__",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.044189700000000005",
+        "cumulative_seconds": "5.7686139"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "2427",
+        "primitive_calls": "2427",
+        "self_seconds": "0.0198117",
+        "cumulative_seconds": "5.206026700000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "133",
+        "function": "<genexpr>",
+        "calls": "2738515",
+        "primitive_calls": "2738515",
+        "self_seconds": "4.8239801",
+        "cumulative_seconds": "4.8239801"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "51",
+        "function": "inner",
+        "calls": "7521",
+        "primitive_calls": "7521",
+        "self_seconds": "0.1179395",
+        "cumulative_seconds": "3.6854713"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "56",
+        "function": "solve",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "2.4838813",
+        "cumulative_seconds": "3.6211555000000004"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\dense.py",
+        "line": "593",
+        "function": "ddm_ilu",
+        "calls": "1561",
+        "primitive_calls": "1561",
+        "self_seconds": "44.3440269",
+        "cumulative_seconds": "44.3453633"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "1484",
+        "function": "sdm_matmul",
+        "calls": "98152",
+        "primitive_calls": "98152",
+        "self_seconds": "10.5449053",
+        "cumulative_seconds": "11.7639163"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "14468",
+        "primitive_calls": "14468",
+        "self_seconds": "6.9603839",
+        "cumulative_seconds": "12.191534"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "133",
+        "function": "<genexpr>",
+        "calls": "2738515",
+        "primitive_calls": "2738515",
+        "self_seconds": "4.8239801",
+        "cumulative_seconds": "4.8239801"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "2004746",
+        "primitive_calls": "2004746",
+        "self_seconds": "4.5263532",
+        "cumulative_seconds": "9.9208092"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "276",
+        "function": "<lambda>",
+        "calls": "1920750",
+        "primitive_calls": "1920750",
+        "self_seconds": "3.9293144000000004",
+        "cumulative_seconds": "3.9293144000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "1561",
+        "primitive_calls": "1561",
+        "self_seconds": "3.6119838000000004",
+        "cumulative_seconds": "15.1138106"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.all>",
+        "calls": "425432",
+        "primitive_calls": "424592",
+        "self_seconds": "3.2539514",
+        "cumulative_seconds": "7.440063800000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "56",
+        "function": "solve",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "2.4838813",
+        "cumulative_seconds": "3.6211555000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "890756",
+        "primitive_calls": "890756",
+        "self_seconds": "2.3824502",
+        "cumulative_seconds": "4.415568"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\dense.py",
+        "line": "107",
+        "function": "ddm_irref",
+        "calls": "2343",
+        "primitive_calls": "2343",
+        "self_seconds": "2.2572041",
+        "cumulative_seconds": "2.2786555"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<method 'items' of 'dict' objects>",
+        "calls": "5270052",
+        "primitive_calls": "5270052",
+        "self_seconds": "1.9616330000000002",
+        "cumulative_seconds": "1.9616330000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\sdm.py",
+        "line": "78",
+        "function": "__init__",
+        "calls": "188279",
+        "primitive_calls": "188279",
+        "self_seconds": "1.6154368000000001",
+        "cumulative_seconds": "5.6594967"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<method 'bit_length' of 'int' objects>",
+        "calls": "4675852",
+        "primitive_calls": "4675852",
+        "self_seconds": "1.5910249",
+        "cumulative_seconds": "1.5910249"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.max>",
+        "calls": "4685968",
+        "primitive_calls": "4685968",
+        "self_seconds": "1.4785987",
+        "cumulative_seconds": "1.4785987"
+      }
+    ]
+  },
+  {
+    "variant": "after_flint",
+    "case": "sqrt2",
+    "profile_seconds": 6.398396900000001,
+    "stage_percent": {
+      "Newton steps": 33.18383546978775,
+      "Continued fractions": 13.647641958566215,
+      "Other rounding work": 20.914219935309113,
+      "Other solver work": 32.254302636336924
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0328759",
+        "cumulative_seconds": "6.398396900000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.0527904",
+        "cumulative_seconds": "4.939167"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "963",
+        "primitive_calls": "963",
+        "self_seconds": "0.0409083",
+        "cumulative_seconds": "2.6341467"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.059623",
+        "cumulative_seconds": "2.2114051000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "963",
+        "primitive_calls": "963",
+        "self_seconds": "0.1445351",
+        "cumulative_seconds": "2.1232335"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.047721",
+        "cumulative_seconds": "0.8732303"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "5461",
+        "primitive_calls": "5461",
+        "self_seconds": "0.028512500000000003",
+        "cumulative_seconds": "0.6933515"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "2568",
+        "primitive_calls": "2568",
+        "self_seconds": "0.018276900000000002",
+        "cumulative_seconds": "0.6440101"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3853",
+        "primitive_calls": "3853",
+        "self_seconds": "0.02087",
+        "cumulative_seconds": "0.5630089"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "5137",
+        "primitive_calls": "5137",
+        "self_seconds": "0.093088",
+        "cumulative_seconds": "0.49491050000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "642",
+        "primitive_calls": "642",
+        "self_seconds": "0.069342",
+        "cumulative_seconds": "0.4447241"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5778",
+        "primitive_calls": "5778",
+        "self_seconds": "0.2868064",
+        "cumulative_seconds": "0.42191920000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "963",
+        "primitive_calls": "963",
+        "self_seconds": "0.013922400000000001",
+        "cumulative_seconds": "0.3630858"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.013174400000000001",
+        "cumulative_seconds": "0.36166370000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "99",
+        "function": "trace_product",
+        "calls": "1284",
+        "primitive_calls": "1284",
+        "self_seconds": "0.0516898",
+        "cumulative_seconds": "0.28811400000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1285",
+        "primitive_calls": "1285",
+        "self_seconds": "0.010879400000000001",
+        "cumulative_seconds": "0.2788444"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "641",
+        "primitive_calls": "641",
+        "self_seconds": "0.012845200000000001",
+        "cumulative_seconds": "0.2606525"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "965",
+        "primitive_calls": "965",
+        "self_seconds": "0.0040269",
+        "cumulative_seconds": "0.2561506"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "88",
+        "function": "frobenius",
+        "calls": "971",
+        "primitive_calls": "971",
+        "self_seconds": "0.0094226",
+        "cumulative_seconds": "0.2489539"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "320",
+        "primitive_calls": "320",
+        "self_seconds": "0.009224900000000001",
+        "cumulative_seconds": "0.21110140000000002"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5778",
+        "primitive_calls": "5778",
+        "self_seconds": "0.2868064",
+        "cumulative_seconds": "0.42191920000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "41866",
+        "primitive_calls": "41866",
+        "self_seconds": "0.24952980000000002",
+        "cumulative_seconds": "0.5019221"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "400451",
+        "primitive_calls": "400451",
+        "self_seconds": "0.22668400000000002",
+        "cumulative_seconds": "0.22678700000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "423",
+        "function": "matmul",
+        "calls": "9310",
+        "primitive_calls": "9310",
+        "self_seconds": "0.2093645",
+        "cumulative_seconds": "0.35682440000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "47933",
+        "primitive_calls": "47831",
+        "self_seconds": "0.1913658",
+        "cumulative_seconds": "0.7899765000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "137",
+        "function": "_check",
+        "calls": "24731",
+        "primitive_calls": "24731",
+        "self_seconds": "0.1838594",
+        "cumulative_seconds": "0.33456440000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "963",
+        "primitive_calls": "963",
+        "self_seconds": "0.1445351",
+        "cumulative_seconds": "2.1232335"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "8365",
+        "primitive_calls": "8365",
+        "self_seconds": "0.14329160000000002",
+        "cumulative_seconds": "0.283855"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\intfunc.py",
+        "line": "162",
+        "function": "igcd",
+        "calls": "10597",
+        "primitive_calls": "10597",
+        "self_seconds": "0.13645000000000002",
+        "cumulative_seconds": "0.3795679"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method _functools.reduce>",
+        "calls": "10604",
+        "primitive_calls": "10604",
+        "self_seconds": "0.1271536",
+        "cumulative_seconds": "0.12722840000000002"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "2901",
+        "primitive_calls": "2901",
+        "self_seconds": "0.1169023",
+        "cumulative_seconds": "0.29463340000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "225",
+        "function": "from_rep",
+        "calls": "26501",
+        "primitive_calls": "26501",
+        "self_seconds": "0.1149406",
+        "cumulative_seconds": "0.15641780000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "96",
+        "function": "<genexpr>",
+        "calls": "3543",
+        "primitive_calls": "3543",
+        "self_seconds": "0.11161610000000001",
+        "cumulative_seconds": "0.11161610000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "765",
+        "function": "unify",
+        "calls": "12848",
+        "primitive_calls": "12848",
+        "self_seconds": "0.1074316",
+        "cumulative_seconds": "0.2466915"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1644",
+        "function": "_Rrel",
+        "calls": "8976",
+        "primitive_calls": "8976",
+        "self_seconds": "0.1072811",
+        "cumulative_seconds": "0.6011366"
+      }
+    ]
+  },
+  {
+    "variant": "after_flint",
+    "case": "offcenter_trace",
+    "profile_seconds": 7.059529100000001,
+    "stage_percent": {
+      "Newton steps": 35.98771340145053,
+      "Continued fractions": 12.96767655508354,
+      "Other rounding work": 19.027852721791312,
+      "Other solver work": 32.01675732167462
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0425972",
+        "cumulative_seconds": "7.059529100000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.055936700000000006",
+        "cumulative_seconds": "5.391276"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.0440697",
+        "cumulative_seconds": "2.9571279"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.1103582",
+        "cumulative_seconds": "2.5405631"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.045394300000000005",
+        "cumulative_seconds": "2.2587337"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "796",
+        "primitive_calls": "796",
+        "self_seconds": "0.083564",
+        "cumulative_seconds": "0.9154569"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "5796",
+        "primitive_calls": "5796",
+        "self_seconds": "0.039621500000000004",
+        "cumulative_seconds": "0.8263568"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3798",
+        "primitive_calls": "3798",
+        "self_seconds": "0.0116688",
+        "cumulative_seconds": "0.6075812"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "2098",
+        "primitive_calls": "2098",
+        "self_seconds": "0.022697000000000002",
+        "cumulative_seconds": "0.5936045000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.0210908",
+        "cumulative_seconds": "0.5285509"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "799",
+        "primitive_calls": "799",
+        "self_seconds": "0.0730761",
+        "cumulative_seconds": "0.5094756"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "1300",
+        "primitive_calls": "1300",
+        "self_seconds": "0.0240145",
+        "cumulative_seconds": "0.48990880000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "6900",
+        "primitive_calls": "6900",
+        "self_seconds": "0.06052540000000001",
+        "cumulative_seconds": "0.41963550000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "7697",
+        "primitive_calls": "7697",
+        "self_seconds": "0.2151557",
+        "cumulative_seconds": "0.38683870000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1700",
+        "primitive_calls": "1700",
+        "self_seconds": "0.010357700000000001",
+        "cumulative_seconds": "0.37912660000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "797",
+        "primitive_calls": "797",
+        "self_seconds": "0.023556",
+        "cumulative_seconds": "0.33755250000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "99",
+        "function": "trace_product",
+        "calls": "1699",
+        "primitive_calls": "1699",
+        "self_seconds": "0.023322700000000002",
+        "cumulative_seconds": "0.25229630000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.0119298",
+        "cumulative_seconds": "0.24396610000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "127",
+        "function": "_reconstruct",
+        "calls": "398",
+        "primitive_calls": "398",
+        "self_seconds": "0.00781",
+        "cumulative_seconds": "0.2428865"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "1196",
+        "primitive_calls": "1196",
+        "self_seconds": "0.0825796",
+        "cumulative_seconds": "0.15889740000000002"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "507354",
+        "primitive_calls": "507354",
+        "self_seconds": "0.2807922",
+        "cumulative_seconds": "0.28088620000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "51251",
+        "primitive_calls": "51251",
+        "self_seconds": "0.2480484",
+        "cumulative_seconds": "0.5347431"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "57746",
+        "primitive_calls": "57632",
+        "self_seconds": "0.2435479",
+        "cumulative_seconds": "0.947605"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "423",
+        "function": "matmul",
+        "calls": "12293",
+        "primitive_calls": "12293",
+        "self_seconds": "0.23642300000000002",
+        "cumulative_seconds": "0.4155591"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "7697",
+        "primitive_calls": "7697",
+        "self_seconds": "0.2151557",
+        "cumulative_seconds": "0.38683870000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "9299",
+        "primitive_calls": "9299",
+        "self_seconds": "0.2100178",
+        "cumulative_seconds": "0.34181740000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "137",
+        "function": "_check",
+        "calls": "32178",
+        "primitive_calls": "32178",
+        "self_seconds": "0.2079139",
+        "cumulative_seconds": "0.40680140000000004"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method _functools.reduce>",
+        "calls": "12097",
+        "primitive_calls": "12097",
+        "self_seconds": "0.17008420000000002",
+        "cumulative_seconds": "0.1701617"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1644",
+        "function": "_Rrel",
+        "calls": "11423",
+        "primitive_calls": "11423",
+        "self_seconds": "0.16490010000000002",
+        "cumulative_seconds": "0.7155165"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "225",
+        "function": "from_rep",
+        "calls": "34541",
+        "primitive_calls": "34541",
+        "self_seconds": "0.14849610000000002",
+        "cumulative_seconds": "0.2018715"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "765",
+        "function": "unify",
+        "calls": "18194",
+        "primitive_calls": "18194",
+        "self_seconds": "0.14783500000000002",
+        "cumulative_seconds": "0.3706102"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1374",
+        "function": "_new",
+        "calls": "19137",
+        "primitive_calls": "19137",
+        "self_seconds": "0.12738470000000002",
+        "cumulative_seconds": "0.5287795000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "123",
+        "function": "_new",
+        "calls": "32178",
+        "primitive_calls": "32178",
+        "self_seconds": "0.1194056",
+        "cumulative_seconds": "0.5574557"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "109",
+        "function": "__new__",
+        "calls": "6018",
+        "primitive_calls": "6018",
+        "self_seconds": "0.11578060000000001",
+        "cumulative_seconds": "0.260338"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.getattr>",
+        "calls": "91765",
+        "primitive_calls": "91765",
+        "self_seconds": "0.112517",
+        "cumulative_seconds": "0.11995"
+      }
+    ]
+  },
+  {
+    "variant": "after_flint",
+    "case": "dense_0",
+    "profile_seconds": 20.277573,
+    "stage_percent": {
+      "Newton steps": 18.83282728164756,
+      "Continued fractions": 28.251383930414157,
+      "Other rounding work": 41.28976529883532,
+      "Other solver work": 11.626023489102954
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0329064",
+        "cumulative_seconds": "20.277573"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "340",
+        "primitive_calls": "340",
+        "self_seconds": "0.054334400000000005",
+        "cumulative_seconds": "18.9124836"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "340",
+        "primitive_calls": "340",
+        "self_seconds": "0.0673195",
+        "cumulative_seconds": "14.1012573"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "1700",
+        "primitive_calls": "1700",
+        "self_seconds": "0.2059301",
+        "cumulative_seconds": "5.728695"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "0.033768",
+        "cumulative_seconds": "4.2656241"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "0.0872449",
+        "cumulative_seconds": "3.8188403"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "99",
+        "function": "trace_product",
+        "calls": "1364",
+        "primitive_calls": "1364",
+        "self_seconds": "0.0196744",
+        "cumulative_seconds": "3.5355581000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "88",
+        "function": "frobenius",
+        "calls": "1055",
+        "primitive_calls": "1055",
+        "self_seconds": "0.0110925",
+        "cumulative_seconds": "1.9365435000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "109",
+        "function": "<genexpr>",
+        "calls": "13607",
+        "primitive_calls": "13607",
+        "self_seconds": "1.2985668000000001",
+        "cumulative_seconds": "1.2985668000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "1022",
+        "primitive_calls": "1022",
+        "self_seconds": "0.5432263",
+        "cumulative_seconds": "0.6249170000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "0.0173092",
+        "cumulative_seconds": "0.5695293"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "4778",
+        "primitive_calls": "4778",
+        "self_seconds": "0.025327000000000002",
+        "cumulative_seconds": "0.5607707000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "1705",
+        "primitive_calls": "1705",
+        "self_seconds": "0.0126043",
+        "cumulative_seconds": "0.5262558"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "340",
+        "primitive_calls": "340",
+        "self_seconds": "0.0105631",
+        "cumulative_seconds": "0.5202436"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "6138",
+        "primitive_calls": "6138",
+        "self_seconds": "0.3004662",
+        "cumulative_seconds": "0.4862674"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "5457",
+        "primitive_calls": "5457",
+        "self_seconds": "0.035111800000000006",
+        "cumulative_seconds": "0.45443910000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3070",
+        "primitive_calls": "3070",
+        "self_seconds": "0.012584900000000001",
+        "cumulative_seconds": "0.4131323"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1365",
+        "primitive_calls": "1365",
+        "self_seconds": "0.0074951",
+        "cumulative_seconds": "0.354017"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "686",
+        "primitive_calls": "686",
+        "self_seconds": "0.0286664",
+        "cumulative_seconds": "0.33092350000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "340",
+        "primitive_calls": "340",
+        "self_seconds": "0.0110507",
+        "cumulative_seconds": "0.26061090000000003"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "3105",
+        "primitive_calls": "3105",
+        "self_seconds": "3.7661204",
+        "cumulative_seconds": "5.2150672"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "423",
+        "function": "matmul",
+        "calls": "9890",
+        "primitive_calls": "9890",
+        "self_seconds": "2.5607252000000003",
+        "cumulative_seconds": "2.7207041000000003"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method _functools.reduce>",
+        "calls": "59741",
+        "primitive_calls": "59741",
+        "self_seconds": "2.4711755",
+        "cumulative_seconds": "2.4712516"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "109",
+        "function": "<genexpr>",
+        "calls": "13607",
+        "primitive_calls": "13607",
+        "self_seconds": "1.2985668000000001",
+        "cumulative_seconds": "1.2985668000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "619",
+        "function": "inv",
+        "calls": "1023",
+        "primitive_calls": "1023",
+        "self_seconds": "0.9593578",
+        "cumulative_seconds": "0.9906916000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "178643",
+        "primitive_calls": "178500",
+        "self_seconds": "0.5790816000000001",
+        "cumulative_seconds": "4.226425900000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "165939",
+        "primitive_calls": "165939",
+        "self_seconds": "0.5441219",
+        "cumulative_seconds": "1.2082909000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "1022",
+        "primitive_calls": "1022",
+        "self_seconds": "0.5432263",
+        "cumulative_seconds": "0.6249170000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1374",
+        "function": "_new",
+        "calls": "88467",
+        "primitive_calls": "88467",
+        "self_seconds": "0.3604271",
+        "cumulative_seconds": "3.3836363"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\intfunc.py",
+        "line": "162",
+        "function": "igcd",
+        "calls": "59733",
+        "primitive_calls": "59733",
+        "self_seconds": "0.30436850000000004",
+        "cumulative_seconds": "3.1404328"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "6138",
+        "primitive_calls": "6138",
+        "self_seconds": "0.3004662",
+        "cumulative_seconds": "0.4862674"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "793748",
+        "primitive_calls": "793748",
+        "self_seconds": "0.29778160000000004",
+        "cumulative_seconds": "0.29793580000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1644",
+        "function": "_Rrel",
+        "calls": "34343",
+        "primitive_calls": "34343",
+        "self_seconds": "0.2699752",
+        "cumulative_seconds": "1.3181657"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\basic.py",
+        "line": "288",
+        "function": "__new__",
+        "calls": "168048",
+        "primitive_calls": "168048",
+        "self_seconds": "0.2098884",
+        "cumulative_seconds": "0.33074370000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "1700",
+        "primitive_calls": "1700",
+        "self_seconds": "0.2059301",
+        "cumulative_seconds": "5.728695"
+      }
+    ]
+  },
+  {
+    "variant": "after_flint",
+    "case": "rotated_sos_6",
+    "profile_seconds": 10.3419167,
+    "stage_percent": {
+      "Newton steps": 31.52068416872861,
+      "Continued fractions": 9.006550981018828,
+      "Other rounding work": 34.93601529395417,
+      "Other solver work": 24.53674955629839
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0409218",
+        "cumulative_seconds": "10.3419167"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.052995200000000006",
+        "cumulative_seconds": "8.5664461"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.0628969",
+        "cumulative_seconds": "4.5445036000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.0446184",
+        "cumulative_seconds": "3.8537440000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.1094205",
+        "cumulative_seconds": "3.2598429"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "99",
+        "function": "trace_product",
+        "calls": "1312",
+        "primitive_calls": "1312",
+        "self_seconds": "0.029431400000000003",
+        "cumulative_seconds": "1.1248219000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "5580",
+        "primitive_calls": "5580",
+        "self_seconds": "0.0456212",
+        "cumulative_seconds": "0.9803054000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "2624",
+        "primitive_calls": "2624",
+        "self_seconds": "0.0361456",
+        "cumulative_seconds": "0.9396671000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.0523894",
+        "cumulative_seconds": "0.9314500000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "88",
+        "function": "frobenius",
+        "calls": "1016",
+        "primitive_calls": "1016",
+        "self_seconds": "0.0142482",
+        "cumulative_seconds": "0.8586947"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "3937",
+        "primitive_calls": "3937",
+        "self_seconds": "0.0179986",
+        "cumulative_seconds": "0.7800567"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.0241232",
+        "cumulative_seconds": "0.6066926"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5904",
+        "primitive_calls": "5904",
+        "self_seconds": "0.35198820000000003",
+        "cumulative_seconds": "0.6033667"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "5249",
+        "primitive_calls": "5249",
+        "self_seconds": "0.038626100000000003",
+        "cumulative_seconds": "0.5881435"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "986",
+        "primitive_calls": "986",
+        "self_seconds": "0.004955",
+        "cumulative_seconds": "0.4094396"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.0257602",
+        "cumulative_seconds": "0.4026041"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "656",
+        "primitive_calls": "656",
+        "self_seconds": "0.043094600000000004",
+        "cumulative_seconds": "0.3843434"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "1313",
+        "primitive_calls": "1313",
+        "self_seconds": "0.0210058",
+        "cumulative_seconds": "0.3827052"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "655",
+        "primitive_calls": "655",
+        "self_seconds": "0.0209598",
+        "cumulative_seconds": "0.3729327"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "120",
+        "function": "_coordinates",
+        "calls": "327",
+        "primitive_calls": "327",
+        "self_seconds": "0.013044",
+        "cumulative_seconds": "0.30881040000000004"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "2988",
+        "primitive_calls": "2988",
+        "self_seconds": "1.3882524",
+        "cumulative_seconds": "1.6523785000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "423",
+        "function": "matmul",
+        "calls": "9513",
+        "primitive_calls": "9513",
+        "self_seconds": "1.1500748",
+        "cumulative_seconds": "1.3720226"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method _functools.reduce>",
+        "calls": "11881",
+        "primitive_calls": "11881",
+        "self_seconds": "0.40266100000000005",
+        "cumulative_seconds": "0.4027232"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "619",
+        "function": "inv",
+        "calls": "984",
+        "primitive_calls": "984",
+        "self_seconds": "0.3622657",
+        "cumulative_seconds": "0.4186128"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "5904",
+        "primitive_calls": "5904",
+        "self_seconds": "0.35198820000000003",
+        "cumulative_seconds": "0.6033667"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "54038",
+        "primitive_calls": "53934",
+        "self_seconds": "0.2743008",
+        "cumulative_seconds": "1.2304926"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "8553",
+        "primitive_calls": "8553",
+        "self_seconds": "0.24548530000000002",
+        "cumulative_seconds": "0.4423493"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "420022",
+        "primitive_calls": "420022",
+        "self_seconds": "0.24029720000000002",
+        "cumulative_seconds": "0.2404329"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "137",
+        "function": "_check",
+        "calls": "25276",
+        "primitive_calls": "25276",
+        "self_seconds": "0.22930750000000003",
+        "cumulative_seconds": "0.41246150000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "44353",
+        "primitive_calls": "44353",
+        "self_seconds": "0.21627500000000002",
+        "cumulative_seconds": "0.45028670000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "109",
+        "function": "<genexpr>",
+        "calls": "13120",
+        "primitive_calls": "13120",
+        "self_seconds": "0.1742697",
+        "cumulative_seconds": "0.1742697"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "983",
+        "primitive_calls": "983",
+        "self_seconds": "0.16090880000000002",
+        "cumulative_seconds": "0.24539670000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "225",
+        "function": "from_rep",
+        "calls": "27252",
+        "primitive_calls": "27252",
+        "self_seconds": "0.1508944",
+        "cumulative_seconds": "0.19366470000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\domains\\rationalfield.py",
+        "line": "64",
+        "function": "to_sympy",
+        "calls": "8535",
+        "primitive_calls": "8535",
+        "self_seconds": "0.1407354",
+        "cumulative_seconds": "0.7516546000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\domainmatrix.py",
+        "line": "765",
+        "function": "unify",
+        "calls": "13134",
+        "primitive_calls": "13134",
+        "self_seconds": "0.13087890000000002",
+        "cumulative_seconds": "0.2978816"
+      }
+    ]
+  },
+  {
+    "variant": "after_flint",
+    "case": "quartic_n3_k0",
+    "profile_seconds": 18.5997586,
+    "stage_percent": {
+      "Newton steps": 35.61864238388556,
+      "Continued fractions": 10.958297060909167,
+      "Other rounding work": 15.784697872369161,
+      "Other solver work": 37.63836268283611
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0750943",
+        "cumulative_seconds": "18.5997586"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "560",
+        "primitive_calls": "560",
+        "self_seconds": "0.1120849",
+        "cumulative_seconds": "14.2988069"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "1740",
+        "primitive_calls": "1740",
+        "self_seconds": "0.11171130000000001",
+        "cumulative_seconds": "8.9806995"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "1740",
+        "primitive_calls": "1740",
+        "self_seconds": "0.228054",
+        "cumulative_seconds": "6.6249815000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "560",
+        "primitive_calls": "560",
+        "self_seconds": "0.1265937",
+        "cumulative_seconds": "4.9741325000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "10383",
+        "primitive_calls": "10383",
+        "self_seconds": "1.5371325",
+        "cumulative_seconds": "2.7166061000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "9712",
+        "primitive_calls": "9712",
+        "self_seconds": "0.0837563",
+        "cumulative_seconds": "2.5325515000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "9262",
+        "primitive_calls": "9262",
+        "self_seconds": "0.087205",
+        "cumulative_seconds": "2.4825397000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "1740",
+        "primitive_calls": "1740",
+        "self_seconds": "0.046943700000000005",
+        "cumulative_seconds": "2.1535449"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "4602",
+        "primitive_calls": "4602",
+        "self_seconds": "0.034051200000000004",
+        "cumulative_seconds": "2.0704754000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "3360",
+        "primitive_calls": "3360",
+        "self_seconds": "0.2046976",
+        "cumulative_seconds": "2.0382168000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "6904",
+        "primitive_calls": "6904",
+        "self_seconds": "0.0325447",
+        "cumulative_seconds": "1.9510738"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "1121",
+        "primitive_calls": "1121",
+        "self_seconds": "0.1549866",
+        "cumulative_seconds": "1.3173184"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "1742",
+        "primitive_calls": "1742",
+        "self_seconds": "0.0092762",
+        "cumulative_seconds": "0.9380635"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "99",
+        "function": "trace_product",
+        "calls": "2301",
+        "primitive_calls": "2301",
+        "self_seconds": "0.040887700000000006",
+        "cumulative_seconds": "0.8584748000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "62",
+        "function": "__init__",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.0037110000000000003",
+        "cumulative_seconds": "0.7706365000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "2302",
+        "primitive_calls": "2302",
+        "self_seconds": "0.0201812",
+        "cumulative_seconds": "0.7308074"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "213",
+        "function": "update_parameter",
+        "calls": "560",
+        "primitive_calls": "560",
+        "self_seconds": "0.0925567",
+        "cumulative_seconds": "0.6749711"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "103",
+        "function": "sqrt_upper",
+        "calls": "1127",
+        "primitive_calls": "1127",
+        "self_seconds": "0.0536287",
+        "cumulative_seconds": "0.6656826"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "51",
+        "function": "inner",
+        "calls": "283",
+        "primitive_calls": "283",
+        "self_seconds": "0.0197481",
+        "cumulative_seconds": "0.5365262000000001"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "10383",
+        "primitive_calls": "10383",
+        "self_seconds": "1.5371325",
+        "cumulative_seconds": "2.7166061000000004"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "423",
+        "function": "matmul",
+        "calls": "22274",
+        "primitive_calls": "22274",
+        "self_seconds": "1.0475867",
+        "cumulative_seconds": "1.4481229"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "136141",
+        "primitive_calls": "136141",
+        "self_seconds": "0.6676567",
+        "cumulative_seconds": "1.2467863000000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "14693",
+        "primitive_calls": "14693",
+        "self_seconds": "0.5866721",
+        "cumulative_seconds": "1.5118922000000001"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "5278",
+        "primitive_calls": "5278",
+        "self_seconds": "0.5012373",
+        "cumulative_seconds": "0.6696778"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "137",
+        "function": "_check",
+        "calls": "55250",
+        "primitive_calls": "55250",
+        "self_seconds": "0.4783008",
+        "cumulative_seconds": "0.8020288000000001"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "916387",
+        "primitive_calls": "916387",
+        "self_seconds": "0.4688177",
+        "cumulative_seconds": "0.4691176"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\cache.py",
+        "line": "69",
+        "function": "wrapper",
+        "calls": "160844",
+        "primitive_calls": "160736",
+        "self_seconds": "0.46532540000000006",
+        "cumulative_seconds": "1.2329367"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "109",
+        "function": "__new__",
+        "calls": "9816",
+        "primitive_calls": "9816",
+        "self_seconds": "0.3663323",
+        "cumulative_seconds": "0.6788895"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "259",
+        "function": "to_list_flat",
+        "calls": "29595",
+        "primitive_calls": "29595",
+        "self_seconds": "0.3644046",
+        "cumulative_seconds": "0.3644046"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "619",
+        "function": "inv",
+        "calls": "1683",
+        "primitive_calls": "1683",
+        "self_seconds": "0.3099584",
+        "cumulative_seconds": "0.352128"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "152",
+        "function": "<genexpr>",
+        "calls": "283230",
+        "primitive_calls": "283230",
+        "self_seconds": "0.3082047",
+        "cumulative_seconds": "0.3082047"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\numbers.py",
+        "line": "1644",
+        "function": "_Rrel",
+        "calls": "29805",
+        "primitive_calls": "29805",
+        "self_seconds": "0.2936606",
+        "cumulative_seconds": "1.3543589"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "1682",
+        "primitive_calls": "1682",
+        "self_seconds": "0.2782701",
+        "cumulative_seconds": "0.4592086"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<method 'bit_length' of 'int' objects>",
+        "calls": "555368",
+        "primitive_calls": "555368",
+        "self_seconds": "0.2703028",
+        "cumulative_seconds": "0.2703028"
+      }
+    ]
+  },
+  {
+    "variant": "after_flint",
+    "case": "quartic_n5_k0",
+    "profile_seconds": 100.2293451,
+    "stage_percent": {
+      "Newton steps": 55.01328941637473,
+      "Continued fractions": 9.287614311669287,
+      "Other rounding work": 9.511958489290777,
+      "Other solver work": 26.187137782665207
+    },
+    "own_functions_by_cumulative": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "237",
+        "function": "solve",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.12110030000000001",
+        "cumulative_seconds": "100.2293451"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "303",
+        "function": "iteration",
+        "calls": "780",
+        "primitive_calls": "780",
+        "self_seconds": "0.1738344",
+        "cumulative_seconds": "84.39722830000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "272",
+        "function": "step",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "0.17516330000000002",
+        "cumulative_seconds": "65.35358550000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "136",
+        "function": "newton_step",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "0.4744414",
+        "cumulative_seconds": "55.1394597"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "121",
+        "function": "prepare",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "0.331919",
+        "cumulative_seconds": "37.9563652"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "1561",
+        "primitive_calls": "1561",
+        "self_seconds": "3.3552882000000004",
+        "cumulative_seconds": "30.0299055"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "182",
+        "function": "round_iterate",
+        "calls": "780",
+        "primitive_calls": "780",
+        "self_seconds": "0.1540457",
+        "cumulative_seconds": "18.8426887"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "29",
+        "function": "from_flat",
+        "calls": "13527",
+        "primitive_calls": "13527",
+        "self_seconds": "0.436572",
+        "cumulative_seconds": "14.982070700000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "14468",
+        "primitive_calls": "14468",
+        "self_seconds": "7.1161231",
+        "cumulative_seconds": "12.711222600000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\solver.py",
+        "line": "263",
+        "function": "observe",
+        "calls": "12907",
+        "primitive_calls": "12907",
+        "self_seconds": "0.2012807",
+        "cumulative_seconds": "11.0593482"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "164",
+        "function": "diophantine",
+        "calls": "39000",
+        "primitive_calls": "39000",
+        "self_seconds": "0.8766088000000001",
+        "cumulative_seconds": "9.308915"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "154",
+        "function": "apply",
+        "calls": "6412",
+        "primitive_calls": "6412",
+        "self_seconds": "0.070995",
+        "cumulative_seconds": "9.201891"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "84",
+        "function": "reshape",
+        "calls": "9619",
+        "primitive_calls": "9619",
+        "self_seconds": "0.1220162",
+        "cumulative_seconds": "6.9642293"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "62",
+        "function": "__init__",
+        "calls": "1",
+        "primitive_calls": "1",
+        "self_seconds": "0.046853000000000006",
+        "cumulative_seconds": "5.8336535000000005"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "56",
+        "function": "solve",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "0.014927900000000001",
+        "cumulative_seconds": "4.010941600000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "108",
+        "function": "_normal_coefficients",
+        "calls": "2427",
+        "primitive_calls": "2427",
+        "self_seconds": "0.017267400000000002",
+        "cumulative_seconds": "3.9038185000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "51",
+        "function": "inner",
+        "calls": "7521",
+        "primitive_calls": "7521",
+        "self_seconds": "0.117207",
+        "cumulative_seconds": "3.6500635000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\problem.py",
+        "line": "74",
+        "function": "<lambda>",
+        "calls": "4900",
+        "primitive_calls": "4900",
+        "self_seconds": "0.026708500000000003",
+        "cumulative_seconds": "2.469657"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "2342",
+        "primitive_calls": "2342",
+        "self_seconds": "2.1859684",
+        "cumulative_seconds": "2.4666791000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "159",
+        "function": "adjoint",
+        "calls": "3207",
+        "primitive_calls": "3207",
+        "self_seconds": "0.0309588",
+        "cumulative_seconds": "2.4127308000000003"
+      }
+    ],
+    "top_self_time": [
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "423",
+        "function": "matmul",
+        "calls": "99713",
+        "primitive_calls": "99713",
+        "self_seconds": "19.9828613",
+        "cumulative_seconds": "21.382752"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "109",
+        "function": "__new__",
+        "calls": "13810",
+        "primitive_calls": "13810",
+        "self_seconds": "7.1992547",
+        "cumulative_seconds": "7.556987800000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "143",
+        "function": "bit_statistics",
+        "calls": "14468",
+        "primitive_calls": "14468",
+        "self_seconds": "7.1161231",
+        "cumulative_seconds": "12.711222600000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "259",
+        "function": "to_list_flat",
+        "calls": "178732",
+        "primitive_calls": "178732",
+        "self_seconds": "6.5117573",
+        "cumulative_seconds": "6.5117573"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "713",
+        "function": "lu_solve",
+        "calls": "2425",
+        "primitive_calls": "2425",
+        "self_seconds": "3.8904088000000003",
+        "cumulative_seconds": "3.9596481000000003"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\_dfm.py",
+        "line": "619",
+        "function": "inv",
+        "calls": "2343",
+        "primitive_calls": "2343",
+        "self_seconds": "3.615006",
+        "cumulative_seconds": "3.7043129"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\_linalg.py",
+        "line": "113",
+        "function": "trace_gram",
+        "calls": "1561",
+        "primitive_calls": "1561",
+        "self_seconds": "3.3552882000000004",
+        "cumulative_seconds": "30.0299055"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\core\\sympify.py",
+        "line": "124",
+        "function": "sympify",
+        "calls": "890758",
+        "primitive_calls": "890758",
+        "self_seconds": "2.3341653",
+        "cumulative_seconds": "4.297694900000001"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "68",
+        "function": "is_psd",
+        "calls": "2342",
+        "primitive_calls": "2342",
+        "self_seconds": "2.1859684",
+        "cumulative_seconds": "2.4666791000000003"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.sum>",
+        "calls": "14471",
+        "primitive_calls": "14471",
+        "self_seconds": "1.5702705000000001",
+        "cumulative_seconds": "1.9676597000000002"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\src\\sdp_ipm\\exact.py",
+        "line": "152",
+        "function": "<genexpr>",
+        "calls": "2345688",
+        "primitive_calls": "2345688",
+        "self_seconds": "1.5686884",
+        "cumulative_seconds": "1.5686884"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<method 'bit_length' of 'int' objects>",
+        "calls": "4675855",
+        "primitive_calls": "4675855",
+        "self_seconds": "1.5207618",
+        "cumulative_seconds": "1.5207618"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.isinstance>",
+        "calls": "3999295",
+        "primitive_calls": "3999295",
+        "self_seconds": "1.4101357",
+        "cumulative_seconds": "1.4163156000000001"
+      },
+      {
+        "file": "~",
+        "line": "0",
+        "function": "<built-in method builtins.max>",
+        "calls": "4685965",
+        "primitive_calls": "4685965",
+        "self_seconds": "1.389844",
+        "cumulative_seconds": "1.389844"
+      },
+      {
+        "file": "C:\\Users\\eleme\\OneDrive\\Desktop\\CS Research Track Program\\sdp_research_implementation\\.venv\\Lib\\site-packages\\sympy\\polys\\matrices\\ddm.py",
+        "line": "113",
+        "function": "__init__",
+        "calls": "20592",
+        "primitive_calls": "20592",
+        "self_seconds": "1.3204677",
+        "cumulative_seconds": "5.6358120000000005"
+      }
+    ]
+  }
+]

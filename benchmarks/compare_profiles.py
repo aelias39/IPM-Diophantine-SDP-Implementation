@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 
 
-def compare(before, after):
+def compare(before, after, *, allow_backend_change=False):
     """Require the same problem/settings/environment and identical exact results.
 
     A timed resource limit is not a successful solve. Profile/audit passes are
@@ -16,6 +16,8 @@ def compare(before, after):
             "independent_equalities", "newton_system", "options", "python", "sympy",
             "ground_types", "platform", "timing_scope")
     for key in keys:
+        if key == "ground_types" and allow_backend_change:
+            continue
         if before[key] != after[key]:
             raise ValueError(f"Mismatched {key} in {before['case']}")
     passes = before["passes"] + after["passes"]
@@ -26,7 +28,8 @@ def compare(before, after):
         if len({p[key] for p in passes}) != 1:
             raise ValueError(f"Exact result/trajectory statistic changed: {key}")
     row = {"case": before["case"], "matrix_dimension": before["matrix_dimension"],
-           "iterations": passes[0]["iterations"], "identical_exact_solution": True}
+           "iterations": passes[0]["iterations"], "identical_exact_solution": True,
+           "before_backend": before["ground_types"], "after_backend": after["ground_types"]}
     for label, summary in (("before", before), ("after", after)):
         runs = [p for p in summary["passes"] if p["mode"] == "baseline"]
         if not runs:
@@ -49,12 +52,17 @@ def main():
     parser.add_argument("--after", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--no-plots", action="store_true")
+    parser.add_argument("--allow-backend-change", action="store_true",
+                        help="Explicit backend experiment; retain every other equivalence check")
+    parser.add_argument("--before-label", default="Before")
+    parser.add_argument("--after-label", default="After")
     args = parser.parse_args()
     before = {p.parent.name: p for p in args.before.glob("*/summary.json")}
     after = {p.parent.name: p for p in args.after.glob("*/summary.json")}
     if not before or before.keys() != after.keys():
         parser.error("Both directories must contain the same nonempty set of cases")
-    rows = [compare(json.loads(before[k].read_text()), json.loads(after[k].read_text())) for k in before]
+    rows = [compare(json.loads(before[k].read_text()), json.loads(after[k].read_text()),
+                    allow_backend_change=args.allow_backend_change) for k in before]
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "comparison.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
     lines = ["| Case | Before median (s) | After median (s) | Wall speedup |",
@@ -83,7 +91,7 @@ def main():
             medians = [r[f"{label}_{metric}_median"] for r in rows]
             errors = [[m - min(r[f"{label}_{metric}_seconds"]) for m, r in zip(medians, rows)],
                       [max(r[f"{label}_{metric}_seconds"]) - m for m, r in zip(medians, rows)]]
-            bars = ax.bar(positions, medians, width=.36, label=label.capitalize(), color=color,
+            bars = ax.bar(positions, medians, width=.36, label=getattr(args, f"{label}_label"), color=color,
                           yerr=errors, capsize=3)
             ax.bar_label(bars, fmt="%.1f", padding=4, fontsize=9)
         ax.set_xticks(range(len(rows)), [r["case"].replace("_", "\n") for r in rows])

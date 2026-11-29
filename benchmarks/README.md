@@ -2,6 +2,11 @@
 
 Start with the **[November 29 comparisons](comparisons/2026-11-29-post-optimization/README.md)** for the optimized solver. Each dated folder holds figures, measured reports, and the raw evidence for that comparison series. Failed trials and useful positive controls are included.
 
+The subsequent [native arithmetic optimization study](diagnostics/optimization_2026-11-29_native/README.md)
+measures another code revision and the optional FLINT backend. It has its own
+before/after figures and profiles; the external-solver results below predate
+that revision and are preserved as historical measurements.
+
 | Comparison series | Workflows | Figures and results |
 | --- | --- | --- |
 | [2026-11-29: after optimization](comparisons/2026-11-29-post-optimization/README.md) | Exact IPM, SDPA-GMP + projection, Macaulay2/CSDP | Balanced and scaled n-variable SOS; 35-digit accuracy; M2 controls |

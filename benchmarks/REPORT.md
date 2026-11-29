@@ -6,6 +6,20 @@ and manifests are unchanged; [ORGANIZATION.json](ORGANIZATION.json) records file
 relocations and removal of superseded pilots. Embedded old command paths are
 provenance, not current file locations.
 
+The later [November 29 native arithmetic optimization study](diagnostics/optimization_2026-11-29_native/README.md)
+contains a new source revision, same-backend before/after measurements, a
+separate FLINT experiment, and post-change profiles. It is a Windows
+implementation study. The WSL external comparisons below predate that revision;
+their timings must not be combined with the new Windows timings to infer a
+speed advantage over another solver.
+
+That study verified all 76 passes, with matching exact solutions across
+variants. The five-variable SOS wall median improved from 126.07 to 96.00
+seconds with code changes alone, and to 69.39 seconds with FLINT. Across six
+cases, combined median CPU improvements were 1.56–2.61×; wall-clock outcomes
+were mixed. The study retains the regressions, shared-workstation limitations,
+independent certificate rechecks, and new bottleneck profiles in its own folder.
+
 ## November 29: external comparisons after optimization
 
 The optimized exact solver was rerun against the installed **SDPA-GMP** and

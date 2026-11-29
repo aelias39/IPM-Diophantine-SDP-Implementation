@@ -1,0 +1,10 @@
+quartic_n3_k0: baseline 1 starting
+  certified: 8.393s; 560 iterations
+quartic_n3_k0: baseline 2 starting
+  certified: 6.464s; 560 iterations
+quartic_n3_k0: baseline 3 starting
+  certified: 6.793s; 560 iterations
+quartic_n3_k0: profile 1 starting
+  certified: 15.367s; 560 iterations
+quartic_n3_k0: audit 1 starting
+  certified: 54.124s; 560 iterations

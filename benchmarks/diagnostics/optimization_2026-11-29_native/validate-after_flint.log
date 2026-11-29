@@ -1,0 +1,17 @@
+{
+  "cases": 6,
+  "certificates_rechecked_by_original_code": 29,
+  "identical_audit_records": 1945,
+  "identical_matrix_snapshots": 20,
+  "working_source_differences": [],
+  "archived_source_hashes_match": true,
+  "cases_without_iteration_audit": [
+    "quartic_n5_k0-rounded"
+  ],
+  "working_source_hashes_match": true,
+  "reference_checker_sha256": {
+    "exact.py": "b71e65043716a0ea5d92b6c32ca3d034d5308293a647958b1a727d8712bf6fa3",
+    "certificate.py": "0079c4365dd35bad23f1faf1b0eb9975abdc6e4b0140819c7689494c4ee6562a",
+    "serialization.py": "9da61243a71a25633b452b175360fb39797c98f26b1a35c5aba5d1ef0664ae3a"
+  }
+}

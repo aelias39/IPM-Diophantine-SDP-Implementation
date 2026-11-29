@@ -42,8 +42,9 @@ For PowerShell or Command Prompt, replace the `source` line with the appropriate
 activation command below. The creation and installation commands are the same.
 On this machine, `.venv` is already set up; skip directly to everyday use.
 
-Only SymPy is a runtime requirement. GMP (`gmpy2`) is strongly recommended for
-speed; SymPy automatically selects it when available. `pytest`, CVXPY, NumPy,
+Only SymPy is a runtime requirement. GMP (`gmpy2`) accelerates rational scalar
+arithmetic. The optional FLINT backend also runs dense exact matrix operations
+in compiled code; see the backend commands below. `pytest`, CVXPY, NumPy,
 Clarabel and SCS are testing/comparison dependencies. Matplotlib generates the
 benchmark figures, and psutil monitors isolated benchmark processes.
 
@@ -94,9 +95,43 @@ python -m pytest -m "not slow" -q
 
 The full suite can take several minutes. Use `-v` to see the current test or
 `--durations=10` to list the slowest tests when it finishes.
-The latest full Windows run (October 16) passed **162 tests**, with one
-Linux-specific timeout test skipped. That test passed in the earlier WSL
-validation. The suite includes 21 new cases auditing the supplied corrections note.
+The November 29 optimization checks passed **265 tests** with each of the GMP
+and FLINT backends, with one Linux-specific timeout test skipped on Windows.
+A subsequently added comparison-policy test and two chart-attribution tests
+also passed; the current suite has 269 collected cases. The pure-Python backend passed 168 selected mathematical,
+matrix-kernel, and profiling tests. See the saved logs in the
+[native optimization study](benchmarks/diagnostics/optimization_2026-11-29_native/README.md).
+
+### Optional compiled exact matrix backend
+
+In the activated environment, install FLINT once:
+
+```bash
+python -m pip install -e ".[flint]"
+```
+
+With FLINT installed, SymPy normally selects it automatically. To select a
+backend explicitly for a fresh process in Git Bash:
+
+```bash
+SYMPY_GROUND_TYPES=flint python example.py --case sqrt2 --digits 50
+SYMPY_GROUND_TYPES=gmpy python example.py --case sqrt2 --digits 50
+SYMPY_GROUND_TYPES=flint python -m pytest -q
+```
+
+In PowerShell, set the variable before running Python:
+
+```powershell
+$env:SYMPY_GROUND_TYPES = 'flint'
+python example.py --case sqrt2 --digits 50
+```
+
+Check the selected backend with
+`python -c "from sympy.external.gmpy import GROUND_TYPES; print(GROUND_TYPES)"`.
+Set the variable before importing SymPy. FLINT still uses exact rationals; it
+does not replace the algorithm with a floating-point method. Backend performance
+depends on the problem. The measured study used SymPy 1.14.0 and python-flint
+0.9.0 in an isolated test directory; it did not alter the existing environment.
 
 To exercise the SOS cases and save a result for independent checking:
 

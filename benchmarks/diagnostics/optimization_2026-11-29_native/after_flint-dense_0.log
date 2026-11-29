@@ -1,0 +1,10 @@
+dense_0: baseline 1 starting
+  certified: 20.380s; 340 iterations
+dense_0: baseline 2 starting
+  certified: 15.735s; 340 iterations
+dense_0: baseline 3 starting
+  certified: 15.796s; 340 iterations
+dense_0: profile 1 starting
+  certified: 20.284s; 340 iterations
+dense_0: audit 1 starting
+  certified: 122.733s; 340 iterations
