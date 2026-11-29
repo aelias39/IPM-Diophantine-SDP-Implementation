@@ -1,0 +1,9 @@
+{
+  "status": "resource_limit",
+  "verified_target": false,
+  "exact_sos": false,
+  "arithmetic_backend": "gmpy",
+  "construction_seconds": 0.07852770699992107,
+  "error": "ResourceLimit: Time budget exceeded between exact operations",
+  "worker_seconds": 50.70640421799999
+}

@@ -1,0 +1,39 @@
+[1/36] n=2 N=3 k=0 exact r=0: certified  1.80s
+[2/36] n=2 N=3 k=0 SDPA-GMP r=0: certified  0.82s
+[3/36] n=2 N=3 k=0 M2-CSDP r=0: certified  2.78s
+[4/36] n=2 N=3 k=0 SDPA-GMP r=1: certified  0.77s
+[5/36] n=2 N=3 k=0 M2-CSDP r=1: certified  2.15s
+[6/36] n=2 N=3 k=0 exact r=1: certified  2.01s
+[7/36] n=2 N=3 k=0 M2-CSDP r=2: certified  1.48s
+[8/36] n=2 N=3 k=0 exact r=2: certified  1.48s
+[9/36] n=2 N=3 k=0 SDPA-GMP r=2: certified  0.72s
+[10/36] n=3 N=6 k=0 exact r=0: certified  3.73s
+[11/36] n=3 N=6 k=0 SDPA-GMP r=0: certified  1.29s
+[12/36] n=3 N=6 k=0 M2-CSDP r=0: certified  1.81s
+[13/36] n=3 N=6 k=0 SDPA-GMP r=1: certified  0.82s
+[14/36] n=3 N=6 k=0 M2-CSDP r=1: certified  1.51s
+[15/36] n=3 N=6 k=0 exact r=1: certified  3.79s
+[16/36] n=3 N=6 k=0 M2-CSDP r=2: certified  1.65s
+[17/36] n=3 N=6 k=0 exact r=2: certified  3.89s
+[18/36] n=3 N=6 k=0 SDPA-GMP r=2: certified  0.92s
+[19/36] n=4 N=10 k=0 exact r=0: certified  11.35s
+[20/36] n=4 N=10 k=0 SDPA-GMP r=0: certified  3.05s
+[21/36] n=4 N=10 k=0 M2-CSDP r=0: certified  2.73s
+[22/36] n=4 N=10 k=0 SDPA-GMP r=1: certified  1.08s
+[23/36] n=4 N=10 k=0 M2-CSDP r=1: certified  5.67s
+[24/36] n=4 N=10 k=0 exact r=1: certified  11.29s
+[25/36] n=4 N=10 k=0 M2-CSDP r=2: certified  2.42s
+[26/36] n=4 N=10 k=0 exact r=2: certified  11.54s
+[27/36] n=4 N=10 k=0 SDPA-GMP r=2: certified  1.44s
+[28/36] n=5 N=15 k=0 exact r=0: certified  31.62s
+[29/36] n=5 N=15 k=0 SDPA-GMP r=0: certified  1.08s
+[30/36] n=5 N=15 k=0 M2-CSDP r=0: certified  2.28s
+[31/36] n=5 N=15 k=0 SDPA-GMP r=1: certified  1.38s
+[32/36] n=5 N=15 k=0 M2-CSDP r=1: certified  2.16s
+[33/36] n=5 N=15 k=0 exact r=1: certified  31.31s
+[34/36] n=5 N=15 k=0 M2-CSDP r=2: certified  3.30s
+[35/36] n=5 N=15 k=0 exact r=2: certified  31.78s
+[36/36] n=5 N=15 k=0 SDPA-GMP r=2: certified  1.23s
+Wrote /var/tmp/sdp-comparison-2026-11-29-3jne76wq/results/balanced.csv
+Wrote /var/tmp/sdp-comparison-2026-11-29-3jne76wq/results/balanced-k0.png
+Wrote /var/tmp/sdp-comparison-2026-11-29-3jne76wq/results/balanced-k0.svg

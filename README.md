@@ -393,9 +393,15 @@ that can be loaded directly in M2.
 `benchmarks/nvar_sos.py` compares this exact solver, **SDPA-GMP with rational
 projection**, and **Macaulay2's `solveSOS` with CSDP and built-in rational recovery**.
 It generates PNG/SVG figures, a CSV table, a JSON report, and raw solver output.
-Measured examples are already saved: the [balanced n=2..5 sweep](benchmarks/nvar_balanced-k0.png)
-and [coefficient-scaled n=2..4 sweep](benchmarks/nvar_scaled-k6.png), with their
-interpretation in [the report](benchmarks/REPORT.md#growing-n-variable-sos-comparisons).
+The November 29 post-optimization rerun has a new
+[balanced n=2..5 chart](benchmarks/comparison_2026-11-29/final/balanced-k0.png),
+[scaled n=2..4 chart](benchmarks/comparison_2026-11-29/final/scaled-k6.png), and
+[35-digit GMP comparison](benchmarks/comparison_2026-11-29/final/high_accuracy.png).
+See [the latest results](benchmarks/REPORT.md#november-29-external-comparisons-after-optimization)
+and [the method and complete rerun commands](benchmarks/comparison_2026-11-29/METHODS.md).
+The earlier [balanced sweep](benchmarks/nvar_balanced-k0.png) and
+[scaled sweep](benchmarks/nvar_scaled-k6.png) remain available with their
+[historical interpretation](benchmarks/REPORT.md#growing-n-variable-sos-comparisons).
 Use WSL to run all three on the same platform. `sosdecTernary` is not the routine
 being benchmarked: it is restricted to ternary forms, whereas `solveSOS` accepts
 the n-variable Gram problems used here.
@@ -515,7 +521,7 @@ Start with a small complete solve:
 python benchmarks/profile_solver.py --cases sqrt2 --digits 6 --output benchmarks/my_profile
 ```
 
-This runs three **separate** passes over the unchanged optimizer:
+This runs three **separate** passes over the current optimizer, without altering its calculations:
 
 1. **Baseline:** normal solve timing, with a lightweight iteration counter.
 2. **Profile:** `cProfile` call counts, self times, and cumulative times.
@@ -549,7 +555,7 @@ not hard operating-system time or memory quotas.
 
 Each case directory contains:
 
-- `summary.json`: settings, versions, source hashes, timings, certificate status,
+- `summary.json`: settings, versions, source hashes, wall and process CPU timings, certificate status,
   actual change counts, and agreement between successful passes.
 - `solver.prof`, `profile.txt`, `functions.csv`: the profile and readable tables.
 - `iterations.csv` and `iterations.jsonl`: per-iteration entry changes, matrix
@@ -588,6 +594,28 @@ python -m pytest tests/test_profiling.py -q
 
 See [the profiling findings](benchmarks/PROFILING.md) for measured results and
 priorities for further optimization.
+
+The November 26 optimization keeps intermediate matrix arithmetic in QQ, builds
+Hessian traces directly, caches fixed matrix maps, and reduces indexing in exact
+PSD and bit-size checks. The rounding and certificate conditions are unchanged.
+Run the full correctness suite (including 50- and 100-digit tests) with:
+
+```bash
+python -m pytest -q
+```
+
+For a shorter run, use `python -m pytest -q -m "not slow"`. To compare two saved
+profiling runs with the same cases, settings, and environment:
+
+```bash
+python benchmarks/compare_profiles.py --before benchmarks/my_before --after benchmarks/my_after --output benchmarks/my_comparison
+```
+
+This writes a JSON table, Markdown table, and PNG/SVG chart. It rejects failed
+or uncertified passes and requires identical exact solutions, iteration counts,
+gaps, and observed bit statistics. Only unprofiled runs enter the timing medians.
+See [the optimization section](benchmarks/PROFILING.md#november-26-optimizing-equivalent-exact-arithmetic)
+for the measurements and commands to reproduce the original-version comparison.
 
 ## Reproducible comparisons
 

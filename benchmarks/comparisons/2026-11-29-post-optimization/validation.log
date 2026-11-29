@@ -1,0 +1,8 @@
+{
+  "measured_source_hashes_match": true,
+  "gram_candidates_rechecked": 57,
+  "successful_gram_certificates": 57,
+  "primal_dual_certificates_rechecked": 18,
+  "m2_transcripts_reparsed": 24,
+  "analysis_script_sha256": "6dc50640e2132b4cb6d9674b4099456992ffbba3f9b10f983de2376159ac21ec"
+}

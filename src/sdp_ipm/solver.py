@@ -14,8 +14,10 @@ from typing import Callable
 
 import sympy as sp
 
+from ._linalg import as_qq, frobenius, from_flat, trace_gram, trace_product
 from .certificate import Certificate, verify_certificate
-from .exact import bit_size, ceil_sqrt_integer, diophantine, inner, inverse, is_psd, rational, sqrt_upper
+from .exact import (bit_size, bit_statistics, ceil_sqrt_integer, diophantine, inner,
+                    inverse, is_psd, rational, sqrt_upper)
 from .problem import Geometry, SDPProblem
 
 
@@ -111,40 +113,46 @@ def newton_step(geometry, X, C, eta, *, method="auto"):
     decrement <1 certifies positive dual slack. Keeping the original C includes
     its normal component in z, even though the direction only depends on pi_L(C).
     """
-    n, A, b = X.rows, geometry.A, geometry.b
-    Xinv = inverse(X)
     if method not in ("auto", "constraints", "nullspace"):
         raise ValueError("Unknown Newton linear system")
+    n, A = X.rows, geometry.A
+    # Keep the whole Newton calculation in QQ. Converting each intermediate
+    # product to symbolic Matrix entries used to dominate these small systems.
+    X, C = as_qq(X), as_qq(C)
+    eta = sp.QQ.from_sympy(rational(eta))
+    Xinv = X.inv()
     use_kernel = method == "nullspace" or (method == "auto" and len(geometry.basis) < len(A))
     if use_kernel and geometry.basis:
         # The same projected Newton equation in the rational basis of ker(A).
         # SOS coefficient matching often leaves d << m, making this much cheaper.
-        B = geometry.basis
+        B = geometry._tangent.matrices
         products = [Xinv * basis for basis in B]
-        H = sp.Matrix(len(B), len(B), lambda i, j: sp.trace(products[i] * products[j]))
-        gradient = sp.Matrix([inner(eta * C - Xinv, basis) for basis in B])
-        coordinates = -(inverse(H) * gradient)
-        direction = sum((v * basis for v, basis in zip(coordinates, B)), sp.zeros(n))
-        multipliers = geometry.normal_coefficients(eta * C - Xinv + Xinv * direction * Xinv)
+        H = trace_gram(products)
+        residual = C.scalarmul(eta) - Xinv
+        gradient = geometry._tangent.apply(residual)
+        coordinates = -(H.inv() * gradient)
+        direction = geometry._tangent.adjoint(coordinates)
+        multipliers = geometry._normal_coefficients(residual + Xinv * direction * Xinv)
     elif use_kernel:
-        direction = sp.zeros(n)
-        multipliers = geometry.normal_coefficients(eta * C - Xinv)
+        direction = as_qq(sp.zeros(n))
+        multipliers = geometry._normal_coefficients(C.scalarmul(eta) - Xinv)
     elif A:
-        XA = [X * a for a in A]
-        M = sp.Matrix(len(A), len(A), lambda i, j: sp.trace(XA[i] * XA[j]))
+        XA = [X * a for a in geometry._constraints.matrices]
+        M = trace_gram(XA)
         XCX = X * C * X
-        v = sp.Matrix([-b[i] + eta * inner(a, XCX) for i, a in enumerate(A)])
-        multipliers = inverse(M) * v
-        direction = X * geometry.adjoint(multipliers) * X + X - eta * XCX
+        v = geometry._constraints.apply(XCX).scalarmul(eta) - geometry._rhs
+        multipliers = M.inv() * v
+        direction = X * geometry._constraints.adjoint(multipliers) * X + X - XCX.scalarmul(eta)
     else:
-        multipliers = sp.zeros(0, 1)
+        multipliers = from_flat([], (0, 1))
         XCX = X * C * X
-        direction = X - eta * XCX
+        direction = X - XCX.scalarmul(eta)
     product = Xinv * direction
-    decrement = sp.trace(product * product)
+    decrement = trace_product(product, product)
     if decrement < 0:
         raise SolverError("Negative squared local norm")
-    return NewtonStep(direction, multipliers, Xinv, decrement)
+    return NewtonStep(direction.to_Matrix(), multipliers.to_Matrix(), Xinv.to_Matrix(),
+                      sp.QQ.to_sympy(decrement))
 
 
 def round_iterate(geometry, X):
@@ -161,13 +169,15 @@ def round_iterate(geometry, X):
     d = len(geometry.basis)
     if not d:
         return X, sp.S.Zero
-    Xinv = inverse(X)
-    u = sqrt_upper(inner(Xinv, Xinv))
+    Xq = as_qq(X)
+    Xinv = Xq.inv()
+    u = sqrt_upper(sp.QQ.to_sympy(frobenius(Xinv, Xinv)))
     error = min(sp.S.One, 1 / (32 * u * ceil_sqrt_integer(d)))
-    coordinates = [diophantine(v, error) for v in geometry.coordinates(X)]
-    rounded = geometry.reconstruct(coordinates)
-    product = Xinv * (rounded - X)
-    error2 = sp.trace(product * product)
+    coordinates = [diophantine(v, error) for v in geometry._coordinates(Xq)]
+    rounded_q = geometry._reconstruct(coordinates)
+    product = Xinv * (rounded_q - Xq)
+    error2 = sp.QQ.to_sympy(trace_product(product, product))
+    rounded = rounded_q.to_Matrix()
     if not 0 <= error2 < sp.Rational(1, 1024):
         raise SolverError("Rounding must have squared local error < 1/1024")
     if not is_psd(rounded, strict=True):
@@ -224,9 +234,9 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
 
     def observe(W):
         nonlocal peak_bits
-        peak_bits = max(peak_bits, bit_size(W))
-        if any(max(abs(int(v.p)).bit_length(), int(v.q).bit_length()) > options.max_entry_bits
-               for v in W):
+        size, largest = bit_statistics(W)
+        peak_bits = max(peak_bits, size)
+        if largest > options.max_entry_bits:
             raise ResourceLimit("Exact entry bit budget exceeded")
         if options.max_seconds is not None and perf_counter() - started > options.max_seconds:
             raise ResourceLimit("Time budget exceeded between exact operations")
@@ -320,7 +330,8 @@ def solve(problem: SDPProblem, tolerance="1e-20", *, options=None,
     with_cost = step(X, problem.C, sp.S.One)
     cost_direction = with_cost.direction - barrier.direction
     product = barrier.inverse * cost_direction
-    cost_norm2 = sp.trace(product * product)
+    product_q = as_qq(product)
+    cost_norm2 = sp.QQ.to_sympy(trace_product(product_q, product_q))
     if cost_norm2 <= 0:
         raise SolverError("Nonconstant objective has a nonpositive Hessian norm")
     eta = 1 / (12 * sqrt_upper(cost_norm2))

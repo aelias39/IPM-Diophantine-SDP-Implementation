@@ -1,0 +1,66 @@
+M2_VERSION      1.22
+                         4                             3                              2 2                               3                            4
+999999999998000000000002x  + 3999999999999999999999996x y + 6000000000004000000000004x y  + 3999999999999999999999996x*y  + 999999999998000000000002y
+Solving SOS feasibility problem...
+Executing CSDP
+Input file: /tmp/M2-2907-0/2.dat-s
+Output file: /tmp/M2-2907-0/3
+CSDP 6.2.0
+This is a pure dual feasibility problem.
+Iter:  0 Ap: 0.00e+00 Pobj: -2.6969385e+25 Ad: 0.00e+00 Dobj:  0.0000000e+00 
+Iter:  1 Ap: 1.00e+00 Pobj: -5.0998843e+25 Ad: 8.10e-01 Dobj:  0.0000000e+00 
+Iter:  2 Ap: 1.00e+00 Pobj: -1.8697820e+25 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  3 Ap: 9.00e-01 Pobj: -1.5525605e+24 Ad: 8.10e-01 Dobj:  0.0000000e+00 
+Iter:  4 Ap: 1.00e+00 Pobj: -1.5728785e+24 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  5 Ap: 9.00e-01 Pobj: -1.8829578e+23 Ad: 8.10e-01 Dobj:  0.0000000e+00 
+Iter:  6 Ap: 1.00e+00 Pobj: -3.1890158e+22 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  7 Ap: 4.78e-01 Pobj: -9.4248429e+21 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter:  8 Ap: 1.00e+00 Pobj: -7.1766086e+21 Ad: 8.10e-01 Dobj:  0.0000000e+00 
+Iter:  9 Ap: 1.00e+00 Pobj: -3.2283231e+21 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter: 10 Ap: 4.78e-01 Pobj: -3.0250056e+20 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Iter: 11 Ap: 4.30e-01 Pobj: -1.9589041e+20 Ad: 9.00e-01 Dobj:  0.0000000e+00 
+Success: SDP solved
+Primal objective value: -2.0000000e-16 
+Dual objective value: 0.0000000e+00 
+Relative primal infeasibility: 1.00e-40 
+Relative dual infeasibility: 1.28e-09 
+Real Relative Gap: 2.00e-16 
+XZ Relative Gap: 6.00e-16 
+DIMACS error measures: 1.00e-40 0.00e+00 2.57e-09 0.00e+00 2.00e-16 6.00e-16
+
+updating dual solution
+Status: SDP solved, primal-dual feasible
+Start rational rounding
+rounding step #3
+rounding step #4
+rounding step #5
+rounding step #6
+rounding step #7
+rounding step #8
+rounding step #9
+rounding step #10
+rounding step #11
+rounding step #12
+rounding step #13
+rounding step #14
+rounding step #15
+rounding step #16
+rounding step #17
+rounding step #18
+rounding step #19
+rounding step #20
+rounding step #21
+rounding step #22
+rounding step #23
+rounding step #24
+rounding step #25
+rounding step #26
+rounding step #27
+rounding step #28
+rounding step #29
+rounding step #30
+rounding step #31
+rounding failed, returning real solution
+STATUS  SDP solved, primal-dual feasible
+RATIONAL_GRAM   false
+M2_EXACT_SOS    false

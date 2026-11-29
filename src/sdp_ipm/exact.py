@@ -7,6 +7,8 @@ from numbers import Integral
 
 import sympy as sp
 
+from ._linalg import frobenius
+
 
 def rational(value):
     """Accept exact numbers and decimal/fraction strings, rejecting binary floats.
@@ -49,7 +51,17 @@ def inner(a, b):
     """Frobenius product (trace(a*b) for symmetric matrices), counting both triangles."""
     if a.shape != b.shape:
         raise ValueError("Inner product shape mismatch")
-    return sum((x * y for x, y in zip(a, b)), sp.S.Zero)
+    # field=True avoids SymPy's speculative QQ->ZZ conversion, whose failure
+    # can try to print huge Python rational integers (see inverse below).
+    left = a.to_DM(field=True)
+    right = left if a is b else b.to_DM(field=True)
+    if left.domain in (sp.ZZ, sp.QQ) and right.domain in (sp.ZZ, sp.QQ):
+        # Accumulate in the native rational domain and convert only the result.
+        left = left.convert_to(sp.QQ)
+        right = left if a is b else right.convert_to(sp.QQ)
+        return sp.QQ.to_sympy(frobenius(left, right))
+    # Analytical tests and callers may also use exact algebraic/symbolic data.
+    return sum((x * y for x, y in zip(a.flat(), b.flat())), sp.S.Zero)
 
 
 def is_psd(a, *, strict=False):
@@ -59,19 +71,21 @@ def is_psd(a, *, strict=False):
     Testing leading minors alone would incorrectly accept some indefinite matrices.
     """
     a = matrix(a)
-    work = sp.MutableDenseMatrix(a)
+    # The same Schur complements, using native rational rows to avoid symbolic
+    # matrix indexing/conversion for every update. Input validation stays above.
+    work = a.to_DM(domain=sp.QQ).to_list()
     for k in range(a.rows):
-        pivot = work[k, k]
+        pivot = work[k][k]
         if pivot < 0 or (strict and pivot == 0):
             return False
         if pivot == 0:
-            if any(work[k, j] != 0 for j in range(k + 1, a.rows)):
+            if any(work[k][j] != 0 for j in range(k + 1, a.rows)):
                 return False
             continue
         for i in range(k + 1, a.rows):
             for j in range(i, a.rows):
-                work[i, j] -= work[i, k] * work[k, j] / pivot
-                work[j, i] = work[i, j]
+                work[i][j] -= work[i][k] * work[k][j] / pivot
+                work[j][i] = work[i][j]
     return True
 
 
@@ -112,8 +126,28 @@ def bit_size(values):
 
     This is not peak RSS, and differs by small constants from the paper's size().
     """
-    return sum(2 + max(1, abs(int(x.p)).bit_length()) + int(x.q).bit_length()
-               for x in values)
+    return bit_statistics(values)[0]
+
+
+def bit_statistics(values):
+    """Return the whole-matrix proxy and largest entry's numerator/denominator bits.
+
+    Read native entries once for a Matrix; other iterables contain SymPy
+    rationals as before. Zero entries and both triangles are still counted.
+    This also avoids scanning the same matrix twice at each resource check.
+    """
+    if isinstance(values, sp.MatrixBase):
+        native = values.to_DM(domain=sp.QQ).to_list_flat()
+        pairs = ((v.numerator, v.denominator) for v in native)
+    else:
+        pairs = ((v.p, v.q) for v in values)
+    size = largest = 0
+    for numerator, denominator in pairs:
+        numerator_bits = abs(int(numerator)).bit_length()
+        denominator_bits = int(denominator).bit_length()
+        size += 2 + max(1, numerator_bits) + denominator_bits
+        largest = max(largest, numerator_bits, denominator_bits)
+    return size, largest
 
 
 def diophantine(value, epsilon):

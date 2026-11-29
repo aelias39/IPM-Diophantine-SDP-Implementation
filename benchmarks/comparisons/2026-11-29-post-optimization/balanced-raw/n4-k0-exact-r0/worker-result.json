@@ -1,0 +1,19 @@
+{
+  "status": "certified",
+  "verified_target": true,
+  "exact_sos": true,
+  "arithmetic_backend": "gmpy",
+  "construction_seconds": 0.06681873100001212,
+  "iterations": 764,
+  "max_stored_iterate_bits": 1444,
+  "peak_observed_matrix_bits": 19960,
+  "own_primal_dual_certificate": true,
+  "solve_and_reconstruction_seconds": 10.321930998000028,
+  "exact_identity": true,
+  "exact_psd": true,
+  "objective_gap": "948/1076888075",
+  "objective_gap_approx": "8.803143261e-7",
+  "audit_seconds": 0.01405177399999502,
+  "gram_encoding_bits": 1342,
+  "worker_seconds": 10.403901935000022
+}

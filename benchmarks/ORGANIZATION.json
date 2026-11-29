@@ -1,0 +1,437 @@
+{
+  "date": "2026-11-29",
+  "moves": [
+    {
+      "from": "benchmarks/comparison_2026-11-29/final",
+      "to": "benchmarks/comparisons/2026-11-29-post-optimization"
+    },
+    {
+      "from": "benchmarks/comparison_2026-11-29/METHODS.md",
+      "to": "benchmarks/comparisons/2026-11-29-post-optimization/METHODS.md"
+    },
+    {
+      "from": "benchmarks/comparison_2026-11-29/rerun.py",
+      "to": "benchmarks/rerun_comparisons.py"
+    },
+    {
+      "from": "benchmarks/comparison_2026-11-29/summarize.py",
+      "to": "benchmarks/summarize_comparisons.py"
+    },
+    {
+      "from": "benchmarks/nvar_balanced-k0.png",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_balanced-k0.png"
+    },
+    {
+      "from": "benchmarks/nvar_balanced-k0.svg",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_balanced-k0.svg"
+    },
+    {
+      "from": "benchmarks/nvar_balanced-raw",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_balanced-raw"
+    },
+    {
+      "from": "benchmarks/nvar_balanced.csv",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_balanced.csv"
+    },
+    {
+      "from": "benchmarks/nvar_balanced.json",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_balanced.json"
+    },
+    {
+      "from": "benchmarks/nvar_scaled-k6.png",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_scaled-k6.png"
+    },
+    {
+      "from": "benchmarks/nvar_scaled-k6.svg",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_scaled-k6.svg"
+    },
+    {
+      "from": "benchmarks/nvar_scaled-raw",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_scaled-raw"
+    },
+    {
+      "from": "benchmarks/nvar_scaled.csv",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_scaled.csv"
+    },
+    {
+      "from": "benchmarks/nvar_scaled.json",
+      "to": "benchmarks/comparisons/2026-11-06-nvar/nvar_scaled.json"
+    },
+    {
+      "from": "benchmarks/gmp_comparison-raw",
+      "to": "benchmarks/comparisons/2026-10-12-sos/gmp_comparison-raw"
+    },
+    {
+      "from": "benchmarks/gmp_comparison.json",
+      "to": "benchmarks/comparisons/2026-10-12-sos/gmp_comparison.json"
+    },
+    {
+      "from": "benchmarks/macaulay2_results-raw",
+      "to": "benchmarks/comparisons/2026-10-12-sos/macaulay2_results-raw"
+    },
+    {
+      "from": "benchmarks/macaulay2_results.json",
+      "to": "benchmarks/comparisons/2026-10-12-sos/macaulay2_results.json"
+    },
+    {
+      "from": "benchmarks/research_controls-raw",
+      "to": "benchmarks/comparisons/2026-10-12-sos/research_controls-raw"
+    },
+    {
+      "from": "benchmarks/research_controls.json",
+      "to": "benchmarks/comparisons/2026-10-12-sos/research_controls.json"
+    },
+    {
+      "from": "benchmarks/rotated_exact-raw",
+      "to": "benchmarks/comparisons/2026-10-12-sos/rotated_exact-raw"
+    },
+    {
+      "from": "benchmarks/rotated_exact.json",
+      "to": "benchmarks/comparisons/2026-10-12-sos/rotated_exact.json"
+    },
+    {
+      "from": "benchmarks/results.json",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/results.json"
+    },
+    {
+      "from": "benchmarks/ordinary_accuracy.json",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/ordinary_accuracy.json"
+    },
+    {
+      "from": "benchmarks/sdpa_results.json",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/sdpa_results.json"
+    },
+    {
+      "from": "benchmarks/sdpa_results-raw",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/sdpa_results-raw"
+    },
+    {
+      "from": "benchmarks/exact-hidden_gap-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/exact-hidden_gap-0"
+    },
+    {
+      "from": "benchmarks/exact-sos_12-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/exact-sos_12-0"
+    },
+    {
+      "from": "benchmarks/exact-sos_20-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/exact-sos_20-0"
+    },
+    {
+      "from": "benchmarks/exact-sqrt2-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/exact-sqrt2-0"
+    },
+    {
+      "from": "benchmarks/sdpa-hidden_gap-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/sdpa-hidden_gap-0"
+    },
+    {
+      "from": "benchmarks/sdpa-sos_12-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/sdpa-sos_12-0"
+    },
+    {
+      "from": "benchmarks/sdpa-sos_20-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/sdpa-sos_20-0"
+    },
+    {
+      "from": "benchmarks/sdpa-sqrt2-0",
+      "to": "benchmarks/comparisons/2026-10-09-floating-point/sdpa-sqrt2-0"
+    },
+    {
+      "from": "benchmarks/profiling_2026-11-24",
+      "to": "benchmarks/diagnostics/profiling_2026-11-24"
+    },
+    {
+      "from": "benchmarks/profiling_unrounded_2026-11-24",
+      "to": "benchmarks/diagnostics/profiling_unrounded_2026-11-24"
+    },
+    {
+      "from": "benchmarks/optimization_2026-11-26",
+      "to": "benchmarks/diagnostics/optimization_2026-11-26"
+    },
+    {
+      "from": "benchmarks/diagnostics/optimization_2026-11-26/validate_saved.py",
+      "to": "benchmarks/validate_optimization.py"
+    },
+    {
+      "from": "benchmarks/ablation.json",
+      "to": "benchmarks/diagnostics/rounding/ablation.json"
+    },
+    {
+      "from": "benchmarks/rounding_completion-raw",
+      "to": "benchmarks/diagnostics/rounding/rounding_completion-raw"
+    },
+    {
+      "from": "benchmarks/rounding_completion.json",
+      "to": "benchmarks/diagnostics/rounding/rounding_completion.json"
+    },
+    {
+      "from": "benchmarks/rounding_completion_windows-raw",
+      "to": "benchmarks/diagnostics/rounding/rounding_completion_windows-raw"
+    },
+    {
+      "from": "benchmarks/rounding_completion_windows.json",
+      "to": "benchmarks/diagnostics/rounding/rounding_completion_windows.json"
+    },
+    {
+      "from": "benchmarks/nvar_long_budget.json",
+      "to": "benchmarks/diagnostics/nvar_long_budget/nvar_long_budget.json"
+    },
+    {
+      "from": "benchmarks/nvar_long_budget-raw",
+      "to": "benchmarks/diagnostics/nvar_long_budget/nvar_long_budget-raw"
+    }
+  ],
+  "removed": [
+    {
+      "path": "benchmarks/demo-exact.json",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 2823
+    },
+    {
+      "path": "benchmarks/demo_m2-raw",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 3,
+      "bytes": 1683
+    },
+    {
+      "path": "benchmarks/demo_m2.json",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 988
+    },
+    {
+      "path": "benchmarks/demo_m2_normalized-raw",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 3,
+      "bytes": 2777
+    },
+    {
+      "path": "benchmarks/demo_m2_normalized.json",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 1006
+    },
+    {
+      "path": "benchmarks/gmp_cleanup_check-raw",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 7,
+      "bytes": 25993
+    },
+    {
+      "path": "benchmarks/gmp_cleanup_check.json",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 4027
+    },
+    {
+      "path": "benchmarks/gmp_pilot-raw",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 20,
+      "bytes": 48855
+    },
+    {
+      "path": "benchmarks/gmp_pilot.json",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 8052
+    },
+    {
+      "path": "benchmarks/gmp_tuned_pilot-raw",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 10,
+      "bytes": 52054
+    },
+    {
+      "path": "benchmarks/gmp_tuned_pilot.json",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 5140
+    },
+    {
+      "path": "benchmarks/nvar_pilot-k0.png",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 325708
+    },
+    {
+      "path": "benchmarks/nvar_pilot-k0.svg",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 55516
+    },
+    {
+      "path": "benchmarks/nvar_pilot-raw",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 64,
+      "bytes": 121807
+    },
+    {
+      "path": "benchmarks/nvar_pilot.csv",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 1993
+    },
+    {
+      "path": "benchmarks/nvar_pilot.json",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 1,
+      "bytes": 22021
+    },
+    {
+      "path": "benchmarks/sdpa-sos_0-0",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 5,
+      "bytes": 8583
+    },
+    {
+      "path": "benchmarks/sdpa-sos_6-0",
+      "reason": "Superseded pilot/demo or unreferenced standalone solver output; final paired comparisons retained.",
+      "files": 5,
+      "bytes": 6040
+    },
+    {
+      "path": "benchmarks/comparison_2026-11-29/balanced.json",
+      "reason": "Excluded interrupted pilot; its circumstances remain documented in METHODS.md.",
+      "files": 1,
+      "bytes": 33752
+    },
+    {
+      "path": "benchmarks/comparison_2026-11-29/balanced.log",
+      "reason": "Excluded interrupted pilot; its circumstances remain documented in METHODS.md.",
+      "files": 1,
+      "bytes": 690
+    },
+    {
+      "path": "benchmarks/comparison_2026-11-29/manifest.json",
+      "reason": "Excluded interrupted pilot; its circumstances remain documented in METHODS.md.",
+      "files": 1,
+      "bytes": 3130
+    },
+    {
+      "path": "benchmarks/comparison_2026-11-29/balanced-raw",
+      "reason": "Excluded interrupted pilot; its circumstances remain documented in METHODS.md.",
+      "files": 107,
+      "bytes": 125283
+    },
+    {
+      "path": "benchmarks/comparison_2026-11-29/INTERRUPTED_RUN.md",
+      "reason": "Excluded interrupted pilot; its circumstances remain documented in METHODS.md.",
+      "files": 1,
+      "bytes": 1040
+    },
+    {
+      "path": "benchmarks/comparison_2026-11-29/UNAVAILABLE_TEMP_RUN.md",
+      "reason": "Excluded interrupted pilot; its circumstances remain documented in METHODS.md.",
+      "files": 1,
+      "bytes": 803
+    },
+    {
+      "path": "benchmarks/optimization_2026-11-26/before",
+      "reason": "Superseded development run; final before/after measurements, source archives, tests and validation retained.",
+      "files": 15,
+      "bytes": 51871
+    },
+    {
+      "path": "benchmarks/optimization_2026-11-26/after",
+      "reason": "Superseded development run; final before/after measurements, source archives, tests and validation retained.",
+      "files": 60,
+      "bytes": 17831784
+    },
+    {
+      "path": "benchmarks/optimization_2026-11-26/stage1_source.zip",
+      "reason": "Superseded development run; final before/after measurements, source archives, tests and validation retained.",
+      "files": 1,
+      "bytes": 29278
+    },
+    {
+      "path": "benchmarks/optimization_2026-11-26/tests.txt",
+      "reason": "Superseded development run; final before/after measurements, source archives, tests and validation retained.",
+      "files": 1,
+      "bytes": 526
+    },
+    {
+      "path": "benchmarks/optimization_2026-11-26/tests-python-rationals.txt",
+      "reason": "Superseded development run; final before/after measurements, source archives, tests and validation retained.",
+      "files": 1,
+      "bytes": 5292
+    },
+    {
+      "path": "tmp/benchmark-wsl-site-packages.zip",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 1,
+      "bytes": 87487982
+    },
+    {
+      "path": "tmp/comparison_2026-11-29_balanced_preview.png",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 1,
+      "bytes": 411921
+    },
+    {
+      "path": "tmp/profile-smoke",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 7,
+      "bytes": 159183
+    },
+    {
+      "path": "tmp/profiling/aborted-first-run",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 7,
+      "bytes": 165704
+    },
+    {
+      "path": "tmp/profiling/initial-sqrt2.prof",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 1,
+      "bytes": 556257
+    },
+    {
+      "path": "tmp/example-check.json",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 1,
+      "bytes": 768
+    },
+    {
+      "path": ".pytest_cache",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 5,
+      "bytes": 19941
+    },
+    {
+      "path": "__pycache__",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 1,
+      "bytes": 2124
+    },
+    {
+      "path": "benchmarks/__pycache__",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 13,
+      "bytes": 218791
+    },
+    {
+      "path": "tests/__pycache__",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 18,
+      "bytes": 443584
+    },
+    {
+      "path": "src/sdp_ipm/__pycache__",
+      "reason": "Regenerable cache, duplicate package archive, or superseded temporary smoke-run output.",
+      "files": 20,
+      "bytes": 172610
+    }
+  ],
+  "notes": [
+    "Historical result JSON, CSV, transcripts and manifests retain original recorded paths and hashes. Use the longest matching move prefix to locate relocated artifacts.",
+    "All files in comparisons belong to recorded paired comparisons or their supporting controls; failed trials are retained.",
+    "Diagnostics and optimization ablations are separate from external comparisons."
+  ],
+  "relocation_verification": {
+    "retained_files_checked": 1406,
+    "all_hashes_unchanged_immediately_after_move": true,
+    "note": "Documentation and helper scripts are subsequently updated for the new layout; recorded results remain unchanged."
+  }
+}

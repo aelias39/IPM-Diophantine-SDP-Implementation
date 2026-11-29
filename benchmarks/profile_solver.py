@@ -18,7 +18,7 @@ import platform
 import pstats
 import re
 import sys
-from time import perf_counter
+from time import perf_counter, process_time
 from unittest.mock import patch
 
 import sympy as sp
@@ -311,6 +311,7 @@ def run_pass(case, tolerance, options, mode, folder, repetition=1):
             audit.callback(iteration, X)
     result = None
     started = perf_counter()
+    cpu_started = process_time()
     try:
         with audit if audit is not None else ExitStack():
             if profiler is not None:
@@ -328,6 +329,7 @@ def run_pass(case, tolerance, options, mode, folder, repetition=1):
     except Exception as exc:
         info.update(status="error", error=f"{type(exc).__name__}: {exc}")
     info["wall_seconds"] = perf_counter() - started
+    info["cpu_seconds"] = process_time() - cpu_started
     if profiler is not None:
         info["profile_functions"] = profile_tables(profiler, folder)
     if audit is not None:

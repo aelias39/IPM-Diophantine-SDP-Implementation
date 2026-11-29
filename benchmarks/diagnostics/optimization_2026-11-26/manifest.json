@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26",
+  "baseline_revision": "c76ac4970f9c06778d6f6f4c7f1aabdec65f2466",
+  "main_before": "before_final",
+  "main_after": "after_final",
+  "main_comparison": "comparison.json",
+  "final_regression_log": "tests-final.txt",
+  "final_regression_result": "248 passed, 1 skipped",
+  "python_rational_backend_log": "tests-python-rationals-final.txt",
+  "python_rational_backend_result": "132 passed",
+  "validation_script": "validate_saved.py",
+  "reference_source_archive": "before_source.zip",
+  "optimized_source_archive": "after_source.zip",
+  "final_certified_passes": 40,
+  "optimized_certificates_accepted_by_original_checker": 25,
+  "identical_non_timing_audit_records": 1945,
+  "identical_matrix_checkpoints": 20,
+  "exploratory_artifacts_excluded_from_main_timings": {
+    "before": "Initial two-repeat pilot, no process CPU timing; one quartic pass overlapped a short targeted test run.",
+    "after": "Intermediate implementation before native PSD/bit accounting and the Python-rational conversion fix. Includes three baselines, a profile, and an audit per case.",
+    "stage1_source.zip": "Source corresponding to the intermediate after runs.",
+    "tests.txt": "Intermediate regression run interrupted after later source changes; replaced by the complete tests-final.txt run.",
+    "tests-python-rationals.txt": "First Python-backend check exposed a huge-integer formatting bug. Retained for transparency; fixed and replaced by the passing final log."
+  }
+}

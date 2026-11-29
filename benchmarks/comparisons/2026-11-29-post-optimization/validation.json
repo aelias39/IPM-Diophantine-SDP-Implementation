@@ -1,0 +1,9 @@
+{
+  "platform": "win32",
+  "measured_source_hashes_match": true,
+  "gram_candidates_rechecked": 57,
+  "successful_gram_certificates": 57,
+  "primal_dual_certificates_rechecked": 18,
+  "m2_transcripts_reparsed": 24,
+  "analysis_script_sha256": "92a9fd6c6c4826ad9b90531316e68488f5a1bfcbb081701c16e0dbfe4aa21cdc"
+}

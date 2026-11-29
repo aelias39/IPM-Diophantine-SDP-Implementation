@@ -1,5 +1,171 @@
 # Validation and comparison results
 
+## November 29: external comparisons after optimization
+
+The optimized exact solver was rerun against the installed **SDPA-GMP** and
+**Macaulay2 1.22 / CSDP 6.2.0** workflows in Ubuntu WSL. The production solver
+was not changed during this experiment. The main comparisons use three fresh
+processes per case/backend, sequential execution, and the same exact audits and
+backend settings as the earlier experiments. Successful numerical workflows
+include rational recovery; this is not a comparison against unverified floating
+output alone.
+
+### Balanced quartics: every tested size now finishes
+
+All **36/36 trials** certified the exact polynomial identity, PSD, and absolute
+trace error at most `1e-6`. The exact solver completed all sizes through five
+variables within the 60-second wall cap, including the four- and five-variable
+cases that exhausted this budget in the historical sweep.
+
+| Polynomial variables | Gram dimension | Exact IPM | GMP + projection | M2/CSDP + recovery |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 3 | 1.80 s | 0.77 s | 2.15 s |
+| 3 | 6 | 3.79 s | 0.92 s | 1.65 s |
+| 4 | 10 | 11.35 s | 1.44 s | 2.73 s |
+| 5 | 15 | 31.62 s | 1.23 s | 2.28 s |
+
+Each entry is the median **end-to-end** time of three successful trials,
+including imports, construction, backend startup, solve, reconstruction, audit,
+and export. Startup overhead makes the small cases appear closer than their
+solver costs: at four variables the respective median solve/reconstruction
+times are approximately **10.47 s, 0.092 s, and 1.56 s**. GMP remains faster in
+the inner work. These results establish improved practical reach for this exact
+implementation on the tested family, not a speed advantage over GMP.
+
+See the [balanced chart](comparison_2026-11-29/final/balanced-k0.png),
+[SVG](comparison_2026-11-29/final/balanced-k0.svg), and
+[raw report](comparison_2026-11-29/final/balanced.json).
+
+### Coefficient scaling remains a performance limit
+
+With coefficient-weight exponent `k=6` (polynomial coefficients up to `1e12`),
+the target remains `1e-6` in original objective units and the wall cap remains
+60 seconds. This changes both conditioning and the accuracy required relative
+to the objective scale; it should not be interpreted as a pure dimension test.
+
+| Variables | Exact IPM | GMP + projection | M2/CSDP + recovery |
+| ---: | --- | --- | --- |
+| 2 | 3/3 certified; 3.18 s | 3/3 certified; 0.88 s | 3/3 certified; 2.47 s |
+| 3 | 0/3; three cooperative time limits | 3/3 certified; 1.07 s | 3/3 certified; 1.81 s |
+| 4 | 0/3; three cooperative time limits | 3/3 certified; 0.87 s | 3/3 certified; 2.00 s |
+
+Times are successful end-to-end medians; failed-attempt times are retained in
+the raw report and are not solve times. The exact worker reserves ten seconds
+for startup/cleanup, as in the original harness. The failures are time-budget
+outcomes, not returned invalid mathematical certificates. Both numerical
+workflows pass all nine scaled trials. GMP uses 256 bits throughout the
+balanced sweep and 288 throughout this scaled sweep; neither shows an increase
+in configured precision as the number of variables rises.
+
+See the [scaled chart](comparison_2026-11-29/final/scaled-k6.png),
+[SVG](comparison_2026-11-29/final/scaled-k6.svg), and
+[raw report](comparison_2026-11-29/final/scaled.json).
+
+### High accuracy: GMP still wins on these cases
+
+All **18/18 trials** produced valid exact primal-dual certificates at an
+absolute gap of `1e-35`: nine from the exact IPM and nine from GMP followed by
+rational projection. The GMP stopping settings were tightened to 65 digits,
+with `lambdaStar=1e25`, as in the earlier tuned comparison. Projection uses the
+original equality constraints, not the analytical optimum.
+
+| Case | Exact IPM median (s) | GMP execution + projection/check median (s) | Certified trials per workflow |
+| --- | ---: | ---: | ---: |
+| `sqrt2` | 4.957 | 0.0345 | 3/3 |
+| `sos_12` | 8.819 | 0.0606 | 3/3 |
+| `rotated_sos_6` | 14.787 | 0.0611 | 3/3 |
+
+These are **inner timings**, not the end-to-end timings above. Exact time
+includes the solver's certificate check; GMP time combines native execution
+and rational projection/certification, excluding input export/output parsing.
+Imports and the extra common audit are excluded. All individual timings and
+observed ranges are retained; for example, GMP's `sos_12` times range from
+0.041 to 0.206 seconds. Three trials on one machine are descriptive evidence,
+not confidence intervals. The rerun establishes no speed or certification
+advantage over this tuned GMP workflow on these cases.
+
+See the [high-accuracy chart](comparison_2026-11-29/final/high_accuracy.png),
+[SVG](comparison_2026-11-29/final/high_accuracy.svg), and
+[raw report](comparison_2026-11-29/final/high_accuracy.json).
+
+### The specific Macaulay2 robustness contrast persists
+
+The **24 control runs** repeat eight settings at coefficient scales `k=0,6,12`.
+All eight `k=0` controls return exact SOS certificates. At each of `k=6,12`,
+the original-basis trace control succeeds, whereas all six rotated settings
+and the original-basis feasibility-only setting return no exact SOS certificate.
+The totals are ten exact SOS successes, four numerical dual-infeasible statuses,
+and ten numerical-feasibility reports followed by failed exact recovery.
+Numerical status alone is not accepted as an exact mathematical conclusion.
+
+In particular, the exact IPM and GMP both certify `rotated_sos_6` to `1e-35`,
+while this Macaulay2/CSDP workflow fails to return an exact SOS certificate for
+that representation. Scalar normalization and the tested `RoundTol` changes
+do not rescue it. The successful original-basis controls show why this is a
+representation/settings-dependent robustness contrast, not evidence that
+Macaulay2 generally cannot solve the polynomial. The exact solver also receives
+a supplied strict start that is already an SOS witness, so this is an
+optimization/certification experiment rather than SOS discovery from scratch.
+No current exact-IPM success is claimed for `rotated_sos_12`, which was not in
+the high-accuracy rerun. The complete control table and transcripts are in
+[the raw report](comparison_2026-11-29/final/m2_controls.json) and
+[the generated summary](comparison_2026-11-29/final/summary.md).
+
+### Reproducibility and interpretation
+
+All **105 final trials** are preserved: 36 balanced, 27 scaled, 18 high-accuracy,
+and 24 Macaulay2 controls. Reloading verified all **57 successful Gram
+certificates** and **18 primal-dual certificates**; all **24 Macaulay2 transcripts**
+were reparsed and audited. Measured source hashes match the working solver.
+The same saved artifacts also passed a second reload audit from the copied
+Windows workspace; the counts above refer to distinct certificates, not the
+number of repeated checks.
+The benchmark/adapter suite passed **46 tests** in the native WSL environment
+before timing, in addition to the earlier Windows and original-WSL passes.
+See [validation counts](comparison_2026-11-29/final/validation.json),
+[the test log](comparison_2026-11-29/final/benchmark-tests.txt),
+[the command/source manifest](comparison_2026-11-29/final/manifest.json), and
+[the archived code](comparison_2026-11-29/final/source.zip).
+
+The final outputs and a copy of the existing Python packages use native WSL
+`/var/tmp` storage, with durable workspace checkpoints between experiment groups.
+No dependencies were installed or upgraded. Source and the GMP binary remain
+in the original workspace. Backend executable hashes match the historical
+sweep. A partial run affected by a OneDrive file-replace error and a subsequent
+run whose `/tmp` data disappeared before reload verification are excluded.
+Because package/output storage and run date differ from historical experiments,
+historical end-to-end ratios are not controlled measurements of optimization
+speedup. The November 26 before/after study below supplies that separate evidence.
+The supplied-start advantage for the exact solver and the structured, known-SOS
+nature of the instances also remain. See the
+[full protocol and reproduction commands](comparison_2026-11-29/METHODS.md).
+
+## November 26: exact arithmetic optimizations
+
+The solver now retains native QQ intermediates, computes traces without full
+matrix products, builds one triangle of each Newton system, caches fixed matrix
+maps, and reduces indexing in exact PSD/bit checks. Rounding, parameter updates,
+and exact certificate conditions are unchanged.
+
+Three unprofiled repetitions per version/case at absolute gap `1e-6` showed
+**2.32-9.73x wall-time speedups** over the original implementation. The six-by-six
+SOS case improved from **120.75 to 12.42 seconds** (medians); its CPU-time speedup
+was **9.48x**. The dense three-by-three case improved from **69.52 to 25.41
+seconds**, with a **2.36x CPU-time speedup**. Wall-time variability is retained
+in the raw data and chart; these measurements use one machine and a small corpus.
+
+All 40 final passes certified with identical exact solutions, gaps, iterations,
+and observed bit statistics per case. The original checker accepted all 25
+optimized certificates; 1,945 audit records and 20 full matrix checkpoints match
+the earlier audit. The full suite passed **248 tests, with one platform skip**,
+including 50/100 digits; **132 targeted tests also passed without GMP**.
+
+See [the methods, complete table, limits, and reproduction commands](PROFILING.md#november-26-optimizing-equivalent-exact-arithmetic),
+the [comparison chart](optimization_2026-11-26/comparison.png), and
+[raw timings](optimization_2026-11-26/comparison.json).
+This compares two versions of this solver; it makes no new performance claim
+against SDPA-GMP or Macaulay2.
+
 ## November 24: solver profiling and rounding audit
 
 See [PROFILING.md](PROFILING.md) for the new measurements, exact matrix snapshots,

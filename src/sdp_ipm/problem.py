@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import sympy as sp
 
+from ._linalg import MatrixForms, as_qq, from_flat
 from .exact import inner, inverse, is_psd, matrix, rational, sqrt_upper
 
 
@@ -84,26 +85,42 @@ class Geometry:
             basis.append(sp.ImmutableMatrix(B))
         self.basis = tuple(basis)
         self.basis_norm2 = tuple(inner(B, B) for B in basis)
+        # Fixed native-rational maps avoid scanning/converting each A_i and B_i
+        # on every Newton/rounding call. No changing iterate is cached here.
+        self._constraints = MatrixForms(self.A, n)
+        self._tangent = MatrixForms(self.basis, n)
+        self._gram_inverse = as_qq(self.gram_inverse)
+        self._start = as_qq(problem.X0)
+        self._rhs = from_flat([sp.QQ.from_sympy(v) for v in self.b], (len(self.A), 1))
+        self._norms = tuple(sp.QQ.from_sympy(v) for v in self.basis_norm2)
 
     def adjoint(self, y):
-        return sum((v * a for v, a in zip(y, self.A)), sp.zeros(self.problem.n))
+        coefficients = sp.Matrix(len(self.A), 1, list(y))
+        return self._constraints.adjoint(as_qq(coefficients)).to_Matrix()
+
+    def _normal_coefficients(self, W):
+        return self._gram_inverse * self._constraints.apply(W)
 
     def normal_coefficients(self, W):
-        if not self.A:
-            return sp.zeros(0, 1)
-        return self.gram_inverse * sp.Matrix([inner(a, W) for a in self.A])
+        return self._normal_coefficients(as_qq(W)).to_Matrix()
 
     def project(self, W):
         return W - self.adjoint(self.normal_coefficients(W))
 
     def coordinates(self, X):
-        delta = X - self.problem.X0
-        return tuple(inner(delta, B) / norm2
-                     for B, norm2 in zip(self.basis, self.basis_norm2))
+        return self._coordinates(as_qq(X))
+
+    def _coordinates(self, X):
+        values = self._tangent.apply(X - self._start).to_list_flat()
+        return tuple(sp.QQ.to_sympy(v / norm2) for v, norm2 in zip(values, self._norms))
 
     def reconstruct(self, coordinates):
-        return self.problem.X0 + sum((v * B for v, B in zip(coordinates, self.basis)),
-                                     sp.zeros(self.problem.n))
+        return self._reconstruct(coordinates).to_Matrix()
+
+    def _reconstruct(self, coordinates):
+        values = [sp.QQ.from_sympy(rational(v)) for v in coordinates]
+        coefficients = from_flat(values, (len(self.basis), 1))
+        return self._start + self._tangent.adjoint(coefficients)
 
     def original_multipliers(self, y):
         result = sp.zeros(len(self.problem.A), 1)

@@ -1,0 +1,14 @@
+{
+  "versions": {
+    "sympy": "1.14.0",
+    "gmpy2": "2.3.2",
+    "psutil": "7.2.2",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1"
+  },
+  "arithmetic_backend": "gmpy",
+  "packages": "coinor-csdp\t6.2.0-5build1\nmacaulay2\t1.22+ds-6build2\n",
+  "python_executable": "/var/tmp/sdp-comparison-2026-11-29-3jne76wq/venv/bin/python",
+  "storage": "Packages and output on native Linux /var/tmp; source in original Windows workspace; durable mirror after each stage"
+}

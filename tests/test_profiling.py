@@ -1,10 +1,13 @@
 """Diagnostics must detect wrong results without changing the solver trajectory."""
 
 from dataclasses import replace
+from copy import deepcopy
 import json
 
 import pytest
 import sympy as sp
+
+from benchmarks.compare_profiles import compare
 
 from benchmarks.profile_solver import (
     IterationAudit, check_newton, decode_exact, exact_text, make_case,
@@ -151,3 +154,41 @@ def test_partial_profile_is_saved_without_success_claim(tmp_path):
     assert (tmp_path / "profile.txt").exists()
     assert any(r["function"] == "diophantine" and r["calls"] == 1
                for r in record["profile_functions"])
+
+
+def comparison_fixture():
+    run = dict(mode="baseline", status="certified", solution_sha256="same", iterations=3,
+               phase1_iterations=0, phase2_iterations=3, gap_exact="1/100",
+               max_stored_iterate_bits=30, peak_observed_matrix_bits=90, wall_seconds=4., cpu_seconds=3.)
+    return dict(case="example", tolerance="1/100", matrix_dimension=2, equality_count=1,
+                independent_equalities=1, affine_dimension=2, newton_system="constraints", options={},
+                python="test", sympy="test", ground_types="test", platform="test", timing_scope="solve",
+                passes=[run, dict(run, mode="profile", wall_seconds=100., cpu_seconds=100.)])
+
+
+def test_comparison_excludes_profiler_overhead_and_does_not_invent_cpu_time():
+    before = comparison_fixture()
+    after = deepcopy(before)
+    after["passes"][0].update(wall_seconds=2., cpu_seconds=1.5)
+    row = compare(before, after)
+    assert row["wall_speedup"] == row["cpu_speedup"] == 2
+    del before["passes"][0]["cpu_seconds"]
+    assert "cpu_speedup" not in compare(before, after)
+
+
+@pytest.mark.parametrize("corruption", ["status", "solution", "iterations", "settings", "no_baseline"])
+def test_comparison_rejects_incomparable_or_uncertified_runs(corruption):
+    before = comparison_fixture()
+    after = deepcopy(before)
+    if corruption == "status":
+        after["passes"][0]["status"] = "resource_limit"
+    elif corruption == "solution":
+        after["passes"][0]["solution_sha256"] = "different"
+    elif corruption == "iterations":
+        after["passes"][0]["iterations"] += 1
+    elif corruption == "settings":
+        after["tolerance"] = "1/1000"
+    else:
+        after["passes"] = after["passes"][1:]
+    with pytest.raises(ValueError):
+        compare(before, after)
